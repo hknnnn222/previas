@@ -80,16 +80,7 @@
       animation: pulseSubtle 1.8s ease-in-out infinite;
     }
 
-    /* Reset Instagram embed container borders to match editorial layout */
-    .instagram-media {
-      margin: 0 !important;
-      width: 100% !important;
-      min-width: 100% !important;
-      max-width: 100% !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      background: var(--bg-linen) !important;
-    }
+    /* Vitrine editorial: sem iframes, embeds ou imagens externas */
   </style>
 </head>
 <body class="bg-ivory text-espresso selection:bg-sand selection:text-espresso">
@@ -380,6 +371,7 @@
           permalink: "https://www.instagram.com/lojacahstore/reel/DgiFZjetnjV/",
           category: "Coleção Celebra",
           tag: "Destaque Natal",
+          icon: "diamond",
           title: "Coleção Celebra: Curadoria de Fim de Ano",
           caption: "Modelagens sofisticadas pensadas para as celebrações de Natal e Réveillon em Recife.",
         },
@@ -389,6 +381,7 @@
           permalink: "https://www.instagram.com/lojacahstore/reel/Dgh7D2zNzKx/",
           category: "Vestidos de Renda",
           tag: "Renda & Leveza",
+          icon: "circle",
           title: "Vestido Branco de Renda Midi",
           caption: "Acabamento delicado em renda com decote nas costas, ideal para ocasiões especiais.",
         },
@@ -398,6 +391,7 @@
           permalink: "https://www.instagram.com/lojacahstore/reel/Dgh3pLnNHtY/",
           category: "Looks de Festa",
           tag: "Versatilidade",
+          icon: "triangle",
           title: "Vestido Bia: Da Rasteira ao Salto",
           caption: "Caimento impecável que transita com naturalidade entre produções diurnas e noturnas.",
         },
@@ -511,70 +505,18 @@
     }
 
     let activeCategory = "Todos";
-    let embedScriptRequested = false;
 
-    function loadInstagramEmbedScript() {
-      if (window.instgrm && window.instgrm.Embeds) {
-        window.instgrm.Embeds.process();
-        return;
+    function lookbookIcon(icon) {
+      const common = 'width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1C1917" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"';
+      if (icon === "circle") {
+        return `<svg ${common}><circle cx="16" cy="16" r="13" /><path d="M16 3v26" /></svg>`;
       }
-      if (embedScriptRequested) return;
-      embedScriptRequested = true;
-
-      const script = document.createElement("script");
-      script.async = true;
-      script.defer = true;
-      script.src = "https://www.instagram.com/embed.js";
-      script.onload = () => {
-        if (window.instgrm && window.instgrm.Embeds) {
-          window.instgrm.Embeds.process();
-        }
-      };
-      script.onerror = () => {
-        activateAllEmbedFallbacks();
-      };
-      document.body.appendChild(script);
+      if (icon === "triangle") {
+        return `<svg ${common}><path d="M16 4 L29 28 L3 28 Z" /><path d="M16 14v8" /></svg>`;
+      }
+      return `<svg ${common}><path d="M16 3 L29 16 L16 29 L3 16 Z" /><path d="M16 9 L23 16 L16 23 L9 16 Z" /></svg>`;
     }
 
-    function activateAllEmbedFallbacks() {
-      document.querySelectorAll("[data-embed-wrapper]").forEach((wrapper) => {
-        const skeleton = wrapper.querySelector("[data-embed-skeleton]");
-        const fallback = wrapper.querySelector("[data-embed-fallback]");
-        if (skeleton) skeleton.classList.add("hidden");
-        if (fallback) fallback.classList.remove("hidden");
-      });
-    }
-
-    function monitorEmbeds() {
-      const wrappers = document.querySelectorAll("[data-embed-wrapper]");
-      wrappers.forEach((wrapper) => {
-        const skeleton = wrapper.querySelector("[data-embed-skeleton]");
-        const fallback = wrapper.querySelector("[data-embed-fallback]");
-        const slot = wrapper.querySelector("[data-embed-slot]");
-
-        let resolved = false;
-        const observer = new MutationObserver(() => {
-          const iframe = slot.querySelector("iframe");
-          if (iframe) {
-            resolved = true;
-            if (skeleton) skeleton.classList.add("hidden");
-            if (fallback) fallback.classList.add("hidden");
-            observer.disconnect();
-          }
-        });
-
-        observer.observe(slot, { childList: true, subtree: true });
-
-        // Fallback elegante garantido caso o embed oficial seja bloqueado ou demore
-        setTimeout(() => {
-          if (!resolved) {
-            observer.disconnect();
-            if (skeleton) skeleton.classList.add("hidden");
-            if (fallback) fallback.classList.remove("hidden");
-          }
-        }, 3800);
-      });
-    }
 
     function renderPortfolioFilters() {
       const container = document.getElementById("portfolio-filters");
@@ -619,57 +561,20 @@
           );
 
           return `
-            <article class="bg-linen border border-borderSand rounded-[2px] flex flex-col justify-between overflow-hidden">
-              <!-- Container de Embed com Skeleton 4:5 e Fallback Editorial -->
-              <div data-embed-wrapper class="relative w-full aspect-[4/5] bg-sand/50 border-b border-borderSand overflow-hidden">
-                <!-- Skeleton Loader no aspect-ratio real -->
-                <div data-embed-skeleton class="skeleton-linen absolute inset-0 flex flex-col justify-between p-4 z-10 pointer-events-none">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 bg-borderSand/80 rounded-[2px]"></div>
-                    <div class="h-2.5 w-24 bg-borderSand/80"></div>
-                  </div>
-                  <div class="space-y-2">
-                    <div class="h-2.5 w-3/4 bg-borderSand/80"></div>
-                    <div class="h-2.5 w-1/2 bg-borderSand/80"></div>
-                  </div>
-                </div>
+            <article class="bg-ivory border border-borderSand rounded-[2px] flex flex-col overflow-hidden">
+              <!-- Card editorial de lookbook 4:5, sem iframe, embed ou imagem externa -->
+              <a href="${post.permalink}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Ver fotos reais de ${post.title} no Instagram"
+                 class="relative w-full aspect-[4/5] bg-[#EAE3D9] border-b border-[#DCD2C4] flex flex-col items-center justify-center gap-4 p-5">
+                <span class="text-[10px] uppercase tracking-[0.18em] text-[#635A52] font-medium">${post.tag}</span>
+                ${lookbookIcon(post.icon || "diamond")}
+                <span class="font-editorial text-2xl font-semibold text-[#1C1917] leading-snug text-center">${post.title}</span>
+                <span class="text-[11px] uppercase tracking-[0.14em] text-[#1C1917] underline underline-offset-4">Ver fotos reais no Instagram</span>
+              </a>
 
-                <!-- Slot oficial Instagram Embed -->
-                <div data-embed-slot class="w-full h-full overflow-y-auto">
-                  <blockquote class="instagram-media"
-                              data-instgrm-permalink="${post.permalink}?utm_source=ig_embed&amp;utm_campaign=loading"
-                              data-instgrm-version="14">
-                  </blockquote>
-                </div>
-
-                <!-- Fallback visual elegante caso o embed não carregue -->
-                <div data-embed-fallback class="hidden absolute inset-0 bg-linen p-5 flex flex-col justify-between z-20">
-                  <div class="flex items-center justify-between border-b border-borderSand pb-3">
-                    <span class="text-[10px] uppercase tracking-[0.18em] text-bronze font-medium">${post.tag}</span>
-                    <span class="text-[11px] text-taupe">${SITE_DATA.business.instagramHandle}</span>
-                  </div>
-
-                  <div class="my-auto py-4">
-                    <p class="font-editorial text-2xl font-semibold text-espresso leading-snug">${post.title}</p>
-                    <p class="text-xs text-taupe mt-2 leading-relaxed">${post.caption}</p>
-                  </div>
-
-                  <div class="pt-3 border-t border-borderSand flex items-center justify-between gap-2">
-                    <a href="${post.permalink}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="ui-transition inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-espresso font-medium hover:text-bronze">
-                      <span>Ver Reel no Instagram</span>
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                        <path d="M7 17L17 7" />
-                        <path d="M8 7h9v9" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Legenda e ação direta -->
+              <!-- Etiqueta, título e ação direta -->
               <div class="p-4 flex flex-col justify-between flex-1">
                 <div>
                   <span class="text-[10px] uppercase tracking-[0.16em] text-bronze font-medium">${post.category}</span>
@@ -696,9 +601,6 @@
           `;
         })
         .join("");
-
-      loadInstagramEmbedScript();
-      monitorEmbeds();
     }
 
     function renderCatalog() {
