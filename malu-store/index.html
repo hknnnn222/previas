@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malu Store | Moda Feminina em Recife - PE</title>
+  <meta name="description" content="Curadoria em moda feminina, vestidos longos e looks de festa no Cordeiro, Recife - PE. Compre pelo WhatsApp ou visite nossa loja física." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            marfim: '#FAF8F5',
+            linho: '#F4F0EA',
+            areia: '#EAE3D9',
+            borda: '#DCD3C6',
+            espresso: '#231E1A',
+            taupe: '#645A52',
+            terracota: '#8C4A33',
+            terracotaHover: '#733B27',
+            oliva: '#485241',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            none: '0px',
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '4px',
+            lg: '4px',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #FAF8F5;
+      color: #231E1A;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .transition-ui {
+      transition-property: background-color, border-color, color, opacity;
+      transition-duration: 200ms;
+      transition-timing-function: ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .transition-ui {
+        transition-duration: 0ms !important;
+      }
+    }
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23231E1A' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.875rem center;
+      background-size: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-marfim text-espresso min-h-screen selection:bg-areia selection:text-espresso">
+
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-16">
+
+    <!-- 1. TOPO ESTILO LINK-IN-BIO -->
+    <header class="text-center border-b border-borda pb-8">
+      <div class="w-16 h-16 mx-auto mb-4 bg-linho border border-espresso flex items-center justify-center rounded">
+        <span id="brand-monogram" class="font-serif text-2xl font-semibold tracking-wider text-espresso">MS</span>
+      </div>
+      <h1 id="brand-name" class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-espresso">
+        Malu Store
+      </h1>
+      <p id="brand-tagline" class="mt-2 text-sm sm:text-base text-taupe max-w-md mx-auto leading-relaxed">
+        Moda feminina autoral, vestidos longos e looks de festa em Recife. Loja física no Cordeiro e envio ágil na região.
+      </p>
+
+      <div class="mt-4 flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-taupe">
+        <span>Destaques:</span>
+        <span class="px-2 py-0.5 bg-linho border border-borda text-espresso rounded-sm">Loja Física</span>
+        <span class="px-2 py-0.5 bg-linho border border-borda text-espresso rounded-sm">Coleção Brisa</span>
+      </div>
+
+      <div class="mt-6">
+        <a id="hero-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-terracota hover:bg-terracotaHover text-marfim font-medium text-sm tracking-wide uppercase px-8 py-3.5 border border-terracota rounded transition-ui">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>Pedir no WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. LISTA DE LINKS RÁPIDOS -->
+    <nav aria-label="Links rápidos" class="py-6 border-b border-borda">
+      <ul id="quick-links-list" class="flex flex-col gap-2.5"></ul>
+    </nav>
+
+    <!-- 3. VITRINE / PORTFÓLIO -->
+    <section id="vitrine" class="py-10 border-b border-borda">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-taupe block mb-1">Editorial &amp; Lançamentos</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Vitrine da Temporada</h2>
+        </div>
+        <div id="portfolio-filters" role="tablist" aria-label="Filtrar vitrine por categoria" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- 4. CATÁLOGO DE PRODUTOS -->
+    <section id="catalogo" class="py-10 border-b border-borda">
+      <div class="mb-6">
+        <span class="text-xs uppercase tracking-widest text-taupe block mb-1">Peças Selecionadas</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Catálogo &amp; Valores</h2>
+      </div>
+
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 5. CONSTRUTOR RÁPIDO DE PEDIDO -->
+    <section id="pedido-rapido" class="py-10 border-b border-borda">
+      <div class="bg-linho border border-borda p-5 sm:p-7 rounded">
+        <div class="mb-5">
+          <span class="text-xs uppercase tracking-widest text-taupe block mb-1">Atendimento Ágil</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Monte seu Pedido</h2>
+          <p class="text-sm text-taupe mt-1">
+            Escolha a peça, numeração e forma de recebimento para iniciar o atendimento já com tudo pronto.
+          </p>
+        </div>
+
+        <form id="order-builder-form" class="space-y-4">
+          <div>
+            <label for="order-product" class="block text-xs uppercase tracking-wider font-medium text-espresso mb-1.5">
+              1. Peça desejada
+            </label>
+            <select id="order-product" name="product" class="w-full bg-marfim border border-borda focus:border-espresso focus:outline-none px-3.5 py-2.5 text-sm text-espresso rounded transition-ui">
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="order-size" class="block text-xs uppercase tracking-wider font-medium text-espresso mb-1.5">
+                2. Tamanho / Variação
+              </label>
+              <select id="order-size" name="size" class="w-full bg-marfim border border-borda focus:border-espresso focus:outline-none px-3.5 py-2.5 text-sm text-espresso rounded transition-ui">
+              </select>
+            </div>
+
+            <div>
+              <label for="order-delivery" class="block text-xs uppercase tracking-wider font-medium text-espresso mb-1.5">
+                3. Entrega ou Retirada
+              </label>
+              <select id="order-delivery" name="delivery" class="w-full bg-marfim border border-borda focus:border-espresso focus:outline-none px-3.5 py-2.5 text-sm text-espresso rounded transition-ui">
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-marfim border border-borda p-3.5 rounded">
+            <span class="block text-[11px] uppercase tracking-wider text-taupe mb-1">Prévia da mensagem</span>
+            <p id="order-preview" class="text-xs sm:text-sm text-espresso leading-relaxed"></p>
+          </div>
+
+          <button type="submit"
+                  class="w-full flex items-center justify-center gap-2.5 bg-espresso hover:bg-terracota text-marfim font-medium text-sm uppercase tracking-wider py-3.5 px-6 border border-espresso hover:border-terracota rounded transition-ui">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>Enviar pedido no WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. RODAPÉ -->
+    <footer id="localizacao" class="pt-10 text-sm text-taupe">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-8 border-b border-borda">
+        <div>
+          <h3 class="font-serif text-lg font-semibold text-espresso mb-2">Loja Física &amp; Entregas</h3>
+          <p id="footer-address" class="leading-relaxed text-espresso"></p>
+          <p id="footer-delivery-area" class="mt-2 text-xs leading-relaxed"></p>
+          <a id="footer-maps-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 mt-3 text-xs uppercase tracking-wider font-medium text-terracota hover:text-espresso border-b border-terracota pb-0.5 transition-ui">
+            <span>Abrir endereço no mapa</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-lg font-semibold text-espresso mb-2">Atendimento &amp; Canais</h3>
+          <p id="footer-hours" class="leading-relaxed"></p>
+          <ul id="footer-links" class="mt-3 space-y-1.5 text-xs uppercase tracking-wider"></ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-taupe">
+        <span>Malu Store Recife &copy; 2026</span>
+        <span>Cordeiro, Recife - PE</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const SITE_DATA = {
+      business: {
+        monogram: "MS",
+        name: "Malu Store",
+        tagline: "Moda feminina autoral, vestidos longos e looks de festa em Recife. Loja física no Cordeiro e envio ágil na região.",
+        whatsappNumber: "5581996070500",
+        whatsappDisplay: "(81) 99607-0500",
+        instagramHandle: "@malustore.rec",
+        instagramUrl: "https://www.instagram.com/malustore.rec/",
+        address: "Rua Gomes Taborda, 1906, Cordeiro, Recife - PE",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Gomes+Taborda,+1906,+Cordeiro,+Recife+-+PE",
+        deliveryArea: "Entregas via motoboy em Recife e Região Metropolitana, ou retirada presencial na loja física.",
+        hours: "Horário de atendimento presencial e online: consulte disponibilidade do dia diretamente pelo nosso WhatsApp.",
+        defaultHeroMessage: "Olá, Malu Store! Vim pelo link da bio e gostaria de conhecer as novidades disponíveis."
+      },
+      quickLinks: [
+        {
+          label: "Atendimento Direto no WhatsApp",
+          sublabel: "Tire dúvidas sobre medidas, estoque e entrega",
+          type: "whatsapp",
+          message: "Olá, Malu Store! Gostaria de falar com o atendimento.",
+          highlight: true
+        },
+        {
+          label: "Vitrine Coleção Brisa & Festas",
+          sublabel: "Veja os looks recentes publicados no perfil",
+          type: "anchor",
+          href: "#vitrine"
+        },
+        {
+          label: "Catálogo com Preços",
+          sublabel: "Peças selecionadas e disponibilidade",
+          type: "anchor",
+          href: "#catalogo"
+        },
+        {
+          label: "Entrega em Recife e Loja Física",
+          sublabel: "Rua Gomes Taborda, 1906, Cordeiro",
+          type: "anchor",
+          href: "#localizacao"
+        },
+        {
+          label: "Instagram @malustore.rec",
+          sublabel: "Acompanhe os provadores e novidades diárias",
+          type: "external",
+          href: "https://www.instagram.com/malustore.rec/"
+        }
+      ],
+      portfolioCategories: [
+        { id: "todos", label: "Todos" },
+        { id: "festas", label: "Festas & Fim de Ano" },
+        { id: "brisa", label: "Coleção Brisa" }
+      ],
+      portfolio: [
+        {
+          id: "post-1",
+          image: "./img/post1.jpg",
+          title: "Vestido Longo Amarelo Estampado",
+          caption: "Carrossel Especial de Natal (04/12/2026). Fluidez e estampa luminosa para celebrações ao ar livre.",
+          category: "brisa",
+          categoryLabel: "Coleção Brisa",
+          isReels: false,
+          instagramUrl: "https://www.instagram.com/p/Dgi9BHYDb4A/",
+          whatsappMessage: "Olá! Vi o Vestido Longo Amarelo Estampado (post de Natal) na vitrine da Malu Store e gostaria de saber tamanhos e valor."
+        },
+        {
+          id: "post-2",
+          image: "./img/post2.jpg",
+          title: "Vestido Verde Celebração",
+          caption: "O vestido perfeito para iluminar sua celebração de fim de ano.",
+          category: "festas",
+          categoryLabel: "Festas & Fim de Ano",
+          isReels: true,
+          instagramUrl: "https://www.instagram.com/reel/DgdtP9kt1-P/",
+          whatsappMessage: "Olá! Vi o Reels do Vestido Verde de celebração de fim de ano e quero consultar disponibilidade."
+        },
+        {
+          id: "post-3",
+          image: "./img/post3.jpg",
+          title: "Vestido Longo Branco Estampa Marrom",
+          caption: "Coleção Festas: contraste sofisticado com caimento leve para eventos diurnos ou noturnos.",
+          category: "festas",
+          categoryLabel: "Festas & Fim de Ano",
+          isReels: true,
+          instagramUrl: "https://www.instagram.com/reel/DgbBWgmy8UE/",
+          whatsappMessage: "Olá! Tenho interesse no Vestido Longo Branco com estampa marrom da Coleção Festas. Quais tamanhos vocês têm?"
+        },
+        {
+          id: "post-4",
+          image: "./img/post4.jpg",
+          title: "Look Vermelho Dezembro",
+          caption: "Amanhã já é Dezembro! Produção marcante em tom vermelho vibrante.",
+          category: "festas",
+          categoryLabel: "Festas & Fim de Ano",
+          isReels: true,
+          instagramUrl: "https://www.instagram.com/reel/DgYuNy_NRUg/",
+          whatsappMessage: "Olá! Vi o Reels do Look Vermelho de Dezembro e gostaria de mais informações sobre essa peça."
+        }
+      ],
+      products: [
+        {
+          id: "vestido-vermelho",
+          name: "Vestido Vermelho",
+          description: "Modelagem feminina com caimento fluido, ideal para confraternizações e eventos de fim de ano.",
+          price: "R$ 149,90",
+          sizes: ["38", "40", "42", "44"]
+        },
+        {
+          id: "vestido-amarelo-estampado",
+          name: "Vestido Longo Amarelo Estampado",
+          description: "Destaque da Coleção Brisa com estampa exclusiva e tecido leve para os dias quentes de Recife.",
+          price: "Sob consulta",
+          sizes: ["38", "40", "42", "44", "Consultar numeração"]
+        },
+        {
+          id: "vestido-verde-celebracao",
+          name: "Vestido Verde Celebração",
+          description: "Corte elegante pensado para iluminar festas de fim de ano com conforto e movimento.",
+          price: "Sob consulta",
+          sizes: ["38", "40", "42", "44", "Consultar numeração"]
+        },
+        {
+          id: "vestido-branco-marrom",
+          name: "Vestido Longo Branco Estampa Marrom",
+          description: "Peça da Coleção Festas com paleta terrosa refinada e acabamento impecável.",
+          price: "Sob consulta",
+          sizes: ["38", "40", "42", "44", "Consultar numeração"]
+        }
+      ],
+      deliveryOptions: [
+        "Entrega em Recife (consultar taxa)",
+        "Retirada na Loja Física (Cordeiro)"
+      ]
+    };
+
+    function buildWhatsAppUrl(message) {
+      const cleanNumber = SITE_DATA.business.whatsappNumber.replace(/\D/g, "");
+      return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderHeader() {
+      document.getElementById("brand-monogram").textContent = SITE_DATA.business.monogram;
+      document.getElementById("brand-name").textContent = SITE_DATA.business.name;
+      document.getElementById("brand-tagline").textContent = SITE_DATA.business.tagline;
+      document.getElementById("hero-wa-btn").href = buildWhatsAppUrl(SITE_DATA.business.defaultHeroMessage);
+    }
+
+    function renderQuickLinks() {
+      const list = document.getElementById("quick-links-list");
+      list.innerHTML = SITE_DATA.quickLinks.map((item) => {
+        let href = item.href || "#";
+        let targetAttr = "";
+        if (item.type === "whatsapp") {
+          href = buildWhatsAppUrl(item.message);
+          targetAttr = 'target="_blank" rel="noopener noreferrer"';
+        } else if (item.type === "external") {
+          targetAttr = 'target="_blank" rel="noopener noreferrer"';
+        }
+
+        const baseClasses = item.highlight
+          ? "bg-linho border-espresso hover:bg-areia"
+          : "bg-marfim border-borda hover:bg-linho hover:border-espresso";
+
+        return `
+          <li>
+            <a href="${href}" ${targetAttr}
+               class="flex items-center justify-between w-full px-4 py-3.5 border ${baseClasses} rounded transition-ui group">
+              <div>
+                <span class="block text-sm font-medium text-espresso">${item.label}</span>
+                <span class="block text-xs text-taupe mt-0.5">${item.sublabel}</span>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" class="text-taupe group-hover:text-espresso shrink-0 ml-3 transition-ui" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </li>
+        `;
+      }).join("");
+    }
+
+    let activeCategory = "todos";
+
+    function renderPortfolioFilters() {
+      const container = document.getElementById("portfolio-filters");
+      container.innerHTML = SITE_DATA.portfolioCategories.map((cat) => {
+        const isActive = cat.id === activeCategory;
+        const classes = isActive
+          ? "bg-espresso text-marfim border-espresso"
+          : "bg-linho text-espresso border-borda hover:border-espresso";
+        return `
+          <button type="button"
+                  role="tab"
+                  aria-selected="${isActive}"
+                  data-category="${cat.id}"
+                  class="px-3 py-1.5 text-xs uppercase tracking-wider border ${classes} rounded transition-ui">
+            ${cat.label}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-category");
+          renderPortfolioFilters();
+          renderPortfolioGrid();
+        });
+      });
+    }
+
+    function renderPortfolioGrid() {
+      const grid = document.getElementById("portfolio-grid");
+      const items = activeCategory === "todos"
+        ? SITE_DATA.portfolio
+        : SITE_DATA.portfolio.filter((item) => item.category === activeCategory);
+
+      grid.innerHTML = items.map((item) => {
+        const waLink = buildWhatsAppUrl(item.whatsappMessage);
+        const mediaContent = `
+          <div class="relative bg-areia border-b border-borda overflow-hidden aspect-[4/5]">
+            <img src="${item.image}"
+                 alt="${item.title} - ${SITE_DATA.business.name}"
+                 class="w-full aspect-[4/5] object-cover"
+                 loading="lazy"
+                 onerror="this.style.display='none'" />
+            ${item.isReels ? `
+              <span class="absolute top-2.5 right-2.5 bg-espresso text-marfim text-[10px] font-medium uppercase tracking-widest px-2 py-1 border border-marfim/30 rounded-sm">
+                REELS
+              </span>
+            ` : ""}
+          </div>
+        `;
+
+        const wrappedMedia = item.isReels
+          ? `<a href="${item.instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Assistir Reels ${item.title} no Instagram" class="block focus:outline-none">${mediaContent}</a>`
+          : mediaContent;
+
+        return `
+          <article class="bg-linho border border-borda rounded flex flex-col justify-between overflow-hidden">
+            <div>
+              ${wrappedMedia}
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[11px] uppercase tracking-wider text-taupe">${item.categoryLabel}</span>
+                  <a href="${item.instagramUrl}" target="_blank" rel="noopener noreferrer"
+                     class="text-[11px] uppercase tracking-wider text-taupe hover:text-espresso underline underline-offset-2 transition-ui">
+                    Ver no IG
+                  </a>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">${item.title}</h3>
+                <p class="text-xs text-taupe mt-1.5 leading-relaxed">${item.caption}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-1">
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-marfim hover:bg-espresso text-espresso hover:text-marfim border border-espresso text-xs font-medium uppercase tracking-wider py-2.5 px-4 rounded transition-ui">
+                <span>Pedir no WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalog-grid");
+      grid.innerHTML = SITE_DATA.products.map((prod) => {
+        const msg = `Olá, Malu Store! Gostaria de pedir/consultar o item: ${prod.name} (${prod.price}).`;
+        const waLink = buildWhatsAppUrl(msg);
+        const sizesText = prod.sizes.filter((s) => s !== "Consultar numeração").join(", ");
+
+        return `
+          <article class="bg-marfim border border-borda p-4 sm:p-5 rounded flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-borda pb-2.5 mb-2.5">
+                <h3 class="font-serif text-xl font-semibold text-espresso leading-tight">${prod.name}</h3>
+                <span class="text-sm font-semibold text-terracota whitespace-nowrap">${prod.price}</span>
+              </div>
+              <p class="text-xs text-taupe leading-relaxed">${prod.description}</p>
+              ${sizesText ? `<p class="text-[11px] uppercase tracking-wider text-espresso mt-3">Grade: ${sizesText}</p>` : ""}
+            </div>
+            <div class="mt-4 pt-2">
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-linho hover:bg-terracota text-espresso hover:text-marfim border border-borda hover:border-terracota text-xs font-medium uppercase tracking-wider py-2.5 px-4 rounded transition-ui">
+                <span>Reservar pelo WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function initOrderBuilder() {
+      const productSelect = document.getElementById("order-product");
+      const sizeSelect = document.getElementById("order-size");
+      const deliverySelect = document.getElementById("order-delivery");
+      const previewEl = document.getElementById("order-preview");
+      const form = document.getElementById("order-builder-form");
+
+      productSelect.innerHTML = SITE_DATA.products.map((p, idx) =>
+        `<option value="${idx}">${p.name} (${p.price})</option>`
+      ).join("");
+
+      deliverySelect.innerHTML = SITE_DATA.deliveryOptions.map((opt) =>
+        `<option value="${opt}">${opt}</option>`
+      ).join("");
+
+      function populateSizes(productIndex) {
+        const product = SITE_DATA.products[productIndex] || SITE_DATA.products[0];
+        sizeSelect.innerHTML = product.sizes.map((size) =>
+          `<option value="${size}">${size}</option>`
+        ).join("");
+      }
+
+      function composeMessage() {
+        const product = SITE_DATA.products[Number(productSelect.value)] || SITE_DATA.products[0];
+        const size = sizeSelect.value;
+        const delivery = deliverySelect.value;
+        return `Olá, Malu Store! Gostaria de fazer um pedido:\n• Peça: ${product.name} (${product.price})\n• Tamanho/Variação: ${size}\n• Modalidade: ${delivery}\nPoderia confirmar a disponibilidade?`;
+      }
+
+      function updatePreview() {
+        previewEl.textContent = composeMessage();
+      }
+
+      populateSizes(0);
+      updatePreview();
+
+      productSelect.addEventListener("change", () => {
+        populateSizes(Number(productSelect.value));
+        updatePreview();
+      });
+
+      sizeSelect.addEventListener("change", updatePreview);
+      deliverySelect.addEventListener("change", updatePreview);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = buildWhatsAppUrl(composeMessage());
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    function renderFooter() {
+      document.getElementById("footer-address").textContent = SITE_DATA.business.address;
+      document.getElementById("footer-delivery-area").textContent = SITE_DATA.business.deliveryArea;
+      document.getElementById("footer-maps-link").href = SITE_DATA.business.mapsUrl;
+      document.getElementById("footer-hours").textContent = SITE_DATA.business.hours;
+
+      const linksContainer = document.getElementById("footer-links");
+      linksContainer.innerHTML = `
+        <li>
+          <a href="${buildWhatsAppUrl(SITE_DATA.business.defaultHeroMessage)}" target="_blank" rel="noopener noreferrer"
+             class="text-espresso hover:text-terracota transition-ui">
+            WhatsApp: ${SITE_DATA.business.whatsappDisplay}
+          </a>
+        </li>
+        <li>
+          <a href="${SITE_DATA.business.instagramUrl}" target="_blank" rel="noopener noreferrer"
+             class="text-espresso hover:text-terracota transition-ui">
+            Instagram: ${SITE_DATA.business.instagramHandle}
+          </a>
+        </li>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHeader();
+      renderQuickLinks();
+      renderPortfolioFilters();
+      renderPortfolioGrid();
+      renderCatalog();
+      initOrderBuilder();
+      renderFooter();
+    });
+  </script>
+</body>
+</html>
