@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cah Store Moda Feminina | Recife e Olinda</title>
+  <meta name="description" content="Cah Store Moda Feminina, por Carliane Pacheco. Coleção Celebra em Recife e Olinda. Atendimento personalizado via WhatsApp." />
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            linen: '#F4F0EA',
+            sand: '#EAE3D9',
+            borderSand: '#DCD2C4',
+            espresso: '#1E1B18',
+            taupe: '#635A52',
+            bronze: '#7D5A38',
+            bronzeDark: '#5E4227',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --bg-linen: #F4F0EA;
+      --bg-sand: #EAE3D9;
+      --border-sand: #DCD2C4;
+      --text-espresso: #1E1B18;
+      --text-taupe: #635A52;
+      --accent-bronze: #7D5A38;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--text-espresso);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .ui-transition {
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @keyframes pulseSubtle {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.9; }
+    }
+
+    .skeleton-linen {
+      background-color: var(--bg-sand);
+      animation: pulseSubtle 1.8s ease-in-out infinite;
+    }
+
+    /* Reset Instagram embed container borders to match editorial layout */
+    .instagram-media {
+      margin: 0 !important;
+      width: 100% !important;
+      min-width: 100% !important;
+      max-width: 100% !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: var(--bg-linen) !important;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-espresso selection:bg-sand selection:text-espresso">
+
+  <main class="max-w-xl mx-auto px-4 sm:px-6 pt-10 pb-16">
+
+    <!-- 1. TOPO ESTILO LINK-IN-BIO -->
+    <header class="text-center border-b border-borderSand pb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 border border-espresso bg-linen rounded-[2px] mb-4">
+        <span id="brand-monogram" class="font-editorial text-2xl font-semibold tracking-widest text-espresso">CS</span>
+      </div>
+
+      <p id="brand-collection-badge" class="text-[11px] uppercase tracking-[0.22em] text-bronze font-medium mb-2">
+        Coleção Celebra
+      </p>
+
+      <h1 id="brand-name" class="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-espresso leading-tight">
+        Cah Store Moda Feminina
+      </h1>
+
+      <p id="brand-subtitle" class="mt-2.5 text-sm text-taupe max-w-md mx-auto leading-relaxed">
+        Por Carliane Pacheco. Moda feminina com bom gosto e qualidade em Recife e Olinda.
+      </p>
+
+      <div class="mt-6">
+        <a id="hero-whatsapp-cta"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="ui-transition inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 bg-espresso text-ivory text-xs uppercase tracking-[0.16em] font-medium border border-espresso rounded-[2px] hover:bg-bronze hover:border-bronze">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+          </svg>
+          <span>Pedir no WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. LISTA DE LINKS RÁPIDOS -->
+    <nav aria-label="Links rápidos" class="py-7 border-b border-borderSand">
+      <ul id="quick-links-list" class="space-y-2.5">
+        <!-- Renderizado via JS a partir de SITE_DATA -->
+      </ul>
+    </nav>
+
+    <!-- 3. VITRINE / PORTFÓLIO -->
+    <section id="vitrine" class="py-9 border-b border-borderSand">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-bronze font-medium block">Editorial &amp; Looks</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-0.5">Vitrine Coleção Celebra</h2>
+        </div>
+        <a id="ig-profile-top-link"
+           href="https://www.instagram.com/lojacahstore/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="ui-transition text-xs uppercase tracking-[0.14em] text-taupe hover:text-espresso underline underline-offset-4">
+          @lojacahstore
+        </a>
+      </div>
+
+      <!-- Destaques do Instagram -->
+      <div class="mb-5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-taupe mb-2.5">Destaques do Perfil</p>
+        <div id="highlights-strip" class="flex flex-wrap gap-2">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Filtro Funcional por Categoria -->
+      <div id="portfolio-filters" role="tablist" aria-label="Filtrar vitrine por categoria" class="flex flex-wrap gap-1.5 mb-6">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Grade Responsiva de Posts / Reels -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO DE PRODUTOS -->
+    <section id="catalogo" class="py-9 border-b border-borderSand">
+      <div class="mb-6">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-bronze font-medium block">Seleção Especial</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-0.5">Catálogo de Festas</h2>
+        <p class="text-xs text-taupe mt-1">Consulte disponibilidade de numeração e valores diretamente com nossa equipe.</p>
+      </div>
+
+      <div id="catalog-grid" class="grid grid-cols-1 gap-4">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+    <!-- 5. CONSTRUTOR RÁPIDO DE PEDIDO -->
+    <section id="pedido-rapido" class="py-9 border-b border-borderSand">
+      <div class="bg-linen border border-borderSand rounded-[2px] p-5 sm:p-6">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-bronze font-medium block">Atendimento Direto</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-0.5">Construtor Rápido de Pedido</h2>
+        <p class="text-xs text-taupe mt-1 mb-5">Monte sua solicitação em segundos e envie pronta para o nosso WhatsApp.</p>
+
+        <form id="order-builder-form" class="space-y-4">
+          <div>
+            <label for="order-product" class="block text-xs uppercase tracking-[0.12em] text-espresso font-medium mb-1.5">
+              1. Peça desejada
+            </label>
+            <select id="order-product"
+                    name="product"
+                    class="ui-transition w-full bg-ivory border border-borderSand rounded-[2px] px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-espresso">
+              <!-- Populado via JS -->
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="order-size" class="block text-xs uppercase tracking-[0.12em] text-espresso font-medium mb-1.5">
+                2. Tamanho / Variação
+              </label>
+              <select id="order-size"
+                      name="size"
+                      class="ui-transition w-full bg-ivory border border-borderSand rounded-[2px] px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-espresso">
+                <!-- Populado via JS -->
+              </select>
+            </div>
+
+            <div>
+              <label for="order-delivery" class="block text-xs uppercase tracking-[0.12em] text-espresso font-medium mb-1.5">
+                3. Entrega ou Retirada
+              </label>
+              <select id="order-delivery"
+                      name="delivery"
+                      class="ui-transition w-full bg-ivory border border-borderSand rounded-[2px] px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-espresso">
+                <!-- Populado via JS -->
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="order-notes" class="block text-xs uppercase tracking-[0.12em] text-espresso font-medium mb-1.5">
+              Observação opcional (cor, bairro ou horário)
+            </label>
+            <input id="order-notes"
+                   name="notes"
+                   type="text"
+                   placeholder="Ex: Bairro Casa Forte ou dúvida sobre medidas"
+                   class="ui-transition w-full bg-ivory border border-borderSand rounded-[2px] px-3.5 py-2.5 text-sm text-espresso placeholder:text-taupe/70 focus:outline-none focus:border-espresso" />
+          </div>
+
+          <div class="bg-ivory border border-borderSand rounded-[2px] p-3.5">
+            <span class="block text-[10px] uppercase tracking-[0.16em] text-taupe mb-1">Prévia da mensagem</span>
+            <p id="order-preview-text" class="text-xs text-espresso leading-relaxed"></p>
+          </div>
+
+          <button type="submit"
+                  class="ui-transition w-full inline-flex items-center justify-center gap-2.5 bg-espresso text-ivory text-xs uppercase tracking-[0.16em] font-medium py-3.5 px-5 border border-espresso rounded-[2px] hover:bg-bronze hover:border-bronze">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+            <span>Enviar Pedido no WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. RODAPÉ: HORÁRIOS, LOJAS E LINKS OFICIAIS -->
+    <footer id="localizacao" class="pt-9 text-xs text-taupe space-y-6">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-bronze font-medium block">Atendimento Presencial &amp; Online</span>
+        <h2 class="font-editorial text-2xl font-semibold text-espresso mt-0.5">Nossas Lojas e Horários</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-linen border border-borderSand rounded-[2px] p-4">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-bronze font-medium">Unidade Recife</p>
+          <p class="font-editorial text-lg font-semibold text-espresso mt-0.5">Boa Viagem</p>
+          <p class="mt-1.5 leading-relaxed text-espresso">Rua Visconde de Jequitinhonha, 2465</p>
+          <p class="text-taupe">Boa Viagem, Recife - PE</p>
+          <a href="https://maps.google.com/?q=Rua+Visconde+de+Jequitinhonha,+2465,+Boa+Viagem,+Recife+-+PE"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="ui-transition inline-block mt-3 text-[11px] uppercase tracking-[0.14em] text-espresso underline underline-offset-4 hover:text-bronze">
+            Abrir no Mapa
+          </a>
+        </div>
+
+        <div class="bg-linen border border-borderSand rounded-[2px] p-4">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-bronze font-medium">Unidade Olinda</p>
+          <p class="font-editorial text-lg font-semibold text-espresso mt-0.5">Fagundes Varela</p>
+          <p class="mt-1.5 leading-relaxed text-espresso">Av. Fagundes Varela, 365</p>
+          <p class="text-taupe">Jardim Atlântico, Olinda - PE</p>
+          <a href="https://maps.google.com/?q=Av.+Fagundes+Varela,+365,+Olinda+-+PE"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="ui-transition inline-block mt-3 text-[11px] uppercase tracking-[0.14em] text-espresso underline underline-offset-4 hover:text-bronze">
+            Abrir no Mapa
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-linen border border-borderSand rounded-[2px] p-4 space-y-1.5">
+        <p class="text-espresso font-medium">Horário de Funcionamento</p>
+        <p id="footer-hours" class="text-taupe">09h30 às 19h (horário especial de Natal)</p>
+        <p id="footer-delivery" class="text-taupe pt-1">Entregas em Recife e região metropolitana, ou retirada gratuita nas duas lojas físicas.</p>
+      </div>
+
+      <div class="pt-4 border-t border-borderSand flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <p class="font-editorial text-base font-semibold text-espresso">Cah Store Moda Feminina</p>
+          <p class="text-[11px] text-taupe">Por Carliane Pacheco</p>
+        </div>
+        <div class="flex flex-wrap gap-4 text-[11px] uppercase tracking-[0.14em]">
+          <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="ui-transition text-espresso hover:text-bronze underline underline-offset-4">WhatsApp</a>
+          <a id="footer-ig-link" href="https://www.instagram.com/lojacahstore/" target="_blank" rel="noopener noreferrer" class="ui-transition text-espresso hover:text-bronze underline underline-offset-4">Instagram</a>
+          <a href="#topo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="ui-transition text-taupe hover:text-espresso">Topo</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const SITE_DATA = {
+      business: {
+        monogram: "CS",
+        name: "Cah Store Moda Feminina",
+        founder: "Carliane Pacheco",
+        collection: "Coleção Celebra",
+        tagline: "Por Carliane Pacheco. Moda feminina com bom gosto e qualidade em Recife e Olinda.",
+        city: "Recife - PE",
+        whatsappNumber: "5581983126660",
+        defaultWhatsappMessage: "Olá! Vim pelo link da bio da Cah Store e gostaria de atendimento sobre a Coleção Celebra.",
+        instagramHandle: "@lojacahstore",
+        instagramUrl: "https://www.instagram.com/lojacahstore/",
+        hours: "09h30 às 19h (horário especial de Natal)",
+        deliverySummary: "Entregas em Recife e região, ou retirada nas lojas de Boa Viagem e Olinda.",
+      },
+      quickLinks: [
+        {
+          label: "Atendimento Direto no WhatsApp",
+          sublabel: "Consultoria de tamanhos, valores e disponibilidade",
+          type: "whatsapp",
+          primary: true,
+        },
+        {
+          label: "Vitrine Coleção Celebra",
+          sublabel: "Looks de festa, vestidos de renda e novidades",
+          href: "#vitrine",
+          type: "anchor",
+        },
+        {
+          label: "Catálogo e Consulta de Peças",
+          sublabel: "Vestido Bia, Renda Midi e seleção de Natal",
+          href: "#catalogo",
+          type: "anchor",
+        },
+        {
+          label: "Montar Pedido Rápido",
+          sublabel: "Escolha peça, tamanho e entrega em Recife ou retirada",
+          href: "#pedido-rapido",
+          type: "anchor",
+        },
+        {
+          label: "Lojas Físicas e Horários",
+          sublabel: "Boa Viagem (Recife) e Av. Fagundes Varela (Olinda)",
+          href: "#localizacao",
+          type: "anchor",
+        },
+        {
+          label: "Instagram Oficial @lojacahstore",
+          sublabel: "Acompanhe provadores, musas e reposições diárias",
+          href: "https://www.instagram.com/lojacahstore/",
+          type: "external",
+        },
+      ],
+      instagramHighlights: [
+        { title: "Musas", url: "https://www.instagram.com/lojacahstore/" },
+        { title: "TROCAS", url: "https://www.instagram.com/lojacahstore/" },
+        { title: "Entregas", url: "https://www.instagram.com/lojacahstore/" },
+        { title: "Feedback", url: "https://www.instagram.com/lojacahstore/" },
+        { title: "LOCALIZAÇÃO", url: "https://www.instagram.com/lojacahstore/" },
+      ],
+      portfolioCategories: ["Todos", "Coleção Celebra", "Vestidos de Renda", "Looks de Festa"],
+      portfolioPosts: [
+        {
+          id: "post-1",
+          code: "DgiFZjetnjV",
+          permalink: "https://www.instagram.com/lojacahstore/reel/DgiFZjetnjV/",
+          category: "Coleção Celebra",
+          tag: "Destaque Natal",
+          title: "Coleção Celebra: Curadoria de Fim de Ano",
+          caption: "Modelagens sofisticadas pensadas para as celebrações de Natal e Réveillon em Recife.",
+        },
+        {
+          id: "post-2",
+          code: "Dgh7D2zNzKx",
+          permalink: "https://www.instagram.com/lojacahstore/reel/Dgh7D2zNzKx/",
+          category: "Vestidos de Renda",
+          tag: "Renda & Leveza",
+          title: "Vestido Branco de Renda Midi",
+          caption: "Acabamento delicado em renda com decote nas costas, ideal para ocasiões especiais.",
+        },
+        {
+          id: "post-3",
+          code: "Dgh3pLnNHtY",
+          permalink: "https://www.instagram.com/lojacahstore/reel/Dgh3pLnNHtY/",
+          category: "Looks de Festa",
+          tag: "Versatilidade",
+          title: "Vestido Bia: Da Rasteira ao Salto",
+          caption: "Caimento impecável que transita com naturalidade entre produções diurnas e noturnas.",
+        },
+      ],
+      catalog: [
+        {
+          id: "vestido-bia",
+          name: "Vestido Bia",
+          collection: "Coleção Celebra",
+          description: "Peça-chave da temporada com caimento fluido e versatilidade para usar da rasteira ao salto.",
+          price: "Sob consulta",
+          sizes: ["P", "M", "G"],
+        },
+        {
+          id: "vestido-renda-midi",
+          name: "Vestido Branco de Renda Midi",
+          collection: "Coleção Celebra",
+          description: "Confeccionado em renda trabalhada com comprimento midi e detalhe de costas abertas.",
+          price: "Sob consulta",
+          sizes: ["P", "M", "G"],
+        },
+        {
+          id: "look-festa-celebra",
+          name: "Look Festa Coleção Celebra",
+          collection: "Edição de Natal",
+          description: "Produção completa selecionada pela curadoria de Carliane Pacheco para festas e confraternizações.",
+          price: "Sob consulta",
+          sizes: ["P", "M", "G", "Consultar numeração"],
+        },
+      ],
+      orderOptions: {
+        sizes: ["P", "M", "G", "Tamanho Único", "Preciso de ajuda com medidas"],
+        deliveryModes: [
+          "Entrega em Recife / Região",
+          "Retirada - Loja Boa Viagem (Recife)",
+          "Retirada - Loja Fagundes Varela (Olinda)",
+        ],
+      },
+    };
+
+    function buildWhatsAppUrl(message) {
+      const encoded = encodeURIComponent(message);
+      return `https://wa.me/${SITE_DATA.business.whatsappNumber}?text=${encoded}`;
+    }
+
+    function initHeaderAndFooter() {
+      const { business } = SITE_DATA;
+      document.getElementById("brand-monogram").textContent = business.monogram;
+      document.getElementById("brand-collection-badge").textContent = business.collection;
+      document.getElementById("brand-name").textContent = business.name;
+      document.getElementById("brand-subtitle").textContent = business.tagline;
+
+      const defaultWaUrl = buildWhatsAppUrl(business.defaultWhatsappMessage);
+      document.getElementById("hero-whatsapp-cta").href = defaultWaUrl;
+      document.getElementById("footer-wa-link").href = defaultWaUrl;
+      document.getElementById("footer-ig-link").href = business.instagramUrl;
+      document.getElementById("ig-profile-top-link").href = business.instagramUrl;
+      document.getElementById("ig-profile-top-link").textContent = business.instagramHandle;
+      document.getElementById("footer-hours").textContent = business.hours;
+      document.getElementById("footer-delivery").textContent = business.deliverySummary;
+    }
+
+    function renderQuickLinks() {
+      const container = document.getElementById("quick-links-list");
+      container.innerHTML = SITE_DATA.quickLinks
+        .map((link) => {
+          const href =
+            link.type === "whatsapp"
+              ? buildWhatsAppUrl(SITE_DATA.business.defaultWhatsappMessage)
+              : link.href;
+          const isExternal = link.type === "whatsapp" || link.type === "external";
+          const targetAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : "";
+          const cardClasses = link.primary
+            ? "bg-linen border-espresso hover:bg-sand"
+            : "bg-linen border-borderSand hover:border-espresso hover:bg-sand/60";
+
+          return `
+            <li>
+              <a href="${href}" ${targetAttrs}
+                 class="ui-transition group flex items-center justify-between gap-4 w-full px-4 py-3.5 border ${cardClasses} rounded-[2px]">
+                <div class="text-left">
+                  <span class="block text-sm font-medium text-espresso">${link.label}</span>
+                  <span class="block text-xs text-taupe mt-0.5">${link.sublabel}</span>
+                </div>
+                <svg class="w-4 h-4 text-taupe group-hover:text-espresso shrink-0 ui-transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </li>
+          `;
+        })
+        .join("");
+    }
+
+    function renderHighlights() {
+      const container = document.getElementById("highlights-strip");
+      container.innerHTML = SITE_DATA.instagramHighlights
+        .map(
+          (item) => `
+          <a href="${item.url}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="ui-transition inline-flex items-center gap-1.5 px-3 py-1.5 bg-linen border border-borderSand rounded-[2px] text-[11px] uppercase tracking-[0.12em] text-espresso hover:border-espresso hover:bg-sand">
+            <span class="w-1.5 h-1.5 bg-bronze inline-block"></span>
+            <span>${item.title}</span>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    let activeCategory = "Todos";
+    let embedScriptRequested = false;
+
+    function loadInstagramEmbedScript() {
+      if (window.instgrm && window.instgrm.Embeds) {
+        window.instgrm.Embeds.process();
+        return;
+      }
+      if (embedScriptRequested) return;
+      embedScriptRequested = true;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.defer = true;
+      script.src = "https://www.instagram.com/embed.js";
+      script.onload = () => {
+        if (window.instgrm && window.instgrm.Embeds) {
+          window.instgrm.Embeds.process();
+        }
+      };
+      script.onerror = () => {
+        activateAllEmbedFallbacks();
+      };
+      document.body.appendChild(script);
+    }
+
+    function activateAllEmbedFallbacks() {
+      document.querySelectorAll("[data-embed-wrapper]").forEach((wrapper) => {
+        const skeleton = wrapper.querySelector("[data-embed-skeleton]");
+        const fallback = wrapper.querySelector("[data-embed-fallback]");
+        if (skeleton) skeleton.classList.add("hidden");
+        if (fallback) fallback.classList.remove("hidden");
+      });
+    }
+
+    function monitorEmbeds() {
+      const wrappers = document.querySelectorAll("[data-embed-wrapper]");
+      wrappers.forEach((wrapper) => {
+        const skeleton = wrapper.querySelector("[data-embed-skeleton]");
+        const fallback = wrapper.querySelector("[data-embed-fallback]");
+        const slot = wrapper.querySelector("[data-embed-slot]");
+
+        let resolved = false;
+        const observer = new MutationObserver(() => {
+          const iframe = slot.querySelector("iframe");
+          if (iframe) {
+            resolved = true;
+            if (skeleton) skeleton.classList.add("hidden");
+            if (fallback) fallback.classList.add("hidden");
+            observer.disconnect();
+          }
+        });
+
+        observer.observe(slot, { childList: true, subtree: true });
+
+        // Fallback elegante garantido caso o embed oficial seja bloqueado ou demore
+        setTimeout(() => {
+          if (!resolved) {
+            observer.disconnect();
+            if (skeleton) skeleton.classList.add("hidden");
+            if (fallback) fallback.classList.remove("hidden");
+          }
+        }, 3800);
+      });
+    }
+
+    function renderPortfolioFilters() {
+      const container = document.getElementById("portfolio-filters");
+      container.innerHTML = SITE_DATA.portfolioCategories
+        .map((category) => {
+          const isActive = category === activeCategory;
+          const classes = isActive
+            ? "bg-espresso text-ivory border-espresso"
+            : "bg-ivory text-taupe border-borderSand hover:border-espresso hover:text-espresso";
+          return `
+            <button type="button"
+                    role="tab"
+                    aria-selected="${isActive}"
+                    data-category="${category}"
+                    class="ui-transition px-3 py-1.5 text-xs border rounded-[2px] ${classes}">
+              ${category}
+            </button>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll("button[data-category]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-category");
+          renderPortfolioFilters();
+          renderPortfolioGrid();
+        });
+      });
+    }
+
+    function renderPortfolioGrid() {
+      const container = document.getElementById("portfolio-grid");
+      const filtered =
+        activeCategory === "Todos"
+          ? SITE_DATA.portfolioPosts
+          : SITE_DATA.portfolioPosts.filter((p) => p.category === activeCategory);
+
+      container.innerHTML = filtered
+        .map((post) => {
+          const waInquiry = buildWhatsAppUrl(
+            `Olá! Vi o post "${post.title}" no Instagram da Cah Store e gostaria de saber mais detalhes.`
+          );
+
+          return `
+            <article class="bg-linen border border-borderSand rounded-[2px] flex flex-col justify-between overflow-hidden">
+              <!-- Container de Embed com Skeleton 4:5 e Fallback Editorial -->
+              <div data-embed-wrapper class="relative w-full aspect-[4/5] bg-sand/50 border-b border-borderSand overflow-hidden">
+                <!-- Skeleton Loader no aspect-ratio real -->
+                <div data-embed-skeleton class="skeleton-linen absolute inset-0 flex flex-col justify-between p-4 z-10 pointer-events-none">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 bg-borderSand/80 rounded-[2px]"></div>
+                    <div class="h-2.5 w-24 bg-borderSand/80"></div>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="h-2.5 w-3/4 bg-borderSand/80"></div>
+                    <div class="h-2.5 w-1/2 bg-borderSand/80"></div>
+                  </div>
+                </div>
+
+                <!-- Slot oficial Instagram Embed -->
+                <div data-embed-slot class="w-full h-full overflow-y-auto">
+                  <blockquote class="instagram-media"
+                              data-instgrm-permalink="${post.permalink}?utm_source=ig_embed&amp;utm_campaign=loading"
+                              data-instgrm-version="14">
+                  </blockquote>
+                </div>
+
+                <!-- Fallback visual elegante caso o embed não carregue -->
+                <div data-embed-fallback class="hidden absolute inset-0 bg-linen p-5 flex flex-col justify-between z-20">
+                  <div class="flex items-center justify-between border-b border-borderSand pb-3">
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-bronze font-medium">${post.tag}</span>
+                    <span class="text-[11px] text-taupe">${SITE_DATA.business.instagramHandle}</span>
+                  </div>
+
+                  <div class="my-auto py-4">
+                    <p class="font-editorial text-2xl font-semibold text-espresso leading-snug">${post.title}</p>
+                    <p class="text-xs text-taupe mt-2 leading-relaxed">${post.caption}</p>
+                  </div>
+
+                  <div class="pt-3 border-t border-borderSand flex items-center justify-between gap-2">
+                    <a href="${post.permalink}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="ui-transition inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-espresso font-medium hover:text-bronze">
+                      <span>Ver Reel no Instagram</span>
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <path d="M7 17L17 7" />
+                        <path d="M8 7h9v9" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Legenda e ação direta -->
+              <div class="p-4 flex flex-col justify-between flex-1">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.16em] text-bronze font-medium">${post.category}</span>
+                  <h3 class="font-editorial text-xl font-semibold text-espresso mt-0.5">${post.title}</h3>
+                  <p class="text-xs text-taupe mt-1 leading-relaxed">${post.caption}</p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-borderSand flex items-center justify-between gap-2">
+                  <a href="${post.permalink}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="ui-transition text-[11px] uppercase tracking-[0.12em] text-taupe hover:text-espresso underline underline-offset-4">
+                    Abrir Post
+                  </a>
+                  <a href="${waInquiry}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="ui-transition text-[11px] uppercase tracking-[0.12em] text-espresso font-medium hover:text-bronze">
+                    Consultar Look
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      loadInstagramEmbedScript();
+      monitorEmbeds();
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalog-grid");
+      container.innerHTML = SITE_DATA.catalog
+        .map((item) => {
+          const itemMessage = `Olá! Gostaria de consultar disponibilidade e valor do item: ${item.name} (${item.collection}).`;
+          const itemWaUrl = buildWhatsAppUrl(itemMessage);
+
+          return `
+            <article class="bg-linen border border-borderSand rounded-[2px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5 max-w-md">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] uppercase tracking-[0.16em] text-bronze font-medium">${item.collection}</span>
+                  <span class="text-[10px] text-taupe">|</span>
+                  <span class="text-[11px] text-taupe">Grade: ${item.sizes.join(", ")}</span>
+                </div>
+                <h3 class="font-editorial text-2xl font-semibold text-espresso">${item.name}</h3>
+                <p class="text-xs text-taupe leading-relaxed">${item.description}</p>
+              </div>
+
+              <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-borderSand">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-[0.14em] text-taupe">Valor</span>
+                  <span class="font-editorial text-lg font-semibold text-espresso">${item.price}</span>
+                </div>
+
+                <a href="${itemWaUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="ui-transition inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-ivory border border-espresso text-espresso text-[11px] uppercase tracking-[0.14em] font-medium rounded-[2px] hover:bg-espresso hover:text-ivory">
+                  <span>Consultar Peça</span>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function initOrderBuilder() {
+      const productSelect = document.getElementById("order-product");
+      const sizeSelect = document.getElementById("order-size");
+      const deliverySelect = document.getElementById("order-delivery");
+      const notesInput = document.getElementById("order-notes");
+      const previewEl = document.getElementById("order-preview-text");
+      const form = document.getElementById("order-builder-form");
+
+      SITE_DATA.catalog.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.name;
+        opt.textContent = `${item.name} (${item.price})`;
+        productSelect.appendChild(opt);
+      });
+
+      const customOpt = document.createElement("option");
+      customOpt.value = "Outro modelo visto no Instagram @lojacahstore";
+      customOpt.textContent = "Outro modelo visto no Instagram";
+      productSelect.appendChild(customOpt);
+
+      SITE_DATA.orderOptions.sizes.forEach((size) => {
+        const opt = document.createElement("option");
+        opt.value = size;
+        opt.textContent = size;
+        sizeSelect.appendChild(opt);
+      });
+
+      SITE_DATA.orderOptions.deliveryModes.forEach((mode) => {
+        const opt = document.createElement("option");
+        opt.value = mode;
+        opt.textContent = mode;
+        deliverySelect.appendChild(opt);
+      });
+
+      function composeMessage() {
+        const product = productSelect.value;
+        const size = sizeSelect.value;
+        const delivery = deliverySelect.value;
+        const notes = notesInput.value.trim();
+
+        let msg = `Olá, Cah Store! Gostaria de consultar disponibilidade e valor para pedido:\n- Peça: ${product}\n- Tamanho/Variação: ${size}\n- Modalidade: ${delivery}`;
+        if (notes) {
+          msg += `\n- Observação: ${notes}`;
+        }
+        return msg;
+      }
+
+      function updatePreview() {
+        previewEl.textContent = composeMessage();
+      }
+
+      [productSelect, sizeSelect, deliverySelect].forEach((el) => {
+        el.addEventListener("change", updatePreview);
+      });
+      notesInput.addEventListener("input", updatePreview);
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const url = buildWhatsAppUrl(composeMessage());
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      updatePreview();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initHeaderAndFooter();
+      renderQuickLinks();
+      renderHighlights();
+      renderPortfolioFilters();
+      renderPortfolioGrid();
+      renderCatalog();
+      initOrderBuilder();
+    });
+  </script>
+</body>
+</html>
