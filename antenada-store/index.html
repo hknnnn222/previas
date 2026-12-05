@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antenada Store — Moda Feminina Atemporal | Recife</title>
+  <meta name="description" content="Antenada Store — Moda feminina atemporal, versátil e com propósito. Curadoria de Fiama Oliveira em Boa Viagem, Recife-PE.">
+
+  <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creme: {
+              DEFAULT: '#F7F2E9',
+              escuro: '#EFE7D8'
+            },
+            dourado: {
+              DEFAULT: '#B08D2E',
+              brilho: '#C9A227',
+              rose: '#D9B48F'
+            },
+            marrom: {
+              DEFAULT: '#4A3226',
+              profundo: '#3A261C'
+            },
+            cetim: '#17130F',
+            planta: '#5C6650',
+            whatsapp: {
+              DEFAULT: '#25D366',
+              escuro: '#1EBE5D'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-creme: #F7F2E9;
+      --bg-creme-alt: #EFE7D8;
+      --gold-primary: #B08D2E;
+      --gold-accent: #C9A227;
+      --brown-deep: #4A3226;
+      --satin-black: #17130F;
+      --rose-gold: #D9B48F;
+      --plant-green: #5C6650;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-creme);
+      color: var(--satin-black);
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-creme);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(176, 141, 46, 0.45), transparent);
+    }
+
+    .gold-ring {
+      box-shadow: 0 0 0 2px #C9A227, 0 0 0 5px rgba(201, 162, 39, 0.22);
+    }
+
+    .btn-transition {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 200ms ease,
+                  border-color 200ms ease,
+                  color 200ms ease;
+    }
+
+    .btn-transition:hover {
+      transform: translateY(-1.5px);
+    }
+
+    .btn-transition:active {
+      transform: translateY(0);
+    }
+
+    .card-transition {
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 250ms ease;
+    }
+
+    .card-transition:hover {
+      transform: translateY(-2px);
+      border-color: #C9A227;
+    }
+
+    .img-zoom {
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .img-zoom {
+      transform: scale(1.03);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .btn-transition:hover,
+      .card-transition:hover,
+      .group:hover .img-zoom {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-creme text-cetim min-h-screen flex flex-col selection:bg-dourado selection:text-white">
+
+  <!-- 1) HERO EM MARROM PROFUNDO -->
+  <header class="bg-marrom text-creme pt-10 pb-11 px-5 relative overflow-hidden">
+    <!-- Detalhe botânico sutil -->
+    <div class="max-w-2xl mx-auto flex flex-col items-center text-center relative z-10">
+
+      <!-- Logo em círculo com anel dourado e fallback "AS" -->
+      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-creme-escuro gold-ring overflow-hidden flex items-center justify-center mb-5 relative">
+        <img
+          id="brand-logo"
+          src="./img/logo.jpg"
+          alt="Antenada Store"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+        >
+        <div id="logo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-creme-escuro text-dourado">
+          <span class="font-editorial text-4xl font-semibold tracking-wider leading-none">AS</span>
+          <span class="text-[9px] uppercase tracking-[0.22em] text-marrom mt-1">Store</span>
+        </div>
+      </div>
+
+      <!-- Selo dourado -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-dourado-brilho/60 bg-marrom-profundo/70 mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-dourado-brilho"></span>
+        <span class="text-[11px] sm:text-xs font-medium tracking-wide text-dourado-rose">
+          Moda feminina atemporal • Boa Viagem, Recife
+        </span>
+      </div>
+
+      <!-- Nome e Handle -->
+      <h1 id="store-name" class="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-creme leading-tight">
+        Antenada Store
+      </h1>
+      <a
+        id="store-handle-link"
+        href="https://www.instagram.com/antenadastoree/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs sm:text-sm font-normal tracking-widest text-dourado-rose hover:text-dourado-brilho btn-transition mt-1"
+      >
+        @antenadastoree • 4.376 seguidores
+      </a>
+
+      <!-- Curadoria / Bio -->
+      <p class="mt-4 max-w-md text-xs sm:text-sm leading-relaxed text-creme/90 font-light">
+        Moda feminina atemporal, versátil e com propósito. Curadoria de <strong class="font-medium text-dourado-rose">Fiama Oliveira</strong> com peças em cetim, conjuntos elegantes, bolsas e acessórios para o dia a dia e ocasiões especiais.
+      </p>
+
+      <!-- Botões Principais Hero -->
+      <div class="mt-7 w-full max-w-md grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a
+          id="hero-whatsapp-btn"
+          href="https://wa.me/5581992398236?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Antenada%20Store%20e%20gostaria%20de%20atendimento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-transition w-full py-3.5 px-5 rounded-full bg-whatsapp hover:bg-whatsapp-escuro text-cetim font-semibold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Atendimento WhatsApp</span>
+        </a>
+
+        <a
+          id="hero-instagram-btn"
+          href="https://www.instagram.com/antenadastoree/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-transition w-full py-3.5 px-5 rounded-full border border-dourado-brilho/80 bg-marrom-profundo/60 hover:bg-dourado hover:text-creme text-creme font-medium text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Seguir no Instagram</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2) FAIXA FINA DOURADA DE DESTAQUES -->
+  <div class="bg-dourado text-creme py-2.5 px-4 border-y border-dourado-brilho">
+    <p class="max-w-2xl mx-auto text-center text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em]">
+      Peças atemporais &nbsp;•&nbsp; Conjuntos em cetim &nbsp;•&nbsp; Bolsas e acessórios
+    </p>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 sm:px-6 py-9 space-y-10">
+
+    <!-- 3) VITRINE / PORTFÓLIO -->
+    <section aria-labelledby="vitrine-heading">
+      <div class="text-center mb-6">
+        <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-dourado font-semibold mb-1">
+          Curadoria Exclusiva
+        </span>
+        <h2 id="vitrine-heading" class="font-editorial text-3xl sm:text-4xl font-semibold text-marrom">
+          Destaques da Vitrine
+        </h2>
+        <p class="text-xs sm:text-sm text-marrom/80 mt-1 max-w-md mx-auto">
+          Conjuntos em cetim dourado, rosé e preto, macacões, saias, shorts, pijamas, bolsas e acessórios.
+        </p>
+      </div>
+
+      <!-- Grade 2 colunas (mobile 1 coluna) -->
+      <div id="vitrine-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Cards renderizados via JS a partir de SITE_DATA -->
+      </div>
+
+      <!-- Tags discretas de categorias extras -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-creme-escuro border border-dourado/30 text-[11px] font-medium text-marrom">
+          Conjunto Atena (P, M e G)
+        </span>
+        <span class="px-3 py-1 rounded-full bg-creme-escuro border border-dourado/30 text-[11px] font-medium text-marrom">
+          Macacão &amp; Saias
+        </span>
+        <span class="px-3 py-1 rounded-full bg-creme-escuro border border-dourado/30 text-[11px] font-medium text-marrom">
+          Shorts &amp; Pijamas
+        </span>
+        <span class="px-3 py-1 rounded-full bg-creme-escuro border border-dourado/30 text-[11px] font-medium text-marrom">
+          Bolsas, Brincos, Cordão e Tornozeleira
+        </span>
+      </div>
+    </section>
+
+    <div class="gold-hairline" aria-hidden="true"></div>
+
+    <!-- 4) SEÇÃO COMO COMPRAR -->
+    <section aria-labelledby="como-comprar-heading" class="bg-white rounded-3xl p-6 sm:p-8 border border-dourado/25">
+      <div class="text-center mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-creme-escuro text-dourado text-[10px] font-semibold uppercase tracking-[0.2em] mb-2">
+          Atendimento Personalizado
+        </span>
+        <h2 id="como-comprar-heading" class="font-editorial text-3xl font-semibold text-marrom">
+          Como Comprar
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-creme/70 border border-dourado/20 p-4 text-center">
+          <div class="w-8 h-8 rounded-full bg-marrom text-creme font-editorial text-lg font-semibold flex items-center justify-center mx-auto mb-2.5 border border-dourado-brilho">
+            1
+          </div>
+          <h3 class="font-editorial text-xl font-semibold text-marrom mb-1">Chame no WhatsApp</h3>
+          <p class="text-xs text-cetim/80 leading-relaxed">
+            Clique no botão da peça desejada ou inicie uma conversa direta com nossa equipe.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-creme/70 border border-dourado/20 p-4 text-center">
+          <div class="w-8 h-8 rounded-full bg-marrom text-creme font-editorial text-lg font-semibold flex items-center justify-center mx-auto mb-2.5 border border-dourado-brilho">
+            2
+          </div>
+          <h3 class="font-editorial text-xl font-semibold text-marrom mb-1">Escolha a peça</h3>
+          <p class="text-xs text-cetim/80 leading-relaxed">
+            Consulte disponibilidade de cores, numeração e combinações com bolsas e acessórios.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-creme/70 border border-dourado/20 p-4 text-center">
+          <div class="w-8 h-8 rounded-full bg-marrom text-creme font-editorial text-lg font-semibold flex items-center justify-center mx-auto mb-2.5 border border-dourado-brilho">
+            3
+          </div>
+          <h3 class="font-editorial text-xl font-semibold text-marrom mb-1">Combine seu atendimento</h3>
+          <p class="text-xs text-cetim/80 leading-relaxed">
+            Combine a retirada na loja física em Boa Viagem ou siga com o atendimento online.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-hairline" aria-hidden="true"></div>
+
+    <!-- 5) SEÇÃO VISITE A LOJA -->
+    <section aria-labelledby="visite-loja-heading" class="bg-white rounded-3xl p-6 sm:p-8 border border-dourado/25 relative overflow-hidden">
+      <!-- Detalhe verde planta da loja -->
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-planta"></span>
+        <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-planta">
+          Loja Física • Recife-PE
+        </span>
+      </div>
+
+      <h2 id="visite-loja-heading" class="font-editorial text-3xl sm:text-4xl font-semibold text-marrom text-center mb-6">
+        Visite a Loja
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <!-- Endereço -->
+        <div class="rounded-2xl bg-creme/65 p-5 border border-dourado/20">
+          <div class="flex items-center gap-2 text-dourado mb-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+            </svg>
+            <h3 class="font-editorial text-xl font-semibold text-marrom">Endereço</h3>
+          </div>
+          <p id="store-address" class="text-xs sm:text-sm text-cetim/85 leading-relaxed">
+            Av. Visconde de Jequitinhonha, 209, sala 805 (8º andar), Empresarial Visconde de Jequitinhonha, Boa Viagem, Recife-PE
+          </p>
+
+          <a
+            id="maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=Av.+Visconde+de+Jequitinhonha,+209,+Boa+Viagem,+Recife+-+PE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-transition mt-4 w-full py-3 px-4 rounded-2xl bg-marrom hover:bg-marrom-profundo text-creme text-xs font-medium tracking-wide flex items-center justify-center gap-2 border border-dourado/40"
+          >
+            <svg class="w-4 h-4 text-dourado-brilho shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
+            </svg>
+            <span>Abrir no Google Maps</span>
+          </a>
+        </div>
+
+        <!-- Horários -->
+        <div class="rounded-2xl bg-creme/65 p-5 border border-dourado/20">
+          <div class="flex items-center gap-2 text-dourado mb-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h3 class="font-editorial text-xl font-semibold text-marrom">Horário de Funcionamento</h3>
+          </div>
+          <ul id="store-hours" class="space-y-2.5 text-xs sm:text-sm text-cetim/85">
+            <!-- Preenchido via JS a partir de SITE_DATA -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6) RODAPÉ -->
+  <footer class="bg-marrom text-creme border-t border-dourado-brilho/40 py-8 px-5 mt-6">
+    <div class="max-w-2xl mx-auto flex flex-col items-center text-center gap-3">
+      <a
+        href="https://www.instagram.com/antenadastoree/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-transition inline-flex items-center gap-2 px-4 py-2 rounded-full border border-dourado-brilho/60 text-dourado-rose hover:text-creme hover:bg-dourado/20 text-xs font-medium tracking-wider"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>@antenadastoree</span>
+      </a>
+      <p class="font-editorial text-lg text-creme/95 tracking-wide">
+        Antenada Store — Boa Viagem, Recife
+      </p>
+    </div>
+  </footer>
+
+  <!-- DADOS E RENDERIZAÇÃO VANILLA JS -->
+  <script>
+    const SITE_DATA = {
+      nome: "Antenada Store",
+      instagram: "@antenadastoree",
+      instagramUrl: "https://www.instagram.com/antenadastoree/",
+      whatsapp: "5581992398236",
+      whatsappUrl: "https://wa.me/5581992398236",
+      endereco: "Av. Visconde de Jequitinhonha, 209, sala 805 (8º andar), Empresarial Visconde de Jequitinhonha, Boa Viagem, Recife-PE",
+      horarios: [
+        { dia: "Segunda-feira", periodo: "10h às 18h" },
+        { dia: "Terça a sexta", periodo: "9h30 às 18h" },
+        { dia: "Sábado", periodo: "Atendimento online ou com hora marcada na loja física" }
+      ],
+      produtos: [
+        {
+          id: "post1",
+          imagem: "./img/post1.jpg",
+          alt: "Manequins com conjuntos dourado e marrom",
+          titulo: "Conjuntos dourado e marrom",
+          descricao: "Blusa de cetim dourada com calça ampla e corset marrom — vitrine da loja",
+          postUrl: "https://www.instagram.com/p/Dgh1fdvEVoK/"
+        },
+        {
+          id: "post2",
+          imagem: "./img/post2.jpg",
+          alt: "Conjunto de cetim rosé com bolsa creme",
+          titulo: "Conjunto de cetim rosé",
+          descricao: "Saia e blusa em cetim rosé com brilhos, bolsa creme e brincos",
+          postUrl: "https://www.instagram.com/p/DghzecbkTTa/"
+        },
+        {
+          id: "post3",
+          imagem: "./img/post3.jpg",
+          alt: "Conjunto Atena preto de cetim",
+          titulo: "Conjunto Atena — preto",
+          descricao: "Conjunto Atena em cetim preto com brilhos, tamanhos P, M e G, com bolsa preta",
+          postUrl: "https://www.instagram.com/p/Dgh1B0jkRbG/"
+        },
+        {
+          id: "post4",
+          imagem: "./img/post4.jpg",
+          alt: "Conjunto de cetim dourado claro com bolsa creme",
+          titulo: "Conjunto de cetim dourado",
+          descricao: "Shorts e blusa em cetim dourado claro com brilhos, bolsa creme e joias douradas",
+          postUrl: "https://www.instagram.com/p/DghyOishFuM/"
+        }
+      ]
+    };
+
+    (function initStorePage() {
+      const vitrineGrid = document.getElementById("vitrine-grid");
+      if (vitrineGrid) {
+        vitrineGrid.innerHTML = SITE_DATA.produtos.map(function(item) {
+          const mensagem = encodeURIComponent("Olá! Gostaria de saber mais sobre a peça \"" + item.titulo + "\" da Antenada Store.");
+          const linkWhatsapp = SITE_DATA.whatsappUrl + "?text=" + mensagem;
+          return "<article class=\"group bg-white rounded-3xl overflow-hidden border border-dourado/25 card-transition flex flex-col justify-between\">" +
+            "<div>" +
+            "<a href=\"" + item.postUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"block bg-creme-escuro overflow-hidden relative\">" +
+            "<img src=\"" + item.imagem + "\" alt=\"" + item.alt + "\" class=\"w-full aspect-[4/5] object-cover img-zoom\" loading=\"lazy\" onerror=\"this.style.display='none'\">" +
+            "</a>" +
+            "<div class=\"p-5 pb-3\">" +
+            "<div class=\"flex items-start justify-between gap-2\">" +
+            "<h3 class=\"font-editorial text-2xl font-semibold text-marrom leading-snug\">" + item.titulo + "</h3>" +
+            "<a href=\"" + item.postUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Ver publicação no Instagram\" class=\"text-dourado hover:text-marrom btn-transition p-1 shrink-0\" aria-label=\"Ver " + item.titulo + " no Instagram\"></a>" +
+            "</div>" +
+            "<p class=\"text-xs text-cetim/75 leading-relaxed mt-1.5\">" + item.descricao + "</p>" +
+            "</div></div>" +
+            "<div class=\"px-5 pb-5 pt-2\">" +
+            "<a href=\"" + linkWhatsapp + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"btn-transition w-full py-3 px-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-escuro text-cetim font-semibold text-xs tracking-wide flex items-center justify-center gap-2\">" +
+            "<svg class=\"w-4 h-4 fill-current shrink-0\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z\"/></svg>" +
+            "<span>Pedir no WhatsApp</span></a></div></article>";
+        }).join("");
+      }
+
+      const storeHoursList = document.getElementById("store-hours");
+      if (storeHoursList) {
+        storeHoursList.innerHTML = SITE_DATA.horarios.map(function(h) {
+          return "<li class=\"flex flex-col border-b border-dourado/15 pb-2 last:border-b-0 last:pb-0\"><span class=\"font-semibold text-marrom\">" + h.dia + "</span><span class=\"text-cetim/80\">" + h.periodo + "</span></li>";
+        }).join("");
+      }
+    })();
+  </script>
+</body>
+</html>
