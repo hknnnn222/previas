@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dama Modas — Moda Feminina | Recife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              DEFAULT: '#B08D2E',
+              light: '#C9A227',
+              soft: '#DFC77B',
+            },
+            offwhite: '#F6F1E9',
+            lightgray: '#E9E6E0',
+            warmbeige: '#EDE4D5',
+            crimson: '#8E1B23',
+            olive: '#7A7D5A',
+            navy: '#1F2A44',
+            whatsapp: '#1E8E4A',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Jost"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F6F1E9;
+      color: #1F2A44;
+      font-family: 'Jost', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .gold-ring {
+      background: linear-gradient(135deg, #C9A227 0%, #B08D2E 50%, #DFC77B 100%);
+      padding: 3px;
+    }
+
+    .gold-frame {
+      border: 1px solid rgba(201, 162, 39, 0.45);
+    }
+
+    .card-shadow {
+      box-shadow: 0 10px 28px -8px rgba(31, 42, 68, 0.08), 0 2px 8px -2px rgba(176, 141, 46, 0.08);
+    }
+
+    .btn-transition {
+      transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .btn-transition:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-transition:active {
+      transform: translateY(0);
+    }
+
+    .img-zoom {
+      transition: transform 280ms ease;
+    }
+
+    .group:hover .img-zoom {
+      transform: scale(1.03);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .btn-transition:hover,
+      .group:hover .img-zoom {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-gold-light/30 selection:text-navy">
+
+  <!-- Faixa Superior Marinho Profundo com Detalhes Dourados -->
+  <div class="w-full bg-navy text-offwhite border-b border-gold-light/50">
+    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs tracking-widest uppercase">
+      <span class="text-gold-soft font-medium">Graças • Recife-PE</span>
+      <span class="text-offwhite/90 font-normal">66,7 mil seguidores</span>
+    </div>
+  </div>
+
+  <main class="w-full max-w-2xl mx-auto px-4 pt-6 pb-12 space-y-8">
+
+    <!-- 1) HERO COM MOLDURA DOURADA FINA -->
+    <section class="relative bg-white/80 backdrop-blur-sm rounded-3xl gold-frame card-shadow overflow-hidden">
+      <div class="h-24 bg-navy relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#C9A227 1px, transparent 1px); background-size: 16px 16px;"></div>
+        <div class="absolute bottom-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-gold-light to-transparent"></div>
+      </div>
+
+      <div class="px-6 pb-8 -mt-14 text-center relative">
+        <!-- Logo em Círculo com Anel Dourado -->
+        <div class="w-28 h-28 mx-auto rounded-full gold-ring shadow-md bg-lightgray">
+          <div class="w-full h-full rounded-full overflow-hidden bg-lightgray flex items-center justify-center relative">
+            <img
+              id="brand-logo"
+              src="./img/logo.jpg"
+              alt="Dama Modas"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+            >
+            <span id="logo-fallback" class="hidden font-serif-display text-2xl font-bold tracking-wider text-gold">DM</span>
+          </div>
+        </div>
+
+        <!-- Selo -->
+        <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-warmbeige/80 border border-gold/30 text-xs font-medium tracking-wider uppercase text-navy">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+          <span>Moda feminina • Recife-PE</span>
+        </div>
+
+        <!-- Nome e Instagram -->
+        <h1 id="store-name" class="mt-3 font-serif-display text-3xl sm:text-4xl font-semibold text-navy tracking-tight">
+          Dama Modas
+        </h1>
+        <a
+          id="store-ig-handle"
+          href="https://www.instagram.com/lojadamamodas/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block mt-1 text-sm font-medium text-gold hover:text-navy btn-transition"
+        >
+          @lojadamamodas • 66,7 mil seguidores
+        </a>
+
+        <p class="mt-3 max-w-md mx-auto text-sm sm:text-base text-navy/85 leading-relaxed">
+          Moda feminina elegante, vestidos de festa e de tricot, looks para fim de ano e peças confortáveis que alongam a silhueta e marcam a cintura.
+        </p>
+
+        <!-- Botões Principais -->
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            id="hero-wa-btn"
+            href="https://wa.me/5581985587777?text=Ol%C3%A1%21%20Vim%20pelo%20link%20da%20bio%20da%20Dama%20Modas%20e%20gostaria%20de%20atendimento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-whatsapp text-white font-medium text-sm tracking-wide shadow-sm hover:brightness-95 btn-transition"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.97A9.934 9.934 0 0 0 19.08 4.92 9.926 9.926 0 0 0 12.031 2zm5.816 14.254c-.246.693-1.434 1.324-1.984 1.406-.508.076-1.15.108-1.855-.117-.428-.136-.977-.318-1.678-.621-2.953-1.275-4.881-4.246-5.029-4.443-.147-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.031-2.459.271-.295.59-.369.787-.369.197 0 .394.002.566.01.182.009.426-.069.666.508.246.59.836 2.041.91 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.384-.443.516-.148.148-.301.308-.129.603.172.295.764 1.26 1.64 2.041 1.127 1.005 2.077 1.317 2.372 1.464.295.148.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.722.812 2.017.96.295.147.492.221.566.344.074.123.074.713-.172 1.406z"/>
+            </svg>
+            <span>WhatsApp Larissa</span>
+          </a>
+
+          <a
+            href="https://wa.me/5581982900555?text=Ol%C3%A1%20Josy%21%20Vim%20pelo%20link%20da%20bio%20da%20Dama%20Modas."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gold-light text-navy font-semibold text-sm tracking-wide shadow-sm hover:bg-gold hover:text-white btn-transition"
+          >
+            <span>WhatsApp Josy</span>
+          </a>
+
+          <a
+            id="hero-ig-btn"
+            href="https://www.instagram.com/lojadamamodas/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-lightgray text-navy border border-gold/40 font-medium text-sm tracking-wide hover:bg-warmbeige btn-transition"
+          >
+            <svg class="w-4 h-4 fill-current text-gold" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) FAIXA DE DESTAQUES -->
+    <section aria-label="Destaques e Coleções" class="bg-crimson text-offwhite rounded-2xl px-5 py-4 card-shadow border border-gold-light/40">
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center text-xs sm:text-sm font-medium tracking-wide">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-soft"></span>
+          <span>Coleção Presentear <strong class="font-semibold text-gold-soft">R$ 39,90</strong></span>
+        </span>
+        <span class="text-gold-soft/70">•</span>
+        <span class="inline-flex items-center gap-1.5">
+          <span>Coleção Encanto</span>
+        </span>
+        <span class="text-gold-soft/70">•</span>
+        <span class="inline-flex items-center gap-1.5">
+          <span>Vestidos de tricot</span>
+        </span>
+      </div>
+      <p class="mt-1.5 text-center text-xs text-offwhite/90">
+        Mais de 20 modelos na Coleção Presentear e reposição de blusinhas por R$ 39,90.
+      </p>
+    </section>
+
+    <!-- 3) VITRINE / PORTFÓLIO -->
+    <section aria-labelledby="vitrine-heading" class="space-y-4">
+      <div class="flex items-end justify-between px-1">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold font-semibold">Seleção da Loja</span>
+          <h2 id="vitrine-heading" class="font-serif-display text-2xl font-semibold text-navy">
+            Destaques & Coleções
+          </h2>
+        </div>
+        <a
+          href="https://www.instagram.com/lojadamamodas/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-medium text-navy/80 hover:text-gold underline underline-offset-4 btn-transition"
+        >
+          Ver mais no perfil
+        </a>
+      </div>
+
+      <!-- Grade 2 colunas (mobile 1 coluna) -->
+      <div id="vitrine-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Renderizado via JS a partir de SITE_DATA.produtos -->
+      </div>
+
+      <!-- Categorias da Loja -->
+      <div class="bg-lightgray/70 rounded-2xl p-4 border border-gold/25">
+        <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-2">Peças disponíveis na loja</p>
+        <div class="flex flex-wrap gap-1.5 text-xs text-navy/90">
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Vestidos de tricot</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Vestidos de festa</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Tomara que caia midi</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Blusas (R$ 39,90)</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Conjuntos longo e curto</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Calças</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Shorts</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Saias</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Macacão</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Moletinhos</span>
+          <span class="px-2.5 py-1 rounded-full bg-offwhite border border-gold/20">Acessórios</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) COMO COMPRAR -->
+    <section aria-labelledby="como-comprar-heading" class="bg-white/85 rounded-3xl p-6 gold-frame card-shadow">
+      <div class="text-center mb-5">
+        <span class="text-xs uppercase tracking-widest text-gold font-semibold">Atendimento Personalizado</span>
+        <h2 id="como-comprar-heading" class="font-serif-display text-2xl font-semibold text-navy mt-0.5">
+          Como comprar
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-offwhite rounded-2xl p-4 border border-gold/25 text-center">
+          <div class="w-8 h-8 mx-auto rounded-full bg-gold-light text-navy font-serif-display font-bold text-sm flex items-center justify-center">
+            1
+          </div>
+          <h3 class="mt-2.5 font-semibold text-sm text-navy">Chame no WhatsApp</h3>
+          <p class="mt-1 text-xs text-navy/80 leading-relaxed">
+            Fale diretamente com a Larissa ou a Josy para consultar disponibilidade e cores.
+          </p>
+        </div>
+
+        <div class="bg-offwhite rounded-2xl p-4 border border-gold/25 text-center">
+          <div class="w-8 h-8 mx-auto rounded-full bg-gold-light text-navy font-serif-display font-bold text-sm flex items-center justify-center">
+            2
+          </div>
+          <h3 class="mt-2.5 font-semibold text-sm text-navy">Escolha a peça</h3>
+          <p class="mt-1 text-xs text-navy/80 leading-relaxed">
+            Selecione seus modelos favoritos das coleções Presentear, Encanto ou tricot.
+          </p>
+        </div>
+
+        <div class="bg-offwhite rounded-2xl p-4 border border-gold/25 text-center">
+          <div class="w-8 h-8 mx-auto rounded-full bg-gold-light text-navy font-serif-display font-bold text-sm flex items-center justify-center">
+            3
+          </div>
+          <h3 class="mt-2.5 font-semibold text-sm text-navy">Retire ou combine</h3>
+          <p class="mt-1 text-xs text-navy/80 leading-relaxed">
+            Retire na loja física nas Graças ou combine a retirada pelo WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) VISITE A LOJA -->
+    <section aria-labelledby="visite-heading" class="bg-navy text-offwhite rounded-3xl p-6 sm:p-7 card-shadow border border-gold-light/40">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-offwhite/15 pb-5">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold-soft font-medium">Loja Física</span>
+          <h2 id="visite-heading" class="font-serif-display text-2xl font-semibold text-offwhite mt-0.5">
+            Visite a loja
+          </h2>
+        </div>
+        <a
+          href="https://maps.google.com/?q=Av.+Rui+Barbosa,+896+-+Gra%C3%A7as,+Recife+-+PE"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-gold-light text-navy font-semibold text-xs uppercase tracking-wider hover:bg-gold hover:text-white btn-transition self-start sm:self-auto"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          <span>Abrir no Mapa</span>
+        </a>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
+        <div class="space-y-1.5">
+          <p class="text-xs uppercase tracking-wider text-gold-soft font-semibold">Endereço</p>
+          <p id="store-address" class="text-offwhite/95 leading-relaxed">
+            Av. Rui Barbosa, 896, Loja 3, Graças — Galeria Top Center Graças, Recife-PE (esquina com a Rua Amélia)
+          </p>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-xs uppercase tracking-wider text-gold-soft font-semibold">Horário de Funcionamento</p>
+          <ul id="store-hours" class="text-offwhite/95 space-y-1">
+            <li>Segunda a sexta: 9h às 18h</li>
+            <li>Sábado: 9h às 17h</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6) RODAPÉ -->
+  <footer class="w-full border-t border-gold/30 bg-lightgray/60 py-6 px-4 text-center">
+    <div class="max-w-2xl mx-auto flex flex-col items-center gap-2">
+      <a
+        href="https://www.instagram.com/lojadamamodas/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-navy hover:text-gold btn-transition"
+      >
+        <span>@lojadamamodas</span>
+      </a>
+      <p class="text-xs text-navy/75">
+        Dama Modas — Graças, Recife
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_DATA = {
+      nome: "Dama Modas",
+      instagram: "@lojadamamodas",
+      instagramUrl: "https://www.instagram.com/lojadamamodas/",
+      seguidores: "66,7 mil seguidores",
+      whatsapp: "5581985587777",
+      whatsappUrl: "https://wa.me/5581985587777",
+      whatsappSecundarioUrl: "https://wa.me/5581982900555",
+      endereco: "Av. Rui Barbosa, 896, Loja 3, Graças — Galeria Top Center Graças, Recife-PE (esquina com a Rua Amélia)",
+      horarios: [
+        "Segunda a sexta, 9h às 18h",
+        "Sábado, 9h às 17h"
+      ],
+      produtos: [
+        {
+          id: "post1",
+          imagem: "./img/post1.jpg",
+          alt: "Vestido longo de tricot verde-oliva",
+          titulo: "Vestido longo de tricot verde-oliva",
+          descricao: "Coleção de vestidos de tricot — venha garantir o seu",
+          preco: null,
+          isReels: false,
+          postUrl: "https://www.instagram.com/p/DgX4aRQG_R8/",
+          accentClass: "border-olive/40",
+          whatsappTexto: "Olá! Gostaria de saber mais sobre o Vestido longo de tricot verde-oliva."
+        },
+        {
+          id: "post2",
+          imagem: "./img/post2.jpg",
+          alt: "Blusa vermelha Coleção Presentear",
+          titulo: "Blusa vermelha — Coleção Presentear",
+          descricao: "Mais de 20 modelos, várias cores e tecidos disponíveis.",
+          preco: "R$ 39,90",
+          isReels: true,
+          postUrl: "https://www.instagram.com/reel/DgX8eGfBojB/",
+          accentClass: "border-crimson/40",
+          whatsappTexto: "Olá! Tenho interesse na Blusa vermelha — Coleção Presentear (R$ 39,90)."
+        },
+        {
+          id: "post3",
+          imagem: "./img/post3.jpg",
+          alt: "Vestido dourado com franjas Coleção Encanto",
+          titulo: "Vestido dourado com franjas — Coleção Encanto",
+          descricao: "Ideal para festas de fim de ano com caimento elegante.",
+          preco: null,
+          isReels: true,
+          postUrl: "https://www.instagram.com/reel/DgX1MtBh--7/",
+          accentClass: "border-gold/50",
+          whatsappTexto: "Olá! Gostaria de informações sobre o Vestido dourado com franjas — Coleção Encanto."
+        },
+        {
+          id: "post4",
+          imagem: "./img/post4.jpg",
+          alt: "Vestido midi tomara que caia listrado",
+          titulo: "Vestido midi tomara que caia listrado",
+          descricao: "Listras, amarração na cintura, alonga e afina a silhueta",
+          preco: null,
+          isReels: false,
+          postUrl: "https://www.instagram.com/p/DfVPwJEj1oK/",
+          accentClass: "border-navy/30",
+          whatsappTexto: "Olá! Gostaria de informações sobre o Vestido midi tomara que caia listrado."
+        }
+      ]
+    };
+
+    function renderVitrine() {
+      const grid = document.getElementById("vitrine-grid");
+      if (!grid) return;
+
+      grid.innerHTML = SITE_DATA.produtos.map((item) => {
+        const waLink = SITE_DATA.whatsappUrl + "?text=" + encodeURIComponent(item.whatsappTexto);
+        const reelsBadge = item.isReels
+          ? "<span class=\"absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full bg-navy/85 text-gold-soft border border-gold-light/50 text-[10px] font-semibold tracking-widest uppercase backdrop-blur-sm\">REELS</span>"
+          : "";
+        const priceTag = item.preco
+          ? "<span class=\"inline-block mt-1.5 px-2.5 py-0.5 rounded-md bg-crimson/10 text-crimson font-semibold text-sm\">" + item.preco + "</span>"
+          : "";
+
+        return "<article class=\"group bg-white/90 rounded-2xl overflow-hidden border " + item.accentClass + " card-shadow flex flex-col justify-between\">" +
+          "<div>" +
+          "<a href=\"" + item.postUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"block relative bg-lightgray overflow-hidden aspect-[4/5]\" aria-label=\"Ver " + item.titulo + " no Instagram\">" +
+          reelsBadge +
+          "<img src=\"" + item.imagem + "\" alt=\"" + item.alt + "\" class=\"w-full aspect-[4/5] object-cover img-zoom\" loading=\"lazy\" onerror=\"this.style.display='none'\">" +
+          "</a>" +
+          "<div class=\"p-4 pb-3\">" +
+          "<h3 class=\"font-serif-display text-lg font-semibold text-navy leading-snug\">" + item.titulo + "</h3>" +
+          priceTag +
+          "<p class=\"mt-1.5 text-xs sm:text-sm text-navy/80 leading-relaxed\">" + item.descricao + "</p>" +
+          "</div></div>" +
+          "<div class=\"px-4 pb-4 pt-1\">" +
+          "<a href=\"" + waLink + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-whatsapp text-white text-xs sm:text-sm font-medium tracking-wide hover:brightness-95 btn-transition\">" +
+          "<svg class=\"w-4 h-4 fill-current shrink-0\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.97A9.934 9.934 0 0 0 19.08 4.92 9.926 9.926 0 0 0 12.031 2zm5.816 14.254c-.246.693-1.434 1.324-1.984 1.406-.508.076-1.15.108-1.855-.117-.428-.136-.977-.318-1.678-.621-2.953-1.275-4.881-4.246-5.029-4.443-.147-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.031-2.459.271-.295.59-.369.787-.369.197 0 .394.002.566.01.182.009.426-.069.666.508.246.59.836 2.041.91 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.384-.443.516-.148.148-.301.308-.129.603.172.295.764 1.26 1.64 2.041 1.127 1.005 2.077 1.317 2.372 1.464.295.148.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.722.812 2.017.96.295.147.492.221.566.344.074.123.074.713-.172 1.406z\"/></svg>" +
+          "<span>Pedir no WhatsApp</span></a></div></article>";
+      }).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", renderVitrine);
+  </script>
+</body>
+</html>
