@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANO A MANO STORE | Streetwear Masculino em Recife</title>
+  <meta name="description" content="Mano a Mano Store. Streetwear, moda masculina casual e esportiva em Recife - PE. Kits, polos e tênis importados. Você merece o melhor." />
+  <meta name="theme-color" content="#0D0D0D" />
+
+  <!-- Google Fonts: Anton + Archivo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#0D0D0D',
+            surface: '#171717',
+            surfaceHover: '#1F1F1F',
+            offwhite: '#F5F2EE',
+            muted: '#A39E98',
+            borderDark: '#2A2A2A',
+            accentRed: '#E63312',
+            accentOrange: '#FF5A1F'
+          },
+          fontFamily: {
+            display: ['"Anton"', 'sans-serif'],
+            sans: ['"Archivo"', 'sans-serif']
+          },
+          borderRadius: {
+            none: '0px',
+            xs: '2px',
+            sm: '4px'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0D0D0D;
+      color: #F5F2EE;
+    }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: #0D0D0D;
+      color: #F5F2EE;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0D0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A2A;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E63312;
+    }
+
+    /* Hide horizontal scrollbar on filter tabs while keeping scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Interactive transitions respecting reduced motion */
+    .btn-transition {
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F5F2EE' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .btn-transition,
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-void text-offwhite antialiased selection:bg-accentRed selection:text-white">
+
+  <div class="max-w-lg mx-auto min-h-screen border-x border-borderDark bg-void flex flex-col">
+
+    <!-- 1. TOPO / IDENTIDADE & CONVERSÃO PRIMÁRIA -->
+    <header class="px-5 pt-8 pb-6 border-b border-borderDark">
+      <div class="flex items-center gap-4">
+        <!-- Logo Circular com Fallback -->
+        <div class="w-[74px] h-[74px] rounded-full border border-borderDark bg-surface shrink-0 overflow-hidden flex items-center justify-center relative">
+          <img
+            id="brand-logo"
+            src="./img/logo.jpg"
+            alt="Logo Mano a Mano Store"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          />
+          <span id="logo-fallback" class="hidden font-display text-2xl tracking-wider text-offwhite select-none">MM</span>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="inline-block w-2 h-2 bg-accentRed"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Recife, PE</span>
+          </div>
+          <h1 id="brand-name" class="font-display text-3xl sm:text-4xl uppercase leading-none text-offwhite tracking-wide">
+            MANO A MANO STORE
+          </h1>
+          <p id="brand-tagline" class="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-accentOrange mt-1.5">
+            VOCÊ MERECE O MELHOR
+          </p>
+        </div>
+      </div>
+
+      <p class="text-sm text-muted leading-relaxed mt-4">
+        Moda masculina street, casual e esportiva. Kits exclusivos, polos selecionadas e drop de tênis importados com envio rápido em Recife e região.
+      </p>
+
+      <!-- Destaques do Perfil -->
+      <div id="highlights-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-4 pt-3 border-t border-borderDark">
+        <!-- Injetado via JS -->
+      </div>
+
+      <!-- CTA Principal -->
+      <a
+        id="hero-whatsapp-btn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-transition mt-5 w-full bg-accentRed hover:bg-accentOrange text-white font-display text-lg uppercase tracking-wider py-3.5 px-5 rounded-xs border border-accentRed hover:border-accentOrange flex items-center justify-center gap-2.5"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Pedir no WhatsApp</span>
+      </a>
+    </header>
+
+    <!-- 2. LINKS RÁPIDOS EM GRADE DE 2 COLUNAS -->
+    <nav aria-label="Links rápidos" class="px-5 py-5 border-b border-borderDark bg-surface/50">
+      <div class="grid grid-cols-2 gap-2.5">
+        <a
+          id="quick-wa-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-transition col-span-2 bg-surface hover:bg-surfaceHover border border-borderDark hover:border-accentRed text-offwhite px-3.5 py-3 rounded-xs flex items-center justify-between text-xs font-semibold uppercase tracking-wider"
+        >
+          <span class="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E63312" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            WhatsApp Direto
+          </span>
+          <span class="text-accentOrange text-[11px]">Atendimento</span>
+        </a>
+
+        <a
+          href="#vitrine"
+          class="btn-transition bg-surface hover:bg-surfaceHover border border-borderDark hover:border-offwhite text-offwhite px-3.5 py-3 rounded-xs flex items-center justify-between text-xs font-semibold uppercase tracking-wider"
+        >
+          <span class="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Vitrine
+          </span>
+          <span class="text-muted">01</span>
+        </a>
+
+        <a
+          href="#catalogo"
+          class="btn-transition bg-surface hover:bg-surfaceHover border border-borderDark hover:border-offwhite text-offwhite px-3.5 py-3 rounded-xs flex items-center justify-between text-xs font-semibold uppercase tracking-wider"
+        >
+          <span class="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+            </svg>
+            Catálogo
+          </span>
+          <span class="text-muted">02</span>
+        </a>
+
+        <a
+          href="#localizacao"
+          class="btn-transition bg-surface hover:bg-surfaceHover border border-borderDark hover:border-offwhite text-offwhite px-3.5 py-3 rounded-xs flex items-center justify-between text-xs font-semibold uppercase tracking-wider"
+        >
+          <span class="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Local e Entrega
+          </span>
+          <span class="text-muted">03</span>
+        </a>
+
+        <a
+          id="quick-ig-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-transition bg-surface hover:bg-surfaceHover border border-borderDark hover:border-offwhite text-offwhite px-3.5 py-3 rounded-xs flex items-center justify-between text-xs font-semibold uppercase tracking-wider"
+        >
+          <span class="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Instagram
+          </span>
+          <span class="text-muted">04</span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="flex-1">
+
+      <!-- 3. VITRINE / PORTFÓLIO COM FILTRO -->
+      <section id="vitrine" class="px-5 py-7 border-b border-borderDark">
+        <div class="flex items-end justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-accentOrange block mb-1">Destaques Reais</span>
+            <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-offwhite leading-none">
+              Vitrine e Outfits
+            </h2>
+          </div>
+          <span class="text-xs text-muted uppercase tracking-wider">Toque na foto para ver no IG</span>
+        </div>
+
+        <!-- Filtros de Categoria -->
+        <div id="portfolio-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3">
+          <!-- Injetado via JS -->
+        </div>
+
+        <!-- Grade da Vitrine -->
+        <div id="portfolio-grid" class="grid grid-cols-2 gap-3">
+          <!-- Injetado via JS -->
+        </div>
+      </section>
+
+      <!-- 4. CATÁLOGO DE PRODUTOS -->
+      <section id="catalogo" class="px-5 py-7 border-b border-borderDark">
+        <div class="mb-5">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-accentRed block mb-1">Seleção da Loja</span>
+          <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-offwhite leading-none">
+            Catálogo de Peças
+          </h2>
+          <p class="text-xs text-muted mt-1.5">
+            Consulte disponibilidade de numeração e valores diretamente pelo WhatsApp.
+          </p>
+        </div>
+
+        <div id="catalog-list" class="flex flex-col gap-3">
+          <!-- Injetado via JS -->
+        </div>
+      </section>
+
+      <!-- 5. CONSTRUTOR RÁPIDO DE PEDIDO -->
+      <section id="pedido-rapido" class="px-5 py-7 border-b border-borderDark bg-surface">
+        <div class="mb-5">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-accentOrange block mb-1">Atendimento Ágil</span>
+          <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-offwhite leading-none">
+            Monte Seu Pedido
+          </h2>
+          <p class="text-xs text-muted mt-1.5">
+            Escolha a peça, o tamanho e como deseja receber. Sua mensagem já vai pronta para o WhatsApp.
+          </p>
+        </div>
+
+        <form id="order-builder-form" class="space-y-4">
+          <!-- Produto -->
+          <div>
+            <label for="order-product" class="block text-xs font-semibold uppercase tracking-wider text-offwhite mb-1.5">
+              1. Escolha o Produto
+            </label>
+            <select
+              id="order-product"
+              class="w-full bg-void border border-borderDark focus:border-accentRed focus:outline-none text-offwhite text-sm px-3.5 py-3 rounded-xs"
+            >
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+
+          <!-- Tamanho -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-offwhite mb-1.5">
+              2. Tamanho / Numeração
+            </span>
+            <div id="size-selector" class="grid grid-cols-5 gap-2">
+              <button type="button" data-size="P" class="size-btn btn-transition bg-void border border-borderDark text-offwhite text-xs font-bold uppercase py-2.5 rounded-xs">P</button>
+              <button type="button" data-size="M" class="size-btn btn-transition bg-accentRed border border-accentRed text-white text-xs font-bold uppercase py-2.5 rounded-xs">M</button>
+              <button type="button" data-size="G" class="size-btn btn-transition bg-void border border-borderDark text-offwhite text-xs font-bold uppercase py-2.5 rounded-xs">G</button>
+              <button type="button" data-size="GG" class="size-btn btn-transition bg-void border border-borderDark text-offwhite text-xs font-bold uppercase py-2.5 rounded-xs">GG</button>
+              <button type="button" data-size="Tênis (38-43)" class="size-btn btn-transition bg-void border border-borderDark text-offwhite text-[11px] font-bold uppercase py-2.5 rounded-xs">38-43</button>
+            </div>
+          </div>
+
+          <!-- Modalidade -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-offwhite mb-1.5">
+              3. Modalidade
+            </span>
+            <div id="delivery-selector" class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                data-delivery="Entrega em Recife e Região"
+                class="delivery-btn btn-transition bg-accentRed border border-accentRed text-white text-xs font-semibold uppercase tracking-wider py-3 px-3 rounded-xs text-center"
+              >
+                Entrega em Recife
+              </button>
+              <button
+                type="button"
+                data-delivery="Retirada na Loja (Rua Antônio Borges Uchoa, 523)"
+                class="delivery-btn btn-transition bg-void border border-borderDark text-offwhite text-xs font-semibold uppercase tracking-wider py-3 px-3 rounded-xs text-center"
+              >
+                Retirada no Local
+              </button>
+            </div>
+          </div>
+
+          <!-- Prévia da Mensagem -->
+          <div class="bg-void border border-borderDark p-3 rounded-xs">
+            <span class="block text-[10px] font-semibold uppercase tracking-widest text-muted mb-1">Prévia da mensagem:</span>
+            <p id="order-preview" class="text-xs text-offwhite leading-relaxed"></p>
+          </div>
+
+          <!-- Botão Enviar -->
+          <button
+            type="submit"
+            class="btn-transition w-full bg-accentRed hover:bg-accentOrange text-white font-display text-lg uppercase tracking-wider py-3.5 px-5 rounded-xs border border-accentRed hover:border-accentOrange flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>Enviar Pedido no WhatsApp</span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- 6. RODAPÉ / LOCALIZAÇÃO E LINKS OFICIAIS -->
+    <footer id="localizacao" class="px-5 py-7 bg-void text-offwhite">
+      <div class="border border-borderDark bg-surface p-4 rounded-xs mb-6">
+        <div class="flex items-start gap-3">
+          <svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E63312" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <div>
+            <h3 class="font-display text-lg uppercase tracking-wide text-offwhite">Onde Estamos</h3>
+            <p id="footer-address" class="text-sm text-offwhite mt-1">
+              Rua Antônio Borges Uchoa, 523, Recife - PE
+            </p>
+            <p class="text-xs text-muted mt-1">
+              Entregas em Recife e Região Metropolitana. Consulte horários de atendimento e disponibilidade no WhatsApp.
+            </p>
+            <a
+              id="maps-link"
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Ant%C3%B4nio+Borges+Uchoa%2C+523%2C+Recife+-+PE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-transition inline-flex items-center gap-1.5 mt-3 text-xs font-semibold uppercase tracking-wider text-accentOrange hover:text-offwhite border-b border-accentOrange pb-0.5"
+            >
+              <span>Abrir no Google Maps</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-borderDark">
+        <div>
+          <span class="font-display text-xl uppercase tracking-wider text-offwhite block">MANO A MANO STORE</span>
+          <span class="text-xs text-muted">Você merece o melhor. Recife - PE.</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            id="footer-ig"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-transition border border-borderDark hover:border-offwhite bg-surface px-3 py-2 rounded-xs text-xs font-semibold uppercase tracking-wider text-offwhite"
+          >
+            @manoamano_storee
+          </a>
+          <a
+            id="footer-wa"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-transition border border-accentRed bg-accentRed hover:bg-accentOrange hover:border-accentOrange px-3 py-2 rounded-xs text-xs font-semibold uppercase tracking-wider text-white"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const SITE_DATA = {
+      businessName: "MANO A MANO STORE",
+      tagline: "VOCÊ MERECE O MELHOR",
+      city: "Recife - PE",
+      address: "Rua Antônio Borges Uchoa, 523, Recife - PE",
+      whatsappNumber: "5581985612371",
+      instagramHandle: "@manoamano_storee",
+      instagramUrl: "https://www.instagram.com/manoamano_storee/",
+      highlights: ["FEEDBACK", "OUTFITS 2026", "Vocês", "IMPORTADOS"],
+      defaultWhatsappMessage: "Salve, Mano a Mano Store! Vim pelo link da bio e quero conferir as peças disponíveis.",
+      portfolioCategories: [
+        { id: "todos", label: "Todos" },
+        { id: "kits", label: "Kits" },
+        { id: "polos", label: "Polos" },
+        { id: "importados", label: "Importados" }
+      ],
+      portfolio: [
+        {
+          id: "post-1",
+          image: "./img/post1.jpg",
+          title: "Kit Polo Verde + Bermuda",
+          caption: "Esse kit tá mídia para Natal",
+          category: "kits",
+          type: "POST",
+          instagramPostUrl: "https://www.instagram.com/p/DgjCySWDSe7/",
+          whatsappText: "Salve! Tenho interesse no Kit Polo Verde + Bermuda que vi na vitrine."
+        },
+        {
+          id: "post-2",
+          image: "./img/post2.jpg",
+          title: "Polo Azul Drop 2027",
+          caption: "Começar o ano de 2027 da melhor forma",
+          category: "polos",
+          type: "REELS",
+          instagramPostUrl: "https://www.instagram.com/reel/DggYQXMNdmH/",
+          whatsappText: "Salve! Quero consultar disponibilidade e valor da Polo Azul (Drop 2027)."
+        },
+        {
+          id: "post-3",
+          image: "./img/post3.jpg",
+          title: "Drop Tênis Importados",
+          caption: "DROP IMPORTADOS selecionado",
+          category: "importados",
+          type: "REELS",
+          instagramPostUrl: "https://www.instagram.com/reel/DgWQHaTthPS/",
+          whatsappText: "Salve! Quero ver os modelos e numerações disponíveis do Drop Tênis Importados."
+        },
+        {
+          id: "post-4",
+          image: "./img/post4.jpg",
+          title: "Kit All Black Polo + Bermuda",
+          caption: "Combinação street pesada",
+          category: "kits",
+          type: "REELS",
+          instagramPostUrl: "https://www.instagram.com/reel/DgI2HqGPYpc/",
+          whatsappText: "Salve! Tenho interesse no Kit Polo + Bermuda Preto que vi na vitrine."
+        }
+      ],
+      catalog: [
+        {
+          id: "cat-1",
+          name: "Kit Final de Ano (Polo + Bermuda)",
+          tag: "KITS",
+          description: "Combinação completa de polo premium com bermuda street/casual. Ideal para virada e rolês.",
+          priceLabel: "Sob consulta",
+          whatsappText: "Salve! Gostaria de consultar cores e tamanhos disponíveis do Kit Final de Ano (Polo + Bermuda)."
+        },
+        {
+          id: "cat-2",
+          name: "Camisas Polo (Verde, Azul e Preta)",
+          tag: "POLOS",
+          description: "Caimento estruturado, acabamento limpo e versátil para o visual casual ou esportivo.",
+          priceLabel: "Sob consulta",
+          whatsappText: "Salve! Quero consultar disponibilidade e valor das Camisas Polo (Verde, Azul ou Preta)."
+        },
+        {
+          id: "cat-3",
+          name: "Tênis Importados (Drop Importados)",
+          tag: "IMPORTADOS",
+          description: "Silhuetas urbanas e esportivas selecionadas. Consulte numerações em estoque.",
+          priceLabel: "Sob consulta",
+          whatsappText: "Salve! Quero conferir os modelos e numerações do Drop de Tênis Importados."
+        },
+        {
+          id: "cat-4",
+          name: "Outfits Street, Casual e Esportivo",
+          tag: "OUTFITS",
+          description: "Peças avulsas e conjuntos masculinos prontos para fechar o visual completo em Recife.",
+          priceLabel: "Sob consulta",
+          whatsappText: "Salve! Quero ver as novidades de Outfits Street/Casual disponíveis na loja."
+        }
+      ]
+    };
+
+    function buildWhatsAppUrl(message) {
+      const encoded = encodeURIComponent(message);
+      return `https://wa.me/${SITE_DATA.whatsappNumber}?text=${encoded}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Preencher links principais e destaques
+      const defaultWaUrl = buildWhatsAppUrl(SITE_DATA.defaultWhatsappMessage);
+      document.getElementById("hero-whatsapp-btn").href = defaultWaUrl;
+      document.getElementById("quick-wa-link").href = defaultWaUrl;
+      document.getElementById("footer-wa").href = defaultWaUrl;
+
+      document.getElementById("quick-ig-link").href = SITE_DATA.instagramUrl;
+      document.getElementById("footer-ig").href = SITE_DATA.instagramUrl;
+
+      const highlightsStrip = document.getElementById("highlights-strip");
+      highlightsStrip.innerHTML = SITE_DATA.highlights
+        .map(
+          (item) => `
+          <a href="${SITE_DATA.instagramUrl}" target="_blank" rel="noopener noreferrer"
+             class="btn-transition shrink-0 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 bg-surface border border-borderDark hover:border-accentOrange text-offwhite rounded-xs">
+            ${item}
+          </a>
+        `
+        )
+        .join("");
+
+      // 2. Vitrine / Portfólio com Filtro
+      let activeCategory = "todos";
+      const filterContainer = document.getElementById("portfolio-filters");
+      const portfolioGrid = document.getElementById("portfolio-grid");
+
+      function renderFilters() {
+        filterContainer.innerHTML = SITE_DATA.portfolioCategories
+          .map((cat) => {
+            const isActive = cat.id === activeCategory;
+            const classes = isActive
+              ? "bg-accentRed border-accentRed text-white"
+              : "bg-surface border-borderDark text-offwhite hover:border-offwhite";
+            return `
+              <button
+                type="button"
+                data-category="${cat.id}"
+                class="filter-btn btn-transition shrink-0 px-3.5 py-1.5 border text-xs font-semibold uppercase tracking-wider rounded-xs cursor-pointer ${classes}"
+              >
+                ${cat.label}
+              </button>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-category");
+            renderFilters();
+            renderPortfolio();
+          });
+        });
+      }
+
+      function renderPortfolio() {
+        const filteredItems =
+          activeCategory === "todos"
+            ? SITE_DATA.portfolio
+            : SITE_DATA.portfolio.filter((item) => item.category === activeCategory);
+
+        portfolioGrid.innerHTML = filteredItems
+          .map((item) => {
+            const isReels = item.type === "REELS";
+            const waLink = buildWhatsAppUrl(item.whatsappText);
+            return `
+              <article class="bg-surface border border-borderDark rounded-xs flex flex-col justify-between overflow-hidden">
+                <div>
+                  <a
+                    href="${item.instagramPostUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Ver ${item.title} no Instagram"
+                    class="block relative bg-void overflow-hidden group"
+                  >
+                    <img
+                      src="${item.image}"
+                      alt="${item.title}"
+                      class="w-full aspect-[4/5] object-cover"
+                      loading="lazy"
+                      onerror="this.style.display='none'"
+                    />
+                    ${
+                      isReels
+                        ? `<span class="absolute top-2 right-2 bg-void/90 border border-borderDark text-offwhite text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-xs">REELS</span>`
+                        : ""
+                    }
+                  </a>
+                  <div class="p-3">
+                    <h3 class="font-display text-base uppercase tracking-wide text-offwhite leading-snug">
+                      ${item.title}
+                    </h3>
+                    <p class="text-xs text-muted mt-1 line-clamp-2">
+                      ${item.caption}
+                    </p>
+                  </div>
+                </div>
+                <div class="px-3 pb-3 pt-1">
+                  <a
+                    href="${waLink}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-transition w-full bg-accentRed hover:bg-accentOrange text-white text-[11px] font-bold uppercase tracking-wider py-2 px-2.5 rounded-xs flex items-center justify-center gap-1.5"
+                  >
+                    <span>Pedir no WhatsApp</span>
+                  </a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      renderFilters();
+      renderPortfolio();
+
+      // 3. Catálogo de Produtos
+      const catalogList = document.getElementById("catalog-list");
+      catalogList.innerHTML = SITE_DATA.catalog
+        .map((product) => {
+          const waLink = buildWhatsAppUrl(product.whatsappText);
+          return `
+            <div class="bg-surface border border-borderDark p-4 rounded-xs flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-accentOrange mb-1">
+                    ${product.tag}
+                  </span>
+                  <h3 class="font-display text-xl uppercase tracking-wide text-offwhite leading-tight">
+                    ${product.name}
+                  </h3>
+                </div>
+                <span class="shrink-0 bg-void border border-borderDark text-offwhite text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-xs">
+                  ${product.priceLabel}
+                </span>
+              </div>
+
+              <p class="text-xs text-muted leading-relaxed">
+                ${product.description}
+              </p>
+
+              <a
+                href="${waLink}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-transition w-full bg-void hover:bg-accentRed border border-accentRed text-offwhite hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-xs flex items-center justify-center gap-2"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Consultar no WhatsApp</span>
+              </a>
+            </div>
+          `;
+        })
+        .join("");
+
+      // 4. Construtor Rápido de Pedido
+      const productSelect = document.getElementById("order-product");
+      const orderPreview = document.getElementById("order-preview");
+      const orderForm = document.getElementById("order-builder-form");
+
+      const orderOptions = [
+        "Kit Final de Ano (Polo + Bermuda)",
+        "Kit Polo Verde + Bermuda",
+        "Kit All Black (Polo + Bermuda Preto)",
+        "Camisa Polo Verde",
+        "Camisa Polo Azul",
+        "Camisa Polo Preta",
+        "Tênis Importado (Drop Importados)",
+        "Outfit Completo Street / Casual"
+      ];
+
+      productSelect.innerHTML = orderOptions
+        .map((opt) => `<option value="${opt}">${opt}</option>`)
+        .join("");
+
+      let selectedSize = "M";
+      let selectedDelivery = "Entrega em Recife e Região";
+
+      function buildOrderMessage() {
+        const product = productSelect.value;
+        return `Salve, Mano a Mano Store! Quero consultar disponibilidade e valor:\n- Produto: ${product}\n- Tamanho/Numeração: ${selectedSize}\n- Modalidade: ${selectedDelivery}`;
+      }
+
+      function updateOrderPreview() {
+        orderPreview.textContent = buildOrderMessage();
+      }
+
+      productSelect.addEventListener("change", updateOrderPreview);
+
+      document.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSize = btn.getAttribute("data-size");
+          document.querySelectorAll(".size-btn").forEach((b) => {
+            b.classList.remove("bg-accentRed", "border-accentRed", "text-white");
+            b.classList.add("bg-void", "border-borderDark", "text-offwhite");
+          });
+          btn.classList.remove("bg-void", "border-borderDark", "text-offwhite");
+          btn.classList.add("bg-accentRed", "border-accentRed", "text-white");
+          updateOrderPreview();
+        });
+      });
+
+      document.querySelectorAll(".delivery-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedDelivery = btn.getAttribute("data-delivery");
+          document.querySelectorAll(".delivery-btn").forEach((b) => {
+            b.classList.remove("bg-accentRed", "border-accentRed", "text-white");
+            b.classList.add("bg-void", "border-borderDark", "text-offwhite");
+          });
+          btn.classList.remove("bg-void", "border-borderDark", "text-offwhite");
+          btn.classList.add("bg-accentRed", "border-accentRed", "text-white");
+          updateOrderPreview();
+        });
+      });
+
+      orderForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const finalUrl = buildWhatsAppUrl(buildOrderMessage());
+        window.open(finalUrl, "_blank", "noopener,noreferrer");
+      });
+
+      updateOrderPreview();
+    });
+  </script>
+</body>
+</html>
