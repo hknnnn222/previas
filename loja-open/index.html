@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja Open — Moda Feminina | Boa Viagem, Recife-PE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#111111',
+            offwhite: '#FAF7F2',
+            warmbeige: '#E8DCC8',
+            crimson: '#D7261E',
+          },
+          fontFamily: {
+            display: ['Marcellus', 'Georgia', 'serif'],
+            sans: ['Manrope', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          transitionDuration: {
+            DEFAULT: '220ms',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF7F2;
+      color: #111111;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF7F2;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Marcellus', Georgia, serif;
+    }
+
+    .card-surface {
+      transition: transform 240ms var(--ease-editorial), box-shadow 240ms var(--ease-editorial), border-color 200ms ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px -12px rgba(17, 17, 17, 0.14);
+      border-color: rgba(17, 17, 17, 0.22);
+    }
+
+    .media-zoom {
+      transition: transform 300ms var(--ease-editorial);
+    }
+
+    .group:hover .media-zoom {
+      transform: scale(1.03);
+    }
+
+    .btn-primary-dark {
+      background-color: #111111;
+      color: #FAF7F2;
+      transition: background-color 200ms ease, transform 180ms ease, box-shadow 200ms ease;
+    }
+
+    .btn-primary-dark:hover {
+      background-color: #D7261E;
+      color: #FFFFFF;
+    }
+
+    .btn-primary-dark:active {
+      transform: scale(0.99);
+    }
+
+    .btn-accent-red {
+      background-color: #D7261E;
+      color: #FFFFFF;
+      transition: background-color 200ms ease, transform 180ms ease;
+    }
+
+    .btn-accent-red:hover {
+      background-color: #B61E17;
+    }
+
+    .btn-accent-red:active {
+      transform: scale(0.99);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .card-surface:hover {
+        transform: none;
+      }
+      .group:hover .media-zoom {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-offwhite text-obsidian selection:bg-crimson selection:text-white">
+
+  <!-- 1. TOPO ESCURO COM LOGO REAL, NOME, @ E FRASE CURTA -->
+  <header class="bg-obsidian text-offwhite border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-5 pt-9 pb-8 sm:px-8 sm:pt-11 sm:pb-9 text-center">
+      <div class="inline-flex flex-col items-center">
+        <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full overflow-hidden border border-white/15 bg-obsidian flex items-center justify-center mb-4">
+          <img
+            id="brand-logo"
+            src="./img/logo.jpg"
+            alt="Loja Open"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          />
+          <span id="logo-fallback" class="hidden font-editorial text-sm tracking-[0.28em] text-offwhite uppercase select-none">OPEN</span>
+        </div>
+
+        <p id="brand-handle-top" class="text-xs tracking-[0.18em] uppercase text-warmbeige/90 font-medium mb-1.5"></p>
+        <h1 id="brand-name" class="font-editorial text-2xl sm:text-3xl tracking-wide text-offwhite leading-snug"></h1>
+        <p id="brand-tagline" class="mt-2.5 text-sm sm:text-[15px] text-offwhite/80 max-w-md leading-relaxed"></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 2. BOTÕES RÁPIDOS E DESTAQUE "VESTIDOS R$ 49,90" -->
+    <section aria-label="Ações rápidas" class="max-w-3xl mx-auto px-5 pt-6 pb-4 sm:px-8 sm:pt-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <a
+          id="cta-whatsapp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary-dark inline-flex items-center justify-center gap-2 rounded-sm px-4 py-3 text-sm font-semibold tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>Pedir no WhatsApp</span>
+        </a>
+
+        <a
+          id="cta-instagram"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary-dark inline-flex items-center justify-center gap-2 rounded-sm px-4 py-3 text-sm font-semibold tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          <span>Ver no Instagram</span>
+        </a>
+
+        <a
+          id="cta-maps"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary-dark inline-flex items-center justify-center gap-2 rounded-sm px-4 py-3 text-sm font-semibold tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Como chegar</span>
+        </a>
+      </div>
+
+      <!-- Faixa de destaque: Vestidos R$ 49,90 -->
+      <div class="mt-4 rounded-sm bg-warmbeige/75 border border-obsidian/15 px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <span class="inline-block w-2 h-2 rounded-full bg-crimson shrink-0" aria-hidden="true"></span>
+          <p class="text-sm text-obsidian font-medium">
+            <span class="font-editorial text-base sm:text-[17px] tracking-wide">Vestidos</span>
+            <span class="mx-1.5 text-obsidian/40">—</span>
+            <strong id="dress-price-badge" class="font-bold text-crimson text-base"></strong>
+          </p>
+        </div>
+        <a
+          id="dress-whatsapp-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-semibold uppercase tracking-[0.12em] text-obsidian hover:text-crimson underline underline-offset-4 self-start sm:self-auto"
+        >
+          Consultar vestidos
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. VITRINE "DESTAQUES" COM AS 4 PEÇAS REAIS -->
+    <section aria-labelledby="vitrine-heading" class="max-w-3xl mx-auto px-5 pt-5 pb-8 sm:px-8 sm:pt-6">
+      <div class="flex items-baseline justify-between border-b border-obsidian/15 pb-3 mb-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-obsidian/60 font-semibold mb-0.5">Seleção do Instagram</p>
+          <h2 id="vitrine-heading" class="font-editorial text-2xl sm:text-[26px] text-obsidian tracking-wide">Destaques</h2>
+        </div>
+        <span class="text-xs text-obsidian/65 font-medium">Toque na foto para ver o Reel</span>
+      </div>
+
+      <div id="highlights-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- 4. SEÇÃO DE INFORMAÇÕES -->
+    <section aria-labelledby="info-heading" class="max-w-3xl mx-auto px-5 pt-2 pb-10 sm:px-8 sm:pb-12">
+      <div class="rounded-sm bg-warmbeige/55 border border-obsidian/15 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-obsidian/10 pb-4 mb-5">
+          <h2 id="info-heading" class="font-editorial text-xl sm:text-2xl text-obsidian tracking-wide">Informações da Loja</h2>
+          <span id="shipping-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-crimson">
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson" aria-hidden="true"></span>
+            <span></span>
+          </span>
+        </div>
+
+        <dl class="space-y-4 text-sm">
+          <div>
+            <dt class="text-[11px] uppercase tracking-[0.16em] text-obsidian/60 font-semibold mb-1">Endereço</dt>
+            <dd id="info-address" class="text-obsidian font-medium leading-relaxed"></dd>
+          </div>
+
+          <div>
+            <dt class="text-[11px] uppercase tracking-[0.16em] text-obsidian/60 font-semibold mb-1">Horário de atendimento</dt>
+            <dd id="info-hours" class="text-obsidian font-medium leading-relaxed"></dd>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center gap-4 text-xs font-semibold">
+            <a
+              id="info-maps-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-obsidian hover:text-crimson underline underline-offset-4"
+            >
+              Abrir no Google Maps
+            </a>
+            <a
+              id="info-wa-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-crimson hover:text-obsidian underline underline-offset-4"
+            >
+              Atendimento no WhatsApp
+            </a>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. RODAPÉ -->
+  <footer class="bg-obsidian text-offwhite/85 border-t border-white/10">
+    <div class="max-w-3xl mx-auto px-5 py-7 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+      <div>
+        <p id="footer-store-name" class="font-editorial text-base text-offwhite tracking-wide"></p>
+        <p id="footer-hours" class="text-offwhite/65 mt-0.5"></p>
+      </div>
+      <p id="footer-credit" class="text-offwhite/55 tracking-wide"></p>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_DATA = {
+      brand: {
+        name: 'Loja Open — Moda Feminina',
+        shortLogoText: 'OPEN',
+        logoSrc: './img/logo.jpg',
+        handle: '@lojaopenrecife',
+        instagramUrl: 'https://www.instagram.com/lojaopenrecife/',
+        tagline: 'Moda feminina elegante e de festa em Boa Viagem, Recife-PE — renda, guipir, alfaiataria, corsets, conjuntos e looks de réveillon.',
+      },
+      contact: {
+        whatsappNumber: '5581999597705',
+        whatsappBaseUrl: 'https://wa.me/5581999597705',
+        generalWhatsappMessage: 'Olá! Vim pelo link da Loja Open e gostaria de atendimento.',
+        dressesWhatsappMessage: 'Olá! Vi o destaque de Vestidos (R$ 49,90) da Loja Open e gostaria de mais informações.',
+        address: 'Av. Fernando Simões Barbosa, nº 22, 1º andar, Loja 106, Boa Viagem, Recife-PE',
+        googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Av. Fernando Simões Barbosa, 22, Boa Viagem, Recife - PE'),
+        hours: 'Segunda a sexta, 9h às 18h; Sábado, 9h às 13h',
+        shipping: 'Enviamos para todo o Brasil',
+      },
+      pricing: {
+        dressesPrice: 'R$ 49,90',
+        defaultPiecePriceLabel: 'Sob consulta',
+      },
+      highlights: [
+        {
+          id: 'peca-1',
+          imageSrc: './img/post1.jpg',
+          badge: 'REELS',
+          title: 'Blusa de renda branca + short de alfaiataria',
+          subtitle: 'Look all white de réveillon',
+          priceLabel: 'Sob consulta',
+          reelUrl: 'https://www.instagram.com/reel/DglML9JSxQH/',
+          whatsappMessage: 'Olá! Tenho interesse na peça "Blusa de renda branca + short de alfaiataria" (look all white de réveillon) da Loja Open.',
+        },
+        {
+          id: 'peca-2',
+          imageSrc: './img/post2.jpg',
+          badge: 'REELS',
+          title: 'Conjunto branco tomara que caia com guipir',
+          subtitle: 'Conjunto em guipir branco',
+          priceLabel: 'Sob consulta',
+          reelUrl: 'https://www.instagram.com/reel/Dgi5Y1wyQxC/',
+          whatsappMessage: 'Olá! Tenho interesse na peça "Conjunto branco tomara que caia com guipir" da Loja Open.',
+        },
+        {
+          id: 'peca-3',
+          imageSrc: './img/post3.jpg',
+          badge: 'REELS',
+          title: 'Conjunto vermelho peplum + pantalona',
+          subtitle: 'Peplum e calça pantalona',
+          priceLabel: 'Sob consulta',
+          reelUrl: 'https://www.instagram.com/reel/Dgh8WCHRr0T/',
+          whatsappMessage: 'Olá! Tenho interesse na peça "Conjunto vermelho peplum + pantalona" da Loja Open.',
+        },
+        {
+          id: 'peca-4',
+          imageSrc: './img/post4.jpg',
+          badge: 'REELS',
+          title: 'Corset de guipir branco + calça de alfaiataria',
+          subtitle: 'Corset em guipir e alfaiataria',
+          priceLabel: 'Sob consulta',
+          reelUrl: 'https://www.instagram.com/reel/Dgf-TL6SH74/',
+          whatsappMessage: 'Olá! Tenho interesse na peça "Corset de guipir branco + calça de alfaiataria" da Loja Open.',
+        },
+      ],
+      footer: {
+        credit: 'Loja Open — Boa Viagem, Recife-PE',
+      },
+    };
+
+    function buildWhatsAppUrl(baseUrl, message) {
+      return `${baseUrl}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderSite() {
+      const { brand, contact, pricing, highlights, footer } = SITE_DATA;
+
+      const logoImg = document.getElementById('brand-logo');
+      const logoFallback = document.getElementById('logo-fallback');
+      logoImg.src = brand.logoSrc;
+      logoImg.alt = brand.name;
+      logoFallback.textContent = brand.shortLogoText;
+
+      document.getElementById('brand-handle-top').textContent = brand.handle;
+      document.getElementById('brand-name').textContent = brand.name;
+      document.getElementById('brand-tagline').textContent = brand.tagline;
+
+      const waGeneralUrl = buildWhatsAppUrl(contact.whatsappBaseUrl, contact.generalWhatsappMessage);
+      const waDressesUrl = buildWhatsAppUrl(contact.whatsappBaseUrl, contact.dressesWhatsappMessage);
+
+      document.getElementById('cta-whatsapp').href = waGeneralUrl;
+      document.getElementById('cta-instagram').href = brand.instagramUrl;
+      document.getElementById('cta-maps').href = contact.googleMapsUrl;
+
+      document.getElementById('dress-price-badge').textContent = pricing.dressesPrice;
+      document.getElementById('dress-whatsapp-link').href = waDressesUrl;
+
+      const gridEl = document.getElementById('highlights-grid');
+      gridEl.innerHTML = '';
+
+      highlights.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'card-surface group bg-white rounded-sm border border-obsidian/12 overflow-hidden flex flex-col justify-between';
+
+        const mediaLink = document.createElement('a');
+        mediaLink.href = item.reelUrl;
+        mediaLink.target = '_blank';
+        mediaLink.rel = 'noopener noreferrer';
+        mediaLink.setAttribute('aria-label', `${item.title} — abrir Reel no Instagram`);
+        mediaLink.className = 'relative block bg-warmbeige overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-crimson';
+
+        const img = document.createElement('img');
+        img.src = item.imageSrc;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        img.className = 'w-full aspect-[4/5] object-cover media-zoom';
+        img.setAttribute('onerror', "this.style.display='none'");
+
+        const badge = document.createElement('span');
+        badge.className = 'absolute top-2.5 right-2.5 bg-obsidian/85 text-offwhite text-[10px] font-bold tracking-[0.16em] uppercase px-2 py-1 rounded-sm border border-white/15 backdrop-blur-[2px]';
+        badge.textContent = item.badge || 'REELS';
+
+        mediaLink.appendChild(img);
+        mediaLink.appendChild(badge);
+
+        const content = document.createElement('div');
+        content.className = 'p-4 flex-1 flex flex-col justify-between gap-4';
+
+        const textBlock = document.createElement('div');
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'font-editorial text-lg leading-snug text-obsidian';
+        titleEl.textContent = item.title;
+
+        const subEl = document.createElement('p');
+        subEl.className = 'text-xs text-obsidian/70 mt-1';
+        subEl.textContent = item.subtitle;
+
+        const priceEl = document.createElement('p');
+        priceEl.className = 'text-xs font-semibold uppercase tracking-[0.12em] text-obsidian/60 mt-2.5';
+        priceEl.textContent = item.priceLabel || pricing.defaultPiecePriceLabel;
+
+        textBlock.appendChild(titleEl);
+        textBlock.appendChild(subEl);
+        textBlock.appendChild(priceEl);
+
+        const waBtn = document.createElement('a');
+        waBtn.href = buildWhatsAppUrl(contact.whatsappBaseUrl, item.whatsappMessage);
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        waBtn.className = 'btn-primary-dark w-full inline-flex items-center justify-center gap-2 rounded-sm px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2';
+        waBtn.innerHTML = `
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>Pedir no WhatsApp</span>
+        `;
+
+        content.appendChild(textBlock);
+        content.appendChild(waBtn);
+
+        card.appendChild(mediaLink);
+        card.appendChild(content);
+        gridEl.appendChild(card);
+      });
+
+      document.getElementById('shipping-badge').querySelector('span:last-child').textContent = contact.shipping;
+      document.getElementById('info-address').textContent = contact.address;
+      document.getElementById('info-hours').textContent = contact.hours;
+      document.getElementById('info-maps-link').href = contact.googleMapsUrl;
+      document.getElementById('info-wa-link').href = waGeneralUrl;
+
+      document.getElementById('footer-store-name').textContent = brand.name;
+      document.getElementById('footer-hours').textContent = contact.hours;
+      document.getElementById('footer-credit').textContent = footer.credit;
+    }
+
+    renderSite();
+  </script>
+</body>
+</html>
