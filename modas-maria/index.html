@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modas Maria — Moda Feminina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#A8842C',
+            'gold-light': '#C7A248',
+            blush: '#F3E6DA',
+            'blush-deep': '#E8D5C3',
+            cream: '#FBF7F1',
+            'cream-card': '#FFFDF9',
+            caramel: '#7A4E2D',
+            'caramel-dark': '#5D391E',
+            ink: '#4A2F1B',
+            muted: '#85654B',
+          },
+          fontFamily: {
+            display: ['Italiana', 'Georgia', 'serif'],
+            sans: ['Outfit', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 10px 30px -10px rgba(122, 78, 45, 0.10), 0 2px 8px -2px rgba(168, 132, 44, 0.08)',
+            'editorial-hover': '0 18px 36px -12px rgba(122, 78, 45, 0.16), 0 4px 12px -2px rgba(168, 132, 44, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #FBF7F1;
+      color: #4A2F1B;
+    }
+
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background-color: #FBF7F1;
+      color: #4A2F1B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Italiana', Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    .smooth-transition {
+      transition-property: color, background-color, border-color, transform, box-shadow, opacity;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-editorial);
+    }
+
+    .card-image-zoom {
+      transition: transform 280ms var(--ease-editorial);
+    }
+
+    .product-card:hover .card-image-zoom {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-item {
+      animation: fadeUpIn 280ms var(--ease-editorial) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 150ms !important;
+      }
+      .product-card:hover .card-image-zoom {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cream text-ink selection:bg-blush selection:text-caramel-dark">
+
+  <!-- TOPO EM BEGE ROSÉ -->
+  <header class="relative bg-blush border-b border-gold/25 overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold/60 to-transparent"></div>
+
+    <div class="max-w-3xl mx-auto px-5 pt-10 pb-9 sm:pt-12 sm:pb-11 text-center">
+      <!-- Moldura circular dourada com logo real -->
+      <div class="relative inline-flex items-center justify-center mb-5">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-br from-gold-light via-gold to-caramel shadow-editorial">
+          <div class="relative w-full h-full rounded-full bg-cream overflow-hidden flex items-center justify-center ring-2 ring-blush">
+            <img
+              id="brand-logo"
+              src="./img/logo.jpg"
+              alt="Modas Maria"
+              class="w-full h-full object-cover"
+              onerror="handleLogoError(this)"
+            />
+            <span
+              id="brand-logo-fallback"
+              class="hidden font-editorial text-3xl sm:text-4xl text-gold select-none"
+              aria-hidden="true"
+            >MM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fio dourado superior -->
+      <div class="flex items-center justify-center gap-3 mb-3" aria-hidden="true">
+        <span class="h-px w-10 sm:w-14 bg-gold/45"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+        <span class="h-px w-10 sm:w-14 bg-gold/45"></span>
+      </div>
+
+      <h1 id="store-name" class="font-editorial text-3xl sm:text-5xl text-caramel-dark leading-tight"></h1>
+
+      <a
+        id="store-handle"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 mt-2 text-sm font-medium tracking-wide text-gold hover:text-caramel-dark smooth-transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+      ></a>
+
+      <p id="store-tagline" class="mt-3.5 text-base sm:text-lg font-light text-caramel max-w-md mx-auto leading-relaxed"></p>
+
+      <!-- Fio dourado inferior -->
+      <div class="flex items-center justify-center gap-3 mt-6" aria-hidden="true">
+        <span class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold/55"></span>
+        <span class="text-[11px] uppercase tracking-[0.24em] text-gold font-medium">Moda Feminina</span>
+        <span class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold/55"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-7 pb-12 space-y-11">
+
+    <!-- BOTÕES RÁPIDOS -->
+    <section aria-label="Ações rápidas" class="reveal-item">
+      <div id="quick-actions" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- VITRINE COLEÇÃO NOVA -->
+    <section id="colecao-nova" aria-labelledby="showcase-title" class="reveal-item">
+      <div class="flex flex-col items-center text-center mb-6">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-1.5">Curadoria Especial</span>
+        <h2 id="showcase-title" class="font-editorial text-2xl sm:text-4xl text-caramel-dark"></h2>
+        <div class="mt-3 flex items-center gap-2" aria-hidden="true">
+          <span class="h-px w-12 bg-gold/40"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-gold/70"></span>
+          <span class="h-px w-12 bg-gold/40"></span>
+        </div>
+      </div>
+
+      <div id="showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- SEÇÃO DE INFORMAÇÕES -->
+    <section id="informacoes" aria-labelledby="info-title" class="reveal-item">
+      <div class="rounded-2xl bg-cream-card border border-gold/30 p-6 sm:p-8 shadow-editorial">
+        <div class="text-center mb-6">
+          <span class="text-[11px] uppercase tracking-[0.22em] text-gold font-medium">Recife • PE</span>
+          <h2 id="info-title" class="font-editorial text-2xl sm:text-3xl text-caramel-dark mt-1">Informações da Loja</h2>
+        </div>
+
+        <dl id="info-list" class="divide-y divide-gold/15 text-sm sm:text-base"></dl>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="border-t border-gold/25 bg-blush/65">
+    <div id="footer-content" class="max-w-3xl mx-auto px-5 py-7 text-center space-y-1.5"></div>
+  </footer>
+
+  <script>
+    const SITE_DATA = {
+      brand: {
+        name: 'Modas Maria — Moda Feminina',
+        initialsFallback: 'MM',
+        logoSrc: './img/logo.jpg',
+        tagline: 'Moda feminina para todos os momentos',
+        instagramHandle: '@modasmariaa',
+        instagramUrl: 'https://www.instagram.com/modasmariaa/',
+        whatsappNumber: '5581991670103',
+        whatsappBaseUrl: 'https://wa.me/5581991670103',
+        whatsappGeneralMessage: 'Olá! Gostaria de falar com a Modas Maria sobre as peças disponíveis.',
+        address: 'Rua Zumbi dos Palmares, 875, Torrões, Recife-PE',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rua Zumbi dos Palmares, 875, Torrões, Recife-PE'),
+        modality: 'Loja física + Online | Recife',
+        serviceNote: 'Atendimento pelo WhatsApp',
+        priceLabel: 'Sob consulta',
+      },
+      sections: {
+        showcaseTitle: 'Coleção nova',
+      },
+      products: [
+        {
+          id: 'peca-1',
+          imageSrc: './img/post1.jpg',
+          title: 'Vestidos gola alta franzidos',
+          colorNote: 'vermelho e off-white',
+          postUrl: 'https://www.instagram.com/p/Dgdrl5fhGGx/',
+          alt: 'Vestidos gola alta franzidos nas cores vermelho e off-white da Modas Maria',
+        },
+        {
+          id: 'peca-2',
+          imageSrc: './img/post2.jpg',
+          title: 'Frente única com saia de babados',
+          colorNote: 'marrom e azul-marinho',
+          postUrl: 'https://www.instagram.com/p/Dgdrib2hO9Z/',
+          alt: 'Frente única com saia de babados nas cores marrom e azul-marinho da Modas Maria',
+        },
+        {
+          id: 'peca-3',
+          imageSrc: './img/post3.jpg',
+          title: 'Vestidos midi um ombro só',
+          colorNote: 'azul-marinho e off-white, broche dourado',
+          postUrl: 'https://www.instagram.com/p/Dgdrasuhj2S/',
+          alt: 'Vestidos midi um ombro só nas cores azul-marinho e off-white com broche dourado da Modas Maria',
+        },
+        {
+          id: 'peca-4',
+          imageSrc: './img/post4.jpg',
+          title: 'Vestidos decote quadrado barra floral',
+          colorNote: 'preto floral e laranja claro',
+          postUrl: 'https://www.instagram.com/p/DgdrTNth7gb/',
+          alt: 'Vestidos decote quadrado barra floral nas cores preto floral e laranja claro da Modas Maria',
+        },
+      ],
+    };
+
+    function handleLogoError(imgEl) {
+      imgEl.style.display = 'none';
+      const fallback = document.getElementById('brand-logo-fallback');
+      if (fallback) {
+        fallback.textContent = SITE_DATA.brand.initialsFallback;
+        fallback.classList.remove('hidden');
+      }
+    }
+
+    function buildWhatsAppLink(customMessage) {
+      const text = encodeURIComponent(customMessage || SITE_DATA.brand.whatsappGeneralMessage);
+      return `${SITE_DATA.brand.whatsappBaseUrl}?text=${text}`;
+    }
+
+    function renderHeader() {
+      const { brand } = SITE_DATA;
+      document.title = brand.name;
+
+      const logoEl = document.getElementById('brand-logo');
+      if (logoEl) {
+        logoEl.src = brand.logoSrc;
+        logoEl.alt = brand.name;
+      }
+
+      const nameEl = document.getElementById('store-name');
+      if (nameEl) nameEl.textContent = brand.name;
+
+      const handleEl = document.getElementById('store-handle');
+      if (handleEl) {
+        handleEl.href = brand.instagramUrl;
+        handleEl.innerHTML = `
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>${brand.instagramHandle}</span>
+        `;
+      }
+
+      const taglineEl = document.getElementById('store-tagline');
+      if (taglineEl) taglineEl.textContent = brand.tagline;
+    }
+
+    function renderQuickActions() {
+      const { brand } = SITE_DATA;
+      const container = document.getElementById('quick-actions');
+      if (!container) return;
+
+      const actions = [
+        {
+          label: 'Pedir no WhatsApp',
+          href: buildWhatsAppLink(brand.whatsappGeneralMessage),
+          primary: true,
+          icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`,
+        },
+        {
+          label: 'Ver no Instagram',
+          href: brand.instagramUrl,
+          primary: false,
+          icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
+        },
+        {
+          label: 'Como chegar',
+          href: brand.mapsUrl,
+          primary: false,
+          icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
+        },
+      ];
+
+      container.innerHTML = actions.map((btn) => {
+        const baseClasses = btn.primary
+          ? 'bg-caramel text-cream border border-caramel hover:bg-gold hover:border-gold hover:text-cream shadow-editorial'
+          : 'bg-cream-card text-caramel border border-gold/45 hover:bg-gold hover:border-gold hover:text-cream shadow-sm';
+
+        return `
+          <a
+            href="${btn.href}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="smooth-transition inline-flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-medium text-sm sm:text-base tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${baseClasses}"
+          >
+            ${btn.icon}
+            <span>${btn.label}</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderShowcase() {
+      const { brand, sections, products } = SITE_DATA;
+      const titleEl = document.getElementById('showcase-title');
+      if (titleEl) titleEl.textContent = sections.showcaseTitle;
+
+      const gridEl = document.getElementById('showcase-grid');
+      if (!gridEl) return;
+
+      gridEl.innerHTML = products.map((item) => {
+        const waMsg = `Olá! Tenho interesse na peça "${item.title}" (${item.colorNote}) da Modas Maria.`;
+        const waHref = buildWhatsAppLink(waMsg);
+
+        return `
+          <article class="product-card group rounded-2xl bg-cream-card border border-gold/25 overflow-hidden shadow-editorial hover:shadow-editorial-hover smooth-transition flex flex-col justify-between">
+            <div>
+              <a
+                href="${item.postUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ver ${item.title} no Instagram"
+                class="block relative overflow-hidden bg-blush/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
+              >
+                <img
+                  src="${item.imageSrc}"
+                  alt="${item.alt}"
+                  class="w-full aspect-[4/5] object-cover card-image-zoom"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+              </a>
+
+              <div class="p-4 sm:p-5 pb-3">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-editorial text-xl sm:text-2xl text-caramel-dark leading-snug">
+                    ${item.title}
+                  </h3>
+                  <span class="shrink-0 inline-block text-[11px] uppercase tracking-[0.14em] font-medium text-gold bg-blush px-2.5 py-1 rounded-full border border-gold/25">
+                    ${brand.priceLabel}
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm text-muted capitalize">
+                  ${item.colorNote}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2">
+              <a
+                href="${waHref}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="smooth-transition w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-caramel text-cream text-sm font-medium tracking-wide hover:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Pedir no WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderInfoSection() {
+      const { brand } = SITE_DATA;
+      const listEl = document.getElementById('info-list');
+      if (!listEl) return;
+
+      const rows = [
+        {
+          label: 'Endereço',
+          value: `<a href="${brand.mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-caramel hover:text-gold underline decoration-gold/40 underline-offset-4 smooth-transition">${brand.address}</a>`,
+        },
+        {
+          label: 'Atuação',
+          value: `<span class="text-ink">${brand.modality}</span>`,
+        },
+        {
+          label: 'Atendimento',
+          value: `<span class="text-ink">${brand.serviceNote}</span>`,
+        },
+      ];
+
+      listEl.innerHTML = rows.map((row, idx) => `
+        <div class="${idx === 0 ? 'pb-4' : idx === rows.length - 1 ? 'pt-4' : 'py-4'} flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+          <dt class="text-xs uppercase tracking-[0.16em] font-medium text-gold">${row.label}</dt>
+          <dd class="font-normal sm:text-right">${row.value}</dd>
+        </div>
+      `).join('');
+    }
+
+    function renderFooter() {
+      const { brand } = SITE_DATA;
+      const footerEl = document.getElementById('footer-content');
+      if (!footerEl) return;
+
+      footerEl.innerHTML = `
+        <p class="font-editorial text-xl text-caramel-dark">${brand.name}</p>
+        <p class="text-xs sm:text-sm text-muted">${brand.address}</p>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeader();
+      renderQuickActions();
+      renderShowcase();
+      renderInfoSection();
+      renderFooter();
+    });
+  </script>
+</body>
+</html>
