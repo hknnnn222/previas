@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lenne's — Moda Feminina | Moda que transforma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vinho: {
+              DEFAULT: '#6E1423',
+              dark: '#520D19',
+              soft: '#871B2E',
+            },
+            salmao: {
+              DEFAULT: '#F2B8A0',
+              light: '#F9D9CC',
+            },
+            offwhite: '#FBF6F0',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Nunito Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-rapida: 180ms;
+      --dur-media: 260ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body {
+      background-color: #FBF6F0;
+      color: #2B1217;
+      font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .transicao-suave {
+      transition: transform var(--dur-media) var(--ease-suave),
+                  background-color var(--dur-rapida) var(--ease-suave),
+                  border-color var(--dur-rapida) var(--ease-suave),
+                  box-shadow var(--dur-media) var(--ease-suave),
+                  opacity var(--dur-media) var(--ease-suave);
+    }
+
+    .card-vitrine:hover .img-zoom {
+      transform: scale(1.03);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-vitrine:hover .img-zoom {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-offwhite text-[#2B1217] selection:bg-salmao selection:text-vinho">
+  <div id="app" class="flex-1 flex flex-col"></div>
+
+  <script>
+    const SITE_DATA = {
+      nome: "Lenne's — Moda Feminina",
+      nomeCurto: "Lenne's",
+      slogan: "Moda que transforma",
+      estiloResumo: "Moda feminina casual a elegante e acessível, forte em promoções — vestidos, T-shirts, conjuntos jeans, batinhas e blusas.",
+      instagram: {
+        handle: "@lojalennes",
+        url: "https://www.instagram.com/lojalennes/"
+      },
+      whatsapp: {
+        numero: "5581983686000",
+        baseUrl: "https://wa.me/5581983686000",
+        mensagemGeral: "Olá! Vim pelo link da Lenne's e gostaria de atendimento."
+      },
+      endereco: {
+        texto: "R. Macambé, 290A, Alto José do Pinho, Recife-PE",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=R.+Macamb%C3%A9%2C+290A%2C+Alto+Jos%C3%A9+do+Pinho%2C+Recife-PE"
+      },
+      horario: "Segunda a sábado, 9h às 13h e 14h às 19h",
+      facilidades: "Aceitamos cartões e realizamos entregas",
+      parceria: {
+        destaque: "Revendedora Constance",
+        complemento: "calçados, bolsas e acessórios"
+      },
+      logo: {
+        src: "./img/logo.jpg",
+        alt: "Lenne's"
+      },
+      vitrineTitulo: "Destaques e promoções",
+      pecas: [
+        {
+          id: "peca-1",
+          imagem: "./img/post1.jpg",
+          nome: "T-shirt listrada com broche",
+          precoAntigo: "R$ 99,99",
+          precoAtual: "R$ 59,99",
+          seloReels: true,
+          postUrl: "https://www.instagram.com/reel/DgONG3CNKe2/",
+          tipoMidia: "Reels"
+        },
+        {
+          id: "peca-2",
+          imagem: "./img/post2.jpg",
+          nome: "Vestido leve regulável",
+          precoAntigo: "R$ 189,99",
+          precoAtual: "R$ 99,99",
+          seloReels: true,
+          postUrl: "https://www.instagram.com/reel/DgH6MUsxGOD/",
+          tipoMidia: "Reels"
+        },
+        {
+          id: "peca-3",
+          imagem: "./img/post3.jpg",
+          nome: "Vestido curto estampa terracota",
+          precoAntigo: null,
+          precoAtual: "Sob consulta",
+          seloReels: false,
+          postUrl: "https://www.instagram.com/p/DgGjpH1DQsu/",
+          tipoMidia: "Foto"
+        },
+        {
+          id: "peca-4",
+          imagem: "./img/post4.jpg",
+          nome: "Batinha de poá com laço frontal",
+          precoAntigo: null,
+          precoAtual: "R$ 49,99",
+          seloReels: true,
+          postUrl: "https://www.instagram.com/reel/DgBK-ZnhUjy/",
+          tipoMidia: "Reels"
+        }
+      ]
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function montarUrlWhatsApp(texto) {
+      return `${SITE_DATA.whatsapp.baseUrl}?text=${encodeURIComponent(texto)}`;
+    }
+
+    function renderizarPagina() {
+      const app = document.getElementById("app");
+      const urlWhatsGeral = montarUrlWhatsApp(SITE_DATA.whatsapp.mensagemGeral);
+
+      const cardsHtml = SITE_DATA.pecas.map((peca) => {
+        const msgPeca = `Olá! Vi na vitrine da Lenne's a peça "${peca.nome}" (${peca.precoAtual}) e quero pedir!`;
+        const urlPeca = montarUrlWhatsApp(msgPeca);
+
+        const precoAntigoHtml = peca.precoAntigo
+          ? `<span class="text-xs text-vinho/70 line-through mr-1.5 font-semibold">${escapeHtml(peca.precoAntigo)}</span>`
+          : "";
+
+        const seloReelsHtml = peca.seloReels
+          ? `<span class="absolute top-2.5 right-2.5 z-10 bg-vinho/90 text-offwhite text-[10px] font-extrabold tracking-widest uppercase px-2 py-0.5 rounded-full shadow-sm">REELS</span>`
+          : "";
+
+        return `
+          <article class="card-vitrine bg-white/80 border border-salmao/70 rounded-2xl overflow-hidden shadow-sm hover:shadow-md flex flex-col transicao-suave">
+            <a href="${escapeHtml(peca.postUrl)}"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Ver ${escapeHtml(peca.nome)} no Instagram (${escapeHtml(peca.tipoMidia)})"
+               class="relative block bg-salmao-light/50 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-vinho">
+              ${seloReelsHtml}
+              <img src="${escapeHtml(peca.imagem)}"
+                   alt="${escapeHtml(peca.nome)}"
+                   class="img-zoom w-full aspect-[4/5] object-cover transicao-suave"
+                   loading="lazy"
+                   onerror="this.style.display='none'" />
+            </a>
+
+            <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-display text-sm sm:text-base font-semibold text-[#2B1217] leading-snug">
+                  ${escapeHtml(peca.nome)}
+                </h3>
+                <div class="mt-2 flex flex-wrap items-baseline gap-y-0.5">
+                  <span class="inline-flex items-baseline bg-salmao text-vinho font-extrabold text-xs sm:text-sm px-2.5 py-1 rounded-full">
+                    ${precoAntigoHtml}<span>${escapeHtml(peca.precoAtual)}</span>
+                  </span>
+                </div>
+              </div>
+
+              <a href="${escapeHtml(urlPeca)}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-1.5 bg-vinho hover:bg-vinho-dark text-offwhite text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transicao-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-vinho focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Pedir no WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      app.innerHTML = `
+        <header class="bg-vinho text-offwhite border-b-4 border-salmao">
+          <div class="max-w-xl mx-auto px-4 pt-8 pb-7 text-center flex flex-col items-center">
+            <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-salmao bg-vinho-dark shadow-md flex items-center justify-center mb-3.5">
+              <img src="${escapeHtml(SITE_DATA.logo.src)}"
+                   alt="${escapeHtml(SITE_DATA.logo.alt)}"
+                   class="w-full h-full object-cover"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <span class="hidden font-display text-lg font-bold text-offwhite px-2">${escapeHtml(SITE_DATA.nomeCurto)}</span>
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-offwhite">
+              ${escapeHtml(SITE_DATA.nome)}
+            </h1>
+
+            <a href="${escapeHtml(SITE_DATA.instagram.url)}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="mt-1.5 inline-block text-sm font-bold text-salmao hover:text-salmao-light transicao-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-salmao rounded">
+              ${escapeHtml(SITE_DATA.instagram.handle)}
+            </a>
+
+            <p class="mt-2.5 font-display italic text-base sm:text-lg text-offwhite/95">
+              &ldquo;${escapeHtml(SITE_DATA.slogan)}&rdquo;
+            </p>
+          </div>
+        </header>
+
+        <main class="flex-1 max-w-xl w-full mx-auto px-4 py-6 space-y-8">
+          <section aria-label="Ações rápidas" class="flex flex-col gap-3">
+            <a href="${escapeHtml(urlWhatsGeral)}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2.5 bg-vinho hover:bg-vinho-dark text-offwhite font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-2xl shadow-sm hover:shadow transicao-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-vinho focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>Pedir no WhatsApp</span>
+            </a>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="${escapeHtml(SITE_DATA.instagram.url)}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 bg-white hover:bg-salmao-light/50 text-vinho border border-vinho/25 font-bold text-sm py-3 px-4 rounded-2xl transicao-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-vinho focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+                <span>Ver no Instagram</span>
+              </a>
+
+              <a href="${escapeHtml(SITE_DATA.endereco.mapsUrl)}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 bg-white hover:bg-salmao-light/50 text-vinho border border-vinho/25 font-bold text-sm py-3 px-4 rounded-2xl transicao-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-vinho focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Como chegar</span>
+              </a>
+            </div>
+          </section>
+
+          <section aria-labelledby="titulo-vitrine">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 id="titulo-vitrine" class="font-display text-xl sm:text-2xl font-bold text-vinho">
+                ${escapeHtml(SITE_DATA.vitrineTitulo)}
+              </h2>
+              <span class="bg-salmao text-vinho text-xs font-extrabold px-3 py-1 rounded-full">
+                ${SITE_DATA.pecas.length} peças
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+              ${cardsHtml}
+            </div>
+          </section>
+
+          <section aria-label="Informações da loja" class="bg-white/85 border border-salmao rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <h2 class="font-display text-lg sm:text-xl font-bold text-vinho">
+              Sobre a loja
+            </h2>
+
+            <p class="text-sm text-[#2B1217]/90 leading-relaxed">
+              ${escapeHtml(SITE_DATA.estiloResumo)}
+            </p>
+
+            <ul class="space-y-3 text-sm text-[#2B1217]">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-salmao/70 text-vinho flex items-center justify-center shrink-0 font-bold text-xs">1</span>
+                <div>
+                  <strong class="font-bold text-vinho">Endereço:</strong>
+                  <span class="block text-[#2B1217]/90">${escapeHtml(SITE_DATA.endereco.texto)}</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-salmao/70 text-vinho flex items-center justify-center shrink-0 font-bold text-xs">2</span>
+                <div>
+                  <strong class="font-bold text-vinho">Horário de atendimento:</strong>
+                  <span class="block text-[#2B1217]/90">${escapeHtml(SITE_DATA.horario)}</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-salmao/70 text-vinho flex items-center justify-center shrink-0 font-bold text-xs">3</span>
+                <div>
+                  <strong class="font-bold text-vinho">${escapeHtml(SITE_DATA.facilidades)}</strong>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-2.5 pt-1 border-t border-salmao/50">
+                <span class="mt-0.5 inline-flex items-center px-2 py-0.5 rounded-full bg-vinho text-salmao text-[11px] font-extrabold shrink-0">
+                  ${escapeHtml(SITE_DATA.parceria.destaque)}
+                </span>
+                <span class="text-[#2B1217]/90">
+                  ${escapeHtml(SITE_DATA.parceria.complemento)}
+                </span>
+              </li>
+            </ul>
+          </section>
+        </main>
+
+        <footer class="bg-vinho text-offwhite/90 py-5 px-4 text-center border-t border-salmao/40">
+          <div class="max-w-xl mx-auto space-y-1">
+            <p class="font-display font-bold text-sm text-offwhite">
+              ${escapeHtml(SITE_DATA.nome)}
+            </p>
+            <p class="text-xs text-salmao-light">
+              ${escapeHtml(SITE_DATA.horario)}
+            </p>
+          </div>
+        </footer>
+      `;
+    }
+
+    renderizarPagina();
+  </script>
+</body>
+</html>
