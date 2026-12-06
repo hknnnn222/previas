@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Du — Moda Feminina | Jeans | Acessórios</title>
+  <meta name="description" content="Moda feminina casual e romântica, jeans e acessórios no Ipsep, Recife-PE." />
+
+  <!-- Google Fonts: DM Serif Display & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blush: '#F7DCE3',
+              rose: '#E58CA5',
+              ink: '#1A1A1A',
+              offwhite: '#FFF9F7',
+              denim: '#7FA8C9',
+            }
+          },
+          fontFamily: {
+            serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(26, 26, 26, 0.06)',
+            card: '0 4px 20px -2px rgba(229, 140, 165, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-offwhite: #FFF9F7;
+      --brand-blush: #F7DCE3;
+      --brand-rose: #E58CA5;
+      --brand-ink: #1A1A1A;
+      --brand-denim: #7FA8C9;
+    }
+
+    body {
+      background-color: var(--bg-offwhite);
+      color: var(--brand-ink);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Detalhe sutil de trama editorial no topo rosa */
+    .hero-surface {
+      background-color: var(--brand-blush);
+      background-image: radial-gradient(rgba(229, 140, 165, 0.22) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Micro-interações suaves (150ms - 300ms) */
+    .btn-primary {
+      background-color: #1A1A1A;
+      color: #FFF9F7;
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 220ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #E58CA5;
+      color: #1A1A1A;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: #1A1A1A;
+      border: 1px solid rgba(26, 26, 26, 0.12);
+      transition: border-color 200ms ease,
+                  background-color 200ms ease,
+                  transform 180ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #E58CA5;
+      background-color: #F7DCE3;
+      transform: translateY(-1px);
+    }
+
+    .product-card {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 260ms ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -8px rgba(229, 140, 165, 0.28);
+    }
+
+    .product-img {
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .btn-primary:hover,
+      .btn-secondary:hover,
+      .product-card:hover,
+      .product-card:hover .product-img {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-blush selection:text-brand-ink">
+
+  <main id="app" class="flex-1 w-full max-w-lg mx-auto pb-12"></main>
+
+  <footer id="footer" class="w-full max-w-lg mx-auto px-5 pb-10"></footer>
+
+  <script>
+    const SITE_DATA = {
+      store: {
+        name: "Maria Du",
+        tagline: "Moda Feminina | Jeans | Acessórios",
+        handle: "@usemariadu_",
+        instagramUrl: "https://www.instagram.com/usemariadu_/",
+        whatsappNumber: "5581998363882",
+        logoSrc: "./img/logo.jpg",
+        logoFallback: "MARIA DU.",
+        bio: "Moda feminina casual e romântica, jeans e acessórios no Ipsep — vestidos bordados, linho, viscolinho e peças leves."
+      },
+      quickLinks: [
+        {
+          id: "whatsapp",
+          label: "Pedir no WhatsApp",
+          href: "https://wa.me/5581998363882?text=Ol%C3%A1!%20Vim%20pelo%20link%20da%20bio%20da%20Maria%20Du%20e%20gostaria%20de%20ver%20as%20pe%C3%A7as.",
+          primary: true,
+          icon: "whatsapp"
+        },
+        {
+          id: "instagram",
+          label: "Ver no Instagram",
+          href: "https://www.instagram.com/usemariadu_/",
+          primary: false,
+          icon: "instagram"
+        },
+        {
+          id: "maps",
+          label: "Como chegar",
+          href: "https://www.google.com/maps/search/?api=1&query=Rua+Potengy%2C+431%2C+Ipsep%2C+Recife+-+PE",
+          primary: false,
+          icon: "pin"
+        }
+      ],
+      showcaseTitle: "Destaques da semana",
+      showcaseSubtitle: "Toque na foto para abrir no Instagram ou peça direto no WhatsApp",
+      products: [
+        {
+          id: "post1",
+          image: "./img/post1.jpg",
+          title: "Blusinha de linho com crochê",
+          details: "4 cores • P/M/G",
+          priceInstallment: "R$ 39,90 no crédito",
+          pricePix: "R$ 37,90 no Pix",
+          instagramUrl: "https://www.instagram.com/p/DglY2NpxKiE/",
+          isReel: false
+        },
+        {
+          id: "post2",
+          image: "./img/post2.jpg",
+          title: "Vestido longo cambraia bordada",
+          details: "",
+          priceInstallment: "R$ 169,90 em até 6x",
+          pricePix: "R$ 161,40 no Pix",
+          instagramUrl: "https://www.instagram.com/reel/DgkwNeOIliD/",
+          isReel: true
+        },
+        {
+          id: "post3",
+          image: "./img/post3.jpg",
+          title: "Semicropped viscolinho de botões",
+          details: "",
+          priceInstallment: "R$ 39,90 no crédito",
+          pricePix: "R$ 37,90 no Pix",
+          instagramUrl: "https://www.instagram.com/reel/DgkvVCbIRSS/",
+          isReel: true
+        },
+        {
+          id: "post4",
+          image: "./img/post4.jpg",
+          title: "Body + short jeans amarelo manteiga",
+          details: "",
+          priceInstallment: "R$ 69,90 em até 3x",
+          pricePix: "R$ 66,40 no Pix",
+          instagramUrl: "https://www.instagram.com/p/DgkvjxBRVrG/",
+          isReel: false
+        }
+      ],
+      info: {
+        sectionTitle: "Onde estamos & Atendimento",
+        address: "Rua Potengy, 431, Ipsep — Galeria Potengy, Loja 5, Recife-PE",
+        reference: "Logo após a praça Jardim América, ao lado do Espetinho Paulista",
+        parking: "Estacionamento amplo e gratuito",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Potengy%2C+431%2C+Ipsep%2C+Recife+-+PE",
+        hoursTitle: "Horário de funcionamento",
+        hoursLines: [
+          "Segunda e terça: 9h às 18h",
+          "Quarta a sábado: 9h às 19h"
+        ],
+        hoursHighlight: "Não fechamos para almoço",
+        delivery: "Entregamos via Uber Flash"
+      },
+      footer: {
+        storeFullName: "Maria Du — Moda Feminina | Jeans | Acessórios",
+        hoursSummary: "Seg e Ter: 9h às 18h • Qua a Sáb: 9h às 19h (não fechamos para almoço)"
+      }
+    };
+
+    const ICONS = {
+      whatsapp: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969A9.923 9.923 0 0 0 19.08 4.91 9.903 9.903 0 0 0 12.031 2Zm5.822 14.274c-.245.691-1.425 1.32-1.976 1.404-.507.077-1.148.109-1.853-.115-.428-.136-.977-.318-1.681-.622-2.958-1.277-4.89-4.254-5.038-4.451-.147-.197-1.203-1.6-1.203-3.053 0-1.452.761-2.167 1.031-2.462.271-.295.591-.369.788-.369.197 0 .394.002.566.01.182.009.425-.069.665.507.246.591.837 2.043.911 2.191.074.148.123.32.025.517-.099.197-.148.32-.296.492-.147.173-.31.386-.443.518-.148.147-.302.307-.13.602.172.295.766 1.264 1.645 2.047 1.13 1.007 2.083 1.319 2.378 1.467.296.148.468.123.64-.074.173-.197.739-.861.936-1.157.197-.295.394-.246.665-.148.271.099 1.723.813 2.019.96.295.148.492.222.566.345.074.123.074.714-.172 1.405Z"/></svg>`,
+      instagram: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
+      pin: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      clock: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      delivery: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><path d="M15 18H9"/><circle cx="17" cy="18" r="2"/></svg>`,
+      reels: `<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3ZM9.5 15.5v-7l6 3.5-6 3.5Z"/></svg>`,
+      arrowUpRight: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`
+    };
+
+    function buildWhatsAppItemLink(productName) {
+      const text = `Olá! Vi a peça "${productName}" no link da bio da Maria Du e gostaria de saber mais.`;
+      return `https://wa.me/${SITE_DATA.store.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderApp() {
+      const { store, quickLinks, showcaseTitle, showcaseSubtitle, products, info } = SITE_DATA;
+
+      const quickLinksHtml = quickLinks.map((link) => {
+        if (link.primary) {
+          return `
+            <a href="${link.href}" target="_blank" rel="noopener noreferrer"
+               class="btn-primary col-span-2 flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm tracking-wide shadow-soft">
+              ${ICONS[link.icon]}
+              <span>${link.label}</span>
+            </a>
+          `;
+        }
+        return `
+          <a href="${link.href}" target="_blank" rel="noopener noreferrer"
+             class="btn-secondary flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl font-medium text-sm">
+            ${ICONS[link.icon]}
+            <span>${link.label}</span>
+          </a>
+        `;
+      }).join('');
+
+      const productsHtml = products.map((item) => {
+        const waUrl = buildWhatsAppItemLink(item.title);
+        const reelBadge = item.isReel
+          ? `<span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-brand-ink/80 text-brand-offwhite backdrop-blur-sm">
+               ${ICONS.reels}
+               REELS
+             </span>`
+          : '';
+
+        const detailsLine = item.details
+          ? `<p class="text-xs font-medium text-brand-denim mt-0.5">${item.details}</p>`
+          : '';
+
+        return `
+          <article class="product-card bg-white rounded-2xl overflow-hidden border border-brand-blush flex flex-col justify-between shadow-card">
+            <div>
+              <a href="${item.instagramUrl}" target="_blank" rel="noopener noreferrer"
+                 aria-label="Ver ${item.title} no Instagram"
+                 class="group relative block bg-brand-blush/50 overflow-hidden aspect-[4/5]">
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  class="product-img w-full aspect-[4/5] object-cover"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                ${reelBadge}
+              </a>
+
+              <div class="p-3.5 pb-2.5">
+                <h3 class="font-serif text-[16px] leading-snug text-brand-ink">
+                  ${item.title}
+                </h3>
+                ${detailsLine}
+
+                <div class="mt-2.5 pt-2 border-t border-brand-blush/80 space-y-0.5">
+                  <p class="text-xs text-brand-ink/75">
+                    ${item.priceInstallment}
+                  </p>
+                  <p class="text-sm font-bold text-brand-ink">
+                    ${item.pricePix}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-3.5 pb-3.5 pt-1">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                 class="btn-primary flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl text-xs font-semibold">
+                ${ICONS.whatsapp}
+                <span>Pedir no WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const hoursHtml = info.hoursLines.map(line => `<p class="text-sm text-brand-ink/85">${line}</p>`).join('');
+
+      document.getElementById('app').innerHTML = `
+        <!-- 1. TOPO EM ROSA CLARO -->
+        <header class="hero-surface rounded-b-[2.25rem] px-6 pt-9 pb-8 text-center border-b border-brand-rose/25 shadow-soft">
+          <div class="mx-auto w-24 h-24 rounded-full bg-brand-blush border-2 border-white shadow-sm overflow-hidden flex items-center justify-center">
+            <img
+              src="${store.logoSrc}"
+              alt="${store.name}"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-serif text-lg tracking-wider text-brand-ink px-2 leading-tight">
+              ${store.logoFallback}
+            </span>
+          </div>
+
+          <h1 class="font-serif text-3xl text-brand-ink mt-4 tracking-tight">
+            ${store.name}
+          </h1>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink/75 mt-1">
+            ${store.tagline}
+          </p>
+
+          <div class="mt-2.5">
+            <a href="${store.instagramUrl}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 hover:bg-white text-xs font-semibold text-brand-ink border border-brand-rose/30 transition-colors duration-200">
+              ${ICONS.instagram}
+              <span>${store.handle}</span>
+            </a>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-brand-ink/85 max-w-sm mx-auto">
+            ${store.bio}
+          </p>
+        </header>
+
+        <!-- 2. BOTÕES RÁPIDOS -->
+        <section aria-label="Ações rápidas" class="px-5 mt-6">
+          <div class="grid grid-cols-2 gap-2.5">
+            ${quickLinksHtml}
+          </div>
+        </section>
+
+        <!-- 3. VITRINE DESTAQUES DA SEMANA -->
+        <section aria-labelledby="showcase-heading" class="px-5 mt-9">
+          <div class="flex items-end justify-between gap-2 mb-4">
+            <div>
+              <span class="inline-block w-8 h-0.5 bg-brand-rose rounded-full mb-1.5"></span>
+              <h2 id="showcase-heading" class="font-serif text-2xl text-brand-ink leading-none">
+                ${showcaseTitle}
+              </h2>
+              <p class="text-xs text-brand-ink/65 mt-1.5">
+                ${showcaseSubtitle}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3.5">
+            ${productsHtml}
+          </div>
+        </section>
+
+        <!-- 4. SEÇÃO DE INFORMAÇÕES -->
+        <section aria-labelledby="info-heading" class="px-5 mt-9">
+          <div class="bg-brand-blush/55 border border-brand-rose/30 rounded-3xl p-5 space-y-4">
+            <div>
+              <h2 id="info-heading" class="font-serif text-xl text-brand-ink">
+                ${info.sectionTitle}
+              </h2>
+            </div>
+
+            <!-- Endereço -->
+            <div class="bg-white/85 rounded-2xl p-4 border border-brand-blush">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-brand-blush text-brand-ink flex items-center justify-center shrink-0 mt-0.5">
+                  ${ICONS.pin}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-bold uppercase tracking-wider text-brand-rose">Loja Física</p>
+                  <p class="text-sm font-semibold text-brand-ink mt-0.5 leading-snug">
+                    ${info.address}
+                  </p>
+                  <p class="text-xs text-brand-ink/75 mt-1 leading-relaxed">
+                    ${info.reference}
+                  </p>
+                  <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-brand-denim/15 text-brand-ink">
+                      ${info.parking}
+                    </span>
+                    <a href="${info.mapsUrl}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1 text-xs font-semibold text-brand-ink underline decoration-brand-rose underline-offset-4 hover:text-brand-rose transition-colors duration-200">
+                      <span>Abrir no mapa</span>
+                      ${ICONS.arrowUpRight}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horário -->
+            <div class="bg-white/85 rounded-2xl p-4 border border-brand-blush">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-brand-blush text-brand-ink flex items-center justify-center shrink-0 mt-0.5">
+                  ${ICONS.clock}
+                </div>
+                <div class="flex-1">
+                  <p class="text-xs font-bold uppercase tracking-wider text-brand-rose">${info.hoursTitle}</p>
+                  <div class="mt-1 space-y-0.5">
+                    ${hoursHtml}
+                  </div>
+                  <p class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-blush text-brand-ink">
+                    ${info.hoursHighlight}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entrega -->
+            <div class="bg-white/85 rounded-2xl px-4 py-3.5 border border-brand-blush flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-brand-denim/20 text-brand-ink flex items-center justify-center shrink-0">
+                ${ICONS.delivery}
+              </div>
+              <p class="text-sm font-semibold text-brand-ink">
+                ${info.delivery}
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+
+      // 5. RODAPÉ
+      document.getElementById('footer').innerHTML = `
+        <div class="border-t border-brand-blush pt-6 text-center space-y-1.5">
+          <p class="font-serif text-base text-brand-ink">
+            ${SITE_DATA.footer.storeFullName}
+          </p>
+          <p class="text-xs text-brand-ink/70">
+            ${SITE_DATA.footer.hoursSummary}
+          </p>
+        </div>
+      `;
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
