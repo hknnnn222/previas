@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JM Boutique — Moda Feminina e Acessórios</title>
+  <meta name="description" content="Diferença e variedade você encontra aqui! Moda feminina e acessórios em Recife-PE para todo o Brasil." />
+
+  <!-- Google Fonts: Baloo 2 e Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              pink: '#E75480',
+              pinkDark: '#D13F6B',
+              blush: '#FFF0F5',
+              gold: '#B8860B',
+              goldLight: '#D4A017',
+            }
+          },
+          fontFamily: {
+            display: ['"Baloo 2"', 'cursive', 'sans-serif'],
+            sans: ['"Quicksand"', 'sans-serif'],
+          },
+          boxShadow: {
+            'boutique': '0 10px 28px -6px rgba(231, 84, 128, 0.16)',
+            'gold-ring': '0 0 0 3px #B8860B, 0 10px 25px rgba(0, 0, 0, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --brand-pink: #E75480;
+      --brand-blush: #FFF0F5;
+      --brand-gold: #B8860B;
+      --brand-white: #FFFFFF;
+    }
+
+    body {
+      background-color: var(--brand-blush);
+      color: #3A252C;
+      font-family: 'Quicksand', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(231, 84, 128, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 88% 42%, rgba(184, 134, 11, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 20% 85%, rgba(231, 84, 128, 0.06) 0%, transparent 40%);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display {
+      font-family: 'Baloo 2', cursive, sans-serif;
+    }
+
+    /* Padrão sutil floral/verão no cabeçalho rosa pink */
+    .hero-banner {
+      background: linear-gradient(160deg, #EE628C 0%, #E75480 55%, #D94370 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image: radial-gradient(#FFFFFF 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      pointer-events: none;
+    }
+
+    /* Botão principal rosa pink com hover dourado */
+    .btn-boutique {
+      background-color: #E75480;
+      color: #FFFFFF;
+      border: 1.5px solid transparent;
+      transition: background-color 220ms ease, border-color 220ms ease, transform 200ms ease, box-shadow 220ms ease;
+    }
+
+    .btn-boutique:hover,
+    .btn-boutique:focus-visible {
+      background-color: #B8860B;
+      border-color: #9A6F08;
+      box-shadow: 0 8px 20px -4px rgba(184, 134, 11, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-boutique:active {
+      transform: translateY(0);
+    }
+
+    /* Botões secundários brancos com detalhe rosa/dourado */
+    .btn-outline-boutique {
+      background-color: #FFFFFF;
+      color: #E75480;
+      border: 1.5px solid rgba(231, 84, 128, 0.28);
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 200ms ease, box-shadow 220ms ease;
+    }
+
+    .btn-outline-boutique:hover,
+    .btn-outline-boutique:focus-visible {
+      background-color: #B8860B;
+      color: #FFFFFF;
+      border-color: #B8860B;
+      box-shadow: 0 8px 20px -4px rgba(184, 134, 11, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-boutique:active {
+      transform: translateY(0);
+    }
+
+    /* Cards da vitrine */
+    .product-card {
+      transition: transform 240ms ease, box-shadow 240ms ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -8px rgba(231, 84, 128, 0.22);
+    }
+
+    .product-img {
+      transition: transform 280ms ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+
+    /* Respeito estrito a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .btn-boutique:hover,
+      .btn-boutique:focus-visible,
+      .btn-outline-boutique:hover,
+      .btn-outline-boutique:focus-visible,
+      .product-card:hover,
+      .product-card:hover .product-img {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-pink selection:text-white">
+
+  <div id="app" class="w-full max-w-lg mx-auto flex-1 flex flex-col pb-8"></div>
+
+  <script>
+    const SITE_DATA = {
+      brand: {
+        name: "JM Boutique",
+        subtitle: "Moda Feminina e Acessórios",
+        bio: "Diferença e variedade você encontra aqui!",
+        tagline: "Loja física e on-line — de Recife para todo o Brasil",
+        styleNote: "Moda feminina casual de verão — conjuntos (inclusive de 3 peças), vestidos curtos com babados, macacões de calça pantalona e acessórios",
+        instagramHandle: "@jmboutique.recife",
+        instagramUrl: "https://www.instagram.com/jmboutique.recife/",
+        logoSrc: "./img/logo.jpg",
+        logoFallbackInitials: "JM",
+        defaultWhatsappNumber: "5581997487103",
+        defaultWhatsappMessage: "Olá, JM Boutique! Vim pelo link da bio e gostaria de saber mais sobre as novidades de verão.",
+        mapsMatrizUrl: "https://www.google.com/maps/search/?api=1&query=Avenida+In%C3%A1cio+Monteiro%2C+413%2C+Cordeiro%2C+Recife+-+PE"
+      },
+      quickActions: [
+        {
+          id: "whatsapp",
+          label: "Pedir no WhatsApp",
+          primary: true
+        },
+        {
+          id: "instagram",
+          label: "Ver no Instagram",
+          primary: false
+        },
+        {
+          id: "maps",
+          label: "Como chegar",
+          primary: false
+        }
+      ],
+      showcase: {
+        title: "Destaques de verão",
+        priceLabel: "Sob consulta",
+        ctaLabel: "Pedir no WhatsApp",
+        items: [
+          {
+            id: "post1",
+            image: "./img/post1.jpg",
+            name: "Conjunto 3 peças listrado coral",
+            description: "Top, camisa aberta e short",
+            priceLabel: "Sob consulta",
+            isReel: false,
+            instagramUrl: "https://www.instagram.com/p/Dfus38fTyZz/"
+          },
+          {
+            id: "post2",
+            image: "./img/post2.jpg",
+            name: "Conjunto amarelo claro",
+            description: "Blusa de um ombro só e short",
+            priceLabel: "Sob consulta",
+            isReel: false,
+            instagramUrl: "https://www.instagram.com/p/DfKdN27TyDF/"
+          },
+          {
+            id: "post3",
+            image: "./img/post3.jpg",
+            name: "Vestido de verão listrado",
+            description: "Decote em V e saia com babados",
+            priceLabel: "Sob consulta",
+            isReel: true,
+            instagramUrl: "https://www.instagram.com/reel/DfF7FGssf-q/"
+          },
+          {
+            id: "post4",
+            image: "./img/post4.jpg",
+            name: "Macacão rosa claro pantalona",
+            description: "",
+            priceLabel: "Sob consulta",
+            isReel: true,
+            instagramUrl: "https://www.instagram.com/reel/DeMod1EsrSb/"
+          }
+        ]
+      },
+      stores: [
+        {
+          unit: "Matriz — Cordeiro",
+          address: "Avenida Inácio Monteiro, 413, Cordeiro, Recife-PE",
+          hours: "Segunda a sexta, 9h às 18h; sábado, 9h às 13h",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Avenida+In%C3%A1cio+Monteiro%2C+413%2C+Cordeiro%2C+Recife+-+PE"
+        },
+        {
+          unit: "Filial — Torrões",
+          address: "Avenida Zumbi dos Palmares, 845, Torrões, Recife-PE",
+          hours: "Segunda a sábado, 9h às 18h",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Avenida+Zumbi+dos+Palmares%2C+845%2C+Torr%C3%B5es%2C+Recife+-+PE"
+        }
+      ],
+      contacts: [
+        {
+          label: "WhatsApp Principal",
+          display: "(81) 99748-7103",
+          raw: "5581997487103"
+        },
+        {
+          label: "WhatsApp Atendimento",
+          display: "(81) 98607-8789",
+          raw: "5581986078789"
+        }
+      ],
+      footer: {
+        storeName: "JM Boutique — Moda Feminina e Acessórios",
+        addresses: [
+          "Matriz: Avenida Inácio Monteiro, 413, Cordeiro, Recife-PE",
+          "Filial: Avenida Zumbi dos Palmares, 845, Torrões, Recife-PE"
+        ]
+      }
+    };
+
+    function buildWhatsAppLink(phone, message) {
+      const encoded = encodeURIComponent(message);
+      return `https://wa.me/${phone}?text=${encoded}`;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderApp() {
+      const app = document.getElementById("app");
+      const { brand, showcase, stores, contacts, footer } = SITE_DATA;
+
+      const mainWaUrl = buildWhatsAppLink(brand.defaultWhatsappNumber, brand.defaultWhatsappMessage);
+
+      const icons = {
+        whatsapp: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.986L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.26h.004c5.515 0 9.968-4.453 9.968-9.969A9.91 9.91 0 0 0 19.08 4.92 9.908 9.908 0 0 0 12.031 2zm5.818 14.262c-.245.69-1.425 1.318-1.976 1.402-.507.077-1.148.11-1.853-.115-.428-.136-.978-.318-1.682-.622-2.959-1.278-4.892-4.258-5.04-4.455-.147-.197-1.203-1.601-1.203-3.054 0-1.453.761-2.167 1.031-2.463.271-.295.591-.369.788-.369.197 0 .394.002.566.01.182.009.425-.069.665.507.246.591.837 2.044.911 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.492-.148.173-.311.386-.444.518-.148.148-.302.308-.13.604.173.295.767 1.266 1.647 2.05 1.132 1.009 2.086 1.322 2.382 1.47.295.148.468.123.64-.074.173-.197.739-.862.936-1.158.197-.295.394-.246.665-.148.271.099 1.724.813 2.019.961.296.148.493.222.566.345.074.123.074.714-.171 1.404z"/></svg>`,
+        instagram: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+        pin: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        clock: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+        sparkle: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>`,
+        reels: `<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4.5v7l6-3.5-6-3.5z"/></svg>`,
+        bag: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`
+      };
+
+      const showcaseCardsHtml = showcase.items.map((item) => {
+        const waItemMessage = `Olá, JM Boutique! Tenho interesse na peça "${item.name}" (${item.priceLabel}) que vi no link da bio.`;
+        const waItemUrl = buildWhatsAppLink(brand.defaultWhatsappNumber, waItemMessage);
+        const altText = item.description
+          ? `${item.name} — ${item.description}`
+          : item.name;
+
+        const reelsBadgeHtml = item.isReel
+          ? `<span class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/65 text-white backdrop-blur-sm border border-white/25 shadow-sm">
+              ${icons.reels}
+              REELS
+            </span>`
+          : "";
+
+        const descriptionHtml = item.description
+          ? `<p class="text-xs text-[#6B4B56] leading-snug mt-0.5">${escapeHtml(item.description)}</p>`
+          : "";
+
+        return `
+          <article class="product-card bg-white rounded-2xl overflow-hidden shadow-boutique border border-brand-pink/15 flex flex-col">
+            <a
+              href="${escapeHtml(item.instagramUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ver ${escapeHtml(item.name)} no Instagram"
+              class="relative block w-full aspect-[4/5] bg-brand-blush overflow-hidden group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+            >
+              ${reelsBadgeHtml}
+              <img
+                src="${escapeHtml(item.image)}"
+                alt="${escapeHtml(altText)}"
+                class="product-img w-full aspect-[4/5] object-cover"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </a>
+
+            <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-1.5">
+                  <h3 class="font-display font-bold text-[15px] leading-tight text-[#2D1A21]">
+                    ${escapeHtml(item.name)}
+                  </h3>
+                </div>
+                ${descriptionHtml}
+                <div class="mt-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-blush text-brand-gold border border-brand-gold/30">
+                    ${escapeHtml(item.priceLabel)}
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href="${escapeHtml(waItemUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-boutique w-full py-2.5 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 text-center shadow-sm"
+              >
+                ${icons.whatsapp}
+                <span>${escapeHtml(showcase.ctaLabel)}</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const storesHtml = stores.map((store) => `
+        <div class="bg-brand-blush/75 rounded-2xl p-3.5 border border-brand-pink/15">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="font-display font-bold text-base text-brand-pink">
+              ${escapeHtml(store.unit)}
+            </h3>
+            <a
+              href="${escapeHtml(store.mapsUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-bold text-brand-gold hover:underline inline-flex items-center gap-1"
+            >
+              ${icons.pin}
+              <span>Mapa</span>
+            </a>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-[#3A252C] flex items-start gap-2">
+            <span class="text-brand-pink mt-0.5">${icons.pin}</span>
+            <span>${escapeHtml(store.address)}</span>
+          </p>
+          <p class="text-xs sm:text-sm text-[#5C3F49] flex items-start gap-2 mt-1.5">
+            <span class="text-brand-gold mt-0.5">${icons.clock}</span>
+            <span>${escapeHtml(store.hours)}</span>
+          </p>
+        </div>
+      `).join("");
+
+      const contactsHtml = contacts.map((contact) => {
+        const url = buildWhatsAppLink(contact.raw, brand.defaultWhatsappMessage);
+        return `
+          <a
+            href="${escapeHtml(url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-boutique flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold"
+          >
+            <span class="flex items-center gap-2">
+              ${icons.whatsapp}
+              <span>${escapeHtml(contact.label)}</span>
+            </span>
+            <span class="font-bold tracking-wide">${escapeHtml(contact.display)}</span>
+          </a>
+        `;
+      }).join("");
+
+      app.innerHTML = `
+        <!-- 1. TOPO EM ROSA PINK -->
+        <header class="hero-banner text-white rounded-b-[2.25rem] px-5 pt-8 pb-9 shadow-boutique text-center relative">
+          <!-- Ornamento dourado sutil -->
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-1 shadow-gold-ring flex items-center justify-center overflow-hidden mb-4">
+              <img
+                src="${escapeHtml(brand.logoSrc)}"
+                alt="${escapeHtml(brand.name)}"
+                class="w-full h-full object-cover rounded-full"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span
+                style="display: none;"
+                class="w-full h-full rounded-full bg-brand-blush text-brand-gold font-display font-extrabold text-3xl tracking-tight items-center justify-center select-none"
+                aria-hidden="true"
+              >
+                ${escapeHtml(brand.logoFallbackInitials)}
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight tracking-tight drop-shadow-sm">
+              ${escapeHtml(brand.name)}
+            </h1>
+            <p class="font-display font-semibold text-sm sm:text-base text-white/95 tracking-wide">
+              ${escapeHtml(brand.subtitle)}
+            </p>
+
+            <a
+              href="${escapeHtml(brand.instagramUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-brand-gold text-white text-xs font-bold backdrop-blur-sm border border-white/30 transition-colors duration-200"
+            >
+              ${icons.instagram}
+              <span>${escapeHtml(brand.instagramHandle)}</span>
+            </a>
+
+            <p class="mt-3.5 max-w-sm text-sm sm:text-[15px] font-semibold text-white bg-black/10 px-4 py-2 rounded-2xl border border-white/20">
+              “${escapeHtml(brand.bio)}”
+            </p>
+          </div>
+        </header>
+
+        <main class="px-4 sm:px-5 space-y-7 mt-5 flex-1">
+          <!-- 2. BOTÕES RÁPIDOS -->
+          <section aria-label="Ações rápidas" class="space-y-2.5">
+            <a
+              href="${escapeHtml(mainWaUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-boutique w-full py-3.5 px-5 rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2.5 shadow-boutique"
+            >
+              ${icons.whatsapp}
+              <span>Pedir no WhatsApp</span>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <a
+                href="${escapeHtml(brand.instagramUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-boutique py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm"
+              >
+                ${icons.instagram}
+                <span>Ver no Instagram</span>
+              </a>
+
+              <a
+                href="${escapeHtml(brand.mapsMatrizUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-boutique py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm"
+              >
+                ${icons.pin}
+                <span>Como chegar</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- 3. VITRINE DESTAQUES DE VERÃO -->
+          <section aria-labelledby="showcase-heading">
+            <div class="flex items-center justify-between mb-3 px-0.5">
+              <div class="flex items-center gap-2">
+                <span class="text-brand-gold">${icons.sparkle}</span>
+                <h2 id="showcase-heading" class="font-display font-extrabold text-xl text-[#2D1A21]">
+                  ${escapeHtml(showcase.title)}
+                </h2>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-pink bg-white px-2.5 py-1 rounded-full border border-brand-pink/20">
+                Verão
+              </span>
+            </div>
+
+            <p class="text-xs text-[#6B4B56] mb-3.5 px-0.5">
+              ${escapeHtml(brand.styleNote)}. Toque na foto para ver no Instagram ou peça direto no WhatsApp.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-3.5">
+              ${showcaseCardsHtml}
+            </div>
+          </section>
+
+          <!-- 4. SEÇÃO DE INFORMAÇÕES -->
+          <section aria-labelledby="info-heading" class="bg-white rounded-3xl p-4 sm:p-5 shadow-boutique border border-brand-pink/15 space-y-4">
+            <div class="flex items-start gap-2.5 pb-3 border-b border-brand-blush">
+              <span class="p-2 rounded-xl bg-brand-blush text-brand-pink shrink-0">
+                ${icons.bag}
+              </span>
+              <div>
+                <h2 id="info-heading" class="font-display font-bold text-lg text-[#2D1A21] leading-snug">
+                  Nossas Lojas e Atendimento
+                </h2>
+                <p class="text-xs sm:text-sm font-bold text-brand-gold mt-0.5">
+                  ${escapeHtml(brand.tagline)}
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${storesHtml}
+            </div>
+
+            <div class="pt-1 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#6B4B56] px-0.5">
+                Canais de WhatsApp
+              </p>
+              <div class="grid grid-cols-1 gap-2">
+                ${contactsHtml}
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- 5. RODAPÉ -->
+        <footer class="mt-8 px-5 text-center text-xs text-[#6B4B56] space-y-1.5">
+          <div class="w-12 h-0.5 bg-brand-gold/40 mx-auto rounded-full mb-3"></div>
+          <p class="font-display font-bold text-sm text-brand-pink">
+            ${escapeHtml(footer.storeName)}
+          </p>
+          ${footer.addresses.map(addr => `<p>${escapeHtml(addr)}</p>`).join("")}
+        </footer>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderApp);
+  </script>
+</body>
+</html>
