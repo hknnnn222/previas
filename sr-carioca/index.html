@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sr. Carioca — Moda Masculina | Recife</title>
+  <meta name="description" content="Sr. Carioca — Moda Masculina | Recife. Expresse seu potencial. Coleção de fim de ano, polos de tricot, polo tecnológica, camisetas básicas premium, camisas sociais, jeans e bermudas." />
+
+  <!-- Google Fonts: Oswald & Source Sans 3 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              graphite: '#1A1A1A',
+              offwhite: '#F5F0E8',
+              beige: '#EAE2D6',
+              gold: '#A98A5B',
+              goldLight: '#C2A67A',
+              navy: '#1F2A44'
+            }
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['"Source Sans 3"', 'sans-serif']
+          },
+          transitionDuration: {
+            '200': '200ms',
+            '250': '250ms'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-graphite: #1A1A1A;
+      --bg-offwhite: #F5F0E8;
+      --accent-gold: #A98A5B;
+      --accent-navy: #1F2A44;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-offwhite);
+      color: var(--bg-graphite);
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background-color: var(--bg-offwhite);
+      color: var(--bg-graphite);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Textura sutil de trama editorial no topo em grafite */
+    .hero-texture {
+      background-color: #1A1A1A;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(169, 138, 91, 0.14) 0%, transparent 65%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 6px
+        );
+    }
+
+    /* Filete dourado refinado */
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(169, 138, 91, 0.55), transparent);
+    }
+
+    /* Transições suaves 150-300ms */
+    .smooth-transition {
+      transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+      transition-duration: 220ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Respeito estrito a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-gold selection:text-white">
+
+  <div id="app" class="flex-1 flex flex-col"></div>
+
+  <script>
+    const SITE_DATA = {
+      brand: {
+        name: "Sr. Carioca — Moda Masculina | Recife",
+        shortName: "SR.CARIOCA",
+        handle: "@sr.cariocaoficial",
+        instagramUrl: "https://www.instagram.com/sr.cariocaoficial/",
+        slogan: "Expresse seu potencial",
+        logoSrc: "./img/logo.jpg",
+        styleNote: "Moda masculina elegante e casual premium — peças lisas em cores neutras, polos de tricot, polo tecnológica, camisetas básicas premium, camisas sociais, jeans e bermudas."
+      },
+      contacts: {
+        primaryWhatsappNumber: "5581994560144",
+        primaryWhatsappUrl: "https://wa.me/5581994560144",
+        consultants: [
+          {
+            name: "Mauricio",
+            role: "Consultor Principal",
+            phoneDisplay: "(81) 99456-0144",
+            whatsappNumber: "5581994560144",
+            whatsappUrl: "https://wa.me/5581994560144?text=Ol%C3%A1%2C%20Mauricio!%20Vim%20pelo%20link%20da%20Sr.%20Carioca%20e%20gostaria%20de%20atendimento."
+          },
+          {
+            name: "Jónatas",
+            role: "Consultor",
+            phoneDisplay: "(81) 99282-2903",
+            whatsappNumber: "5581992822903",
+            whatsappUrl: "https://wa.me/5581992822903?text=Ol%C3%A1%2C%20J%C3%B3natas!%20Vim%20pelo%20link%20da%20Sr.%20Carioca%20e%20gostaria%20de%20atendimento."
+          }
+        ]
+      },
+      location: {
+        address: "Rua Bom Pastor, 335, Iputinga, Recife-PE",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Bom+Pastor%2C+335%2C+Iputinga%2C+Recife-PE",
+        hoursSummary: "Segunda a sexta, 10h às 20h; Sábado, 9h às 17h; Domingo, 9h às 13h",
+        hoursList: [
+          { days: "Segunda a sexta", time: "10h às 20h" },
+          { days: "Sábado", time: "9h às 17h" },
+          { days: "Domingo", time: "9h às 13h" }
+        ],
+        shippingBanner: "Enviamos para todo o Brasil — frete grátis em compras a partir de R$ 98"
+      },
+      quickActions: [
+        {
+          id: "whatsapp",
+          label: "Pedir no WhatsApp",
+          sublabel: "Atendimento com Mauricio",
+          url: "https://wa.me/5581994560144?text=Ol%C3%A1!%20Vim%20pelo%20perfil%20da%20Sr.%20Carioca%20e%20gostaria%20de%20conhecer%20as%20pe%C3%A7as.",
+          primary: true
+        },
+        {
+          id: "instagram",
+          label: "Ver no Instagram",
+          sublabel: "@sr.cariocaoficial",
+          url: "https://www.instagram.com/sr.cariocaoficial/",
+          primary: false
+        },
+        {
+          id: "maps",
+          label: "Como chegar",
+          sublabel: "Iputinga, Recife-PE",
+          url: "https://www.google.com/maps/search/?api=1&query=Rua+Bom+Pastor%2C+335%2C+Iputinga%2C+Recife-PE",
+          primary: false
+        }
+      ],
+      showcase: {
+        title: "Coleção de fim de ano",
+        subtitle: "Peças selecionadas · Valores sob consulta",
+        priceLabel: "Sob consulta",
+        ctaLabel: "Pedir no WhatsApp",
+        items: [
+          {
+            image: "./img/post1.jpg",
+            name: "Looks de fim de ano",
+            description: "Três propostas, camiseta azul-marinho e jeans",
+            reelUrl: "https://www.instagram.com/reel/DgdbUhQyLX0/",
+            tag: "Destaque"
+          },
+          {
+            image: "./img/post2.jpg",
+            name: "Polo Tricot Roale",
+            description: "Trama trabalhada, 3 cores",
+            reelUrl: "https://www.instagram.com/reel/DgYXKSJy_Zc/",
+            tag: "Tricot"
+          },
+          {
+            image: "./img/post3.jpg",
+            name: "Polo Hybrid Tech",
+            description: "Tecido tecnológico com zíper, 4 cores",
+            reelUrl: "https://www.instagram.com/reel/DgOEqHrSrDF/",
+            tag: "Tech"
+          },
+          {
+            image: "./img/post4.jpg",
+            name: "Polo Tricot Reale",
+            description: "Lançamento em cores neutras",
+            reelUrl: "https://www.instagram.com/reel/DgI1x-PyizJ/",
+            tag: "Lançamento"
+          }
+        ]
+      }
+    };
+
+    function buildWhatsAppItemLink(pieceName) {
+      const message = `Olá! Gostaria de consultar disponibilidade e valores da peça "${pieceName}" da Sr. Carioca.`;
+      return `${SITE_DATA.contacts.primaryWhatsappUrl}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderApp() {
+      const app = document.getElementById("app");
+      const { brand, contacts, location, quickActions, showcase } = SITE_DATA;
+
+      const quickActionsHTML = quickActions
+        .map((action) => {
+          if (action.primary) {
+            return `
+              <a
+                href="${action.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group smooth-transition flex items-center justify-between w-full px-5 py-4 rounded-xl bg-brand-graphite text-brand-offwhite border border-brand-graphite hover:bg-brand-gold hover:border-brand-gold hover:text-white shadow-sm"
+              >
+                <div class="flex items-center gap-3.5">
+                  <span class="flex items-center justify-center w-10 h-10 rounded-lg bg-white/10 text-brand-gold group-hover:bg-brand-graphite/20 group-hover:text-white smooth-transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                  </span>
+                  <div class="text-left">
+                    <span class="block font-display uppercase tracking-wider text-base font-semibold leading-tight">${action.label}</span>
+                    <span class="block text-xs text-brand-offwhite/75 group-hover:text-white/90 mt-0.5">${action.sublabel}</span>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 text-brand-gold group-hover:text-white group-hover:translate-x-0.5 smooth-transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+            `;
+          }
+
+          const isInsta = action.id === "instagram";
+          const iconSvg = isInsta
+            ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+               </svg>`
+            : `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+               </svg>`;
+
+          return `
+            <a
+              href="${action.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group smooth-transition flex items-center justify-between w-full px-4 py-3.5 rounded-xl bg-white/80 hover:bg-brand-graphite text-brand-graphite hover:text-brand-offwhite border border-brand-graphite/15 hover:border-brand-gold shadow-xs"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-lg bg-brand-offwhite text-brand-graphite group-hover:bg-brand-gold group-hover:text-white smooth-transition">
+                  ${iconSvg}
+                </span>
+                <div class="text-left truncate">
+                  <span class="block font-display uppercase tracking-wider text-sm font-semibold leading-tight truncate">${action.label}</span>
+                  <span class="block text-xs text-brand-graphite/65 group-hover:text-brand-offwhite/75 truncate mt-0.5">${action.sublabel}</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 flex-shrink-0 text-brand-gold group-hover:translate-x-0.5 smooth-transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </a>
+          `;
+        })
+        .join("");
+
+      const showcaseCardsHTML = showcase.items
+        .map((item) => {
+          const waHref = buildWhatsAppItemLink(item.name);
+          return `
+            <article class="group flex flex-col bg-white rounded-xl overflow-hidden border border-brand-graphite/12 shadow-sm hover:border-brand-gold/70 hover:shadow-md smooth-transition">
+              <a
+                href="${item.reelUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Assistir ao Reel de ${item.name} no Instagram"
+                class="relative block w-full aspect-[4/5] bg-brand-graphite overflow-hidden"
+              >
+                <img
+                  src="${item.image}"
+                  alt="${item.name} — ${item.description}"
+                  class="w-full aspect-[4/5] object-cover group-hover:scale-[1.03] smooth-transition"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <!-- Selo discreto REELS no canto superior direito -->
+                <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-brand-graphite/80 backdrop-blur-xs border border-white/15 text-[10px] font-display uppercase tracking-widest text-brand-offwhite">
+                  <svg class="w-2.5 h-2.5 text-brand-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  REELS
+                </span>
+                <!-- Etiqueta sutil inferior -->
+                <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-brand-graphite/70 via-brand-graphite/20 to-transparent pointer-events-none"></div>
+                <span class="absolute bottom-2.5 left-2.5 text-[11px] font-medium tracking-wide text-brand-offwhite/90 flex items-center gap-1">
+                  Ver vídeo no Instagram
+                </span>
+              </a>
+
+              <div class="flex-1 flex flex-col justify-between p-3.5 sm:p-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-navy bg-brand-navy/8 px-2 py-0.5 rounded">
+                      ${item.tag}
+                    </span>
+                    <span class="text-xs font-semibold text-brand-gold">
+                      ${showcase.priceLabel}
+                    </span>
+                  </div>
+                  <h3 class="font-display uppercase tracking-wide text-base sm:text-lg font-semibold text-brand-graphite leading-snug mt-1.5">
+                    ${item.name}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-brand-graphite/75 leading-relaxed mt-1">
+                    ${item.description}
+                  </p>
+                </div>
+
+                <a
+                  href="${waHref}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3.5 inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-lg bg-brand-graphite hover:bg-brand-gold text-brand-offwhite hover:text-white font-display uppercase tracking-wider text-xs sm:text-sm font-medium smooth-transition"
+                >
+                  <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  <span>${showcase.ctaLabel}</span>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      const hoursHTML = location.hoursList
+        .map(
+          (slot) => `
+            <div class="flex items-center justify-between py-2 border-b border-brand-graphite/10 last:border-b-0 text-sm">
+              <span class="text-brand-graphite/80">${slot.days}</span>
+              <span class="font-semibold text-brand-graphite">${slot.time}</span>
+            </div>
+          `
+        )
+        .join("");
+
+      const consultantsHTML = contacts.consultants
+        .map(
+          (person) => `
+            <a
+              href="${person.whatsappUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group smooth-transition flex items-center justify-between p-3.5 rounded-xl bg-brand-graphite text-brand-offwhite hover:bg-brand-gold hover:text-white border border-brand-graphite hover:border-brand-gold"
+            >
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-brand-gold group-hover:text-white/90 font-semibold">${person.role}</span>
+                <span class="block font-display uppercase tracking-wide text-base font-semibold mt-0.5">${person.name}</span>
+                <span class="block text-xs text-brand-offwhite/80 group-hover:text-white mt-0.5">${person.phoneDisplay}</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 group-hover:bg-brand-graphite/20 text-xs font-display uppercase tracking-wider">
+                WhatsApp
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </a>
+          `
+        )
+        .join("");
+
+      app.innerHTML = `
+        <!-- 1. TOPO EM GRAFITE -->
+        <header class="hero-texture text-brand-offwhite pt-10 pb-9 px-4 border-b-2 border-brand-gold/60">
+          <div class="max-w-lg mx-auto flex flex-col items-center text-center">
+            <!-- Moldura circular da logo com fallback exclusivo onerror -->
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-b from-brand-gold via-brand-gold/50 to-brand-graphite shadow-lg mb-4">
+              <div class="w-full h-full rounded-full bg-brand-graphite overflow-hidden flex items-center justify-center border border-white/10">
+                <img
+                  src="${brand.logoSrc}"
+                  alt="Sr. Carioca"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <span class="hidden font-display font-bold tracking-widest text-sm sm:text-base text-brand-offwhite px-2">
+                  ${brand.shortName}
+                </span>
+              </div>
+            </div>
+
+            <a
+              href="${brand.instagramUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium tracking-wider text-brand-gold hover:text-brand-goldLight smooth-transition mb-1.5"
+            >
+              <span>${brand.handle}</span>
+            </a>
+
+            <h1 class="font-display uppercase tracking-wider text-2xl sm:text-3xl font-bold text-white leading-tight">
+              ${brand.name}
+            </h1>
+
+            <div class="w-16 gold-hairline my-3"></div>
+
+            <p class="font-display uppercase tracking-[0.2em] text-xs sm:text-sm text-brand-gold font-medium">
+              "${brand.slogan}"
+            </p>
+
+            <p class="mt-3 text-xs sm:text-sm text-brand-offwhite/75 max-w-md leading-relaxed">
+              ${brand.styleNote}
+            </p>
+          </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="flex-1 w-full max-w-lg mx-auto px-4 py-6 sm:py-8 space-y-8">
+          <!-- 2. BOTÕES RÁPIDOS -->
+          <section aria-label="Ações rápidas" class="space-y-3">
+            ${quickActionsHTML[0]}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${quickActionsHTML[1]}
+              ${quickActionsHTML[2]}
+            </div>
+          </section>
+
+          <!-- FAIXA DE ENVIO NACIONAL -->
+          <div class="rounded-xl bg-brand-navy text-brand-offwhite px-4 py-3.5 border border-brand-gold/40 flex items-center gap-3 shadow-xs">
+            <span class="flex-shrink-0 w-9 h-9 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
+              </svg>
+            </span>
+            <p class="text-xs sm:text-sm font-medium leading-snug">
+              ${location.shippingBanner}
+            </p>
+          </div>
+
+          <!-- 3. VITRINE COLEÇÃO DE FIM DE ANO -->
+          <section aria-labelledby="showcase-heading">
+            <div class="flex items-end justify-between mb-4">
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-gold">
+                  Curadoria Exclusiva
+                </span>
+                <h2 id="showcase-heading" class="font-display uppercase tracking-wide text-xl sm:text-2xl font-bold text-brand-graphite mt-0.5">
+                  ${showcase.title}
+                </h2>
+              </div>
+              <span class="text-xs text-brand-graphite/65 font-medium">
+                ${showcase.priceLabel}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+              ${showcaseCardsHTML}
+            </div>
+          </section>
+
+          <!-- 4. SEÇÃO DE INFORMAÇÕES -->
+          <section aria-labelledby="info-heading" class="bg-white rounded-2xl border border-brand-graphite/12 p-5 sm:p-6 shadow-xs space-y-6">
+            <div>
+              <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-gold">
+                Loja Física & Atendimento
+              </span>
+              <h2 id="info-heading" class="font-display uppercase tracking-wide text-xl font-bold text-brand-graphite mt-0.5">
+                Onde nos encontrar
+              </h2>
+            </div>
+
+            <!-- Endereço -->
+            <div class="flex items-start gap-3 pb-4 border-b border-brand-graphite/10">
+              <span class="flex-shrink-0 w-9 h-9 rounded-lg bg-brand-offwhite text-brand-gold flex items-center justify-center mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-display uppercase tracking-wider text-xs font-semibold text-brand-graphite/60">
+                  Endereço
+                </h3>
+                <p class="text-sm sm:text-base font-semibold text-brand-graphite mt-0.5">
+                  ${location.address}
+                </p>
+                <a
+                  href="${location.mapsUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-brand-gold hover:text-brand-graphite smooth-transition mt-1.5"
+                >
+                  <span>Abrir rota no Google Maps</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Horário completo -->
+            <div class="pb-4 border-b border-brand-graphite/10">
+              <div class="flex items-center gap-2 mb-2.5">
+                <svg class="w-4 h-4 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <h3 class="font-display uppercase tracking-wider text-xs font-semibold text-brand-graphite/60">
+                  Horário de funcionamento
+                </h3>
+              </div>
+              <div class="bg-brand-offwhite/60 rounded-xl px-3.5 py-1">
+                ${hoursHTML}
+              </div>
+            </div>
+
+            <!-- Frete -->
+            <div class="flex items-center gap-3 pb-4 border-b border-brand-graphite/10">
+              <span class="flex-shrink-0 w-9 h-9 rounded-lg bg-brand-navy/10 text-brand-navy flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/>
+                </svg>
+              </span>
+              <p class="text-sm font-semibold text-brand-graphite">
+                ${location.shippingBanner}
+              </p>
+            </div>
+
+            <!-- Consultores de WhatsApp -->
+            <div>
+              <h3 class="font-display uppercase tracking-wider text-xs font-semibold text-brand-graphite/60 mb-3">
+                Fale direto com nossos consultores
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${consultantsHTML}
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- 5. RODAPÉ -->
+        <footer class="bg-brand-graphite text-brand-offwhite border-t border-brand-gold/40 py-8 px-4 mt-4">
+          <div class="max-w-lg mx-auto text-center space-y-2.5">
+            <p class="font-display uppercase tracking-wider text-base font-bold text-white">
+              ${brand.name}
+            </p>
+            <p class="text-xs sm:text-sm text-brand-offwhite/80">
+              ${location.address}
+            </p>
+            <p class="text-xs text-brand-gold">
+              ${location.hoursSummary}
+            </p>
+          </div>
+        </footer>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderApp);
+  </script>
+</body>
+</html>
