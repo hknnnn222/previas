@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boutique Fancy — Moda Feminina Recife</title>
+  <meta name="description" content="Boutique Fancy — Moda Feminina Recife. Qualidade que você merece! Conjuntos de alfaiataria, vestidos longos, macaquinhos, blusas e croppeds." />
+
+  <!-- Google Fonts: Libre Caslon Text & Mulish -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordo: {
+              DEFAULT: '#4A0E18',
+              dark: '#330810',
+              light: '#641522',
+            },
+            offwhite: {
+              DEFAULT: '#FAF5F0',
+              warm: '#F3ECE4',
+            },
+            dourado: {
+              DEFAULT: '#C6A15B',
+              light: '#D8B97C',
+              dark: '#A88440',
+            },
+          },
+          fontFamily: {
+            serif: ['"Libre Caslon Text"', 'Georgia', 'serif'],
+            sans: ['"Mulish"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bordo: #4A0E18;
+      --offwhite: #FAF5F0;
+      --dourado: #C6A15B;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--offwhite);
+      color: var(--bordo);
+    }
+
+    body {
+      font-family: 'Mulish', system-ui, sans-serif;
+      background-color: var(--offwhite);
+      color: var(--bordo);
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(rgba(198, 161, 91, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-editorial {
+      font-family: 'Libre Caslon Text', Georgia, serif;
+    }
+
+    /* Padrão sutil editorial no cabeçalho bordô */
+    .header-pattern {
+      background-color: #4A0E18;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(198, 161, 91, 0.16), transparent 68%),
+        linear-gradient(180deg, rgba(51, 8, 16, 0.35) 0%, rgba(74, 14, 24, 0.95) 100%);
+    }
+
+    /* Moldura dupla dourada inspirada no espelho do provador */
+    .gold-frame-ring {
+      box-shadow:
+        0 0 0 2px #4A0E18,
+        0 0 0 4px #C6A15B,
+        0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Interações e transições suaves (150ms - 300ms) */
+    .btn-transition {
+      transition:
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-transition:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-transition:active {
+      transform: translateY(0);
+    }
+
+    .card-image-zoom {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .card-image-zoom {
+      transform: scale(1.03);
+    }
+
+    /* Respeito estrito a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .btn-transition:hover,
+      .group:hover .card-image-zoom {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-dourado selection:text-bordo">
+
+  <!-- TOPO EM BORDÔ ESCURO -->
+  <header class="header-pattern text-offwhite relative border-b-2 border-dourado">
+    <div class="max-w-xl mx-auto px-5 pt-10 pb-11 text-center relative">
+      <!-- Ornamento superior delicado -->
+      <div class="flex items-center justify-center gap-3 mb-6 opacity-80" aria-hidden="true">
+        <span class="h-px w-10 bg-dourado/60"></span>
+        <span class="w-1.5 h-1.5 rotate-45 border border-dourado"></span>
+        <span class="h-px w-10 bg-dourado/60"></span>
+      </div>
+
+      <!-- Logo real centralizada em moldura circular com fio dourado + fallback FB -->
+      <div class="mx-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-bordo gold-frame-ring overflow-hidden flex items-center justify-center relative">
+        <img
+          id="brand-logo"
+          src="./img/logo.jpg"
+          alt="Boutique Fancy"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+        />
+        <span
+          id="logo-fallback"
+          class="hidden font-editorial text-3xl sm:text-4xl tracking-widest text-offwhite select-none"
+          aria-hidden="true"
+        >
+          FB
+        </span>
+      </div>
+
+      <!-- Nome da loja, @ e frase principal -->
+      <div class="mt-6 space-y-1.5">
+        <h1 id="store-name" class="font-editorial text-2xl sm:text-[28px] leading-tight tracking-wide text-offwhite font-normal">
+          Boutique Fancy — Moda Feminina Recife
+        </h1>
+        <p class="pt-0.5">
+          <a
+            id="store-handle-link"
+            href="https://www.instagram.com/boutique_fancy1/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-medium tracking-wider text-dourado hover:text-dourado-light btn-transition"
+          >
+            <span id="store-handle">@boutique_fancy1</span>
+          </a>
+        </p>
+      </div>
+
+      <p id="store-tagline" class="mt-4 font-editorial italic text-base sm:text-lg text-offwhite/95">
+        “Qualidade que você merece!”
+      </p>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-xl w-full mx-auto px-4 sm:px-5 py-7 sm:py-9 space-y-10">
+
+    <!-- 2. BOTÕES RÁPIDOS -->
+    <section aria-label="Ações rápidas" class="space-y-3">
+      <!-- CTA Principal: Pedir no WhatsApp -->
+      <a
+        id="quick-whatsapp"
+        href="https://wa.me/5581983036919"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-transition w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-bordo text-offwhite hover:bg-dourado hover:text-bordo font-semibold text-base tracking-wide shadow-md border border-bordo hover:border-dourado focus:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
+      >
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.266h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.08 4.89 9.903 9.903 0 0 0 12.031 2zm5.822 14.129c-.246.693-1.428 1.326-1.988 1.409-.513.076-1.162.108-1.875-.118-.433-.138-.988-.322-1.7-.63-2.992-1.292-4.946-4.303-5.095-4.502-.149-.199-1.217-1.619-1.217-3.088 0-1.469.77-2.191 1.043-2.49.274-.299.597-.374.796-.374.199 0 .398.002.572.01.184.009.43-.07.673.513.249.598.846 2.067.92 2.217.075.149.125.324.025.523-.1.199-.149.324-.299.498-.149.174-.314.389-.448.523-.149.149-.305.311-.131.61.174.299.773 1.275 1.66 2.066 1.14 1.016 2.101 1.331 2.4 1.481.299.149.473.125.647-.075.174-.199.747-.871.946-1.17.199-.299.398-.249.672-.149.274.1 1.742.821 2.041.971.299.149.498.224.572.349.075.124.075.721-.171 1.414z"/>
+        </svg>
+        <span>Pedir no WhatsApp</span>
+      </a>
+
+      <!-- Ações secundárias em grade -->
+      <div class="grid grid-cols-2 gap-3">
+        <a
+          id="quick-instagram"
+          href="https://www.instagram.com/boutique_fancy1/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-transition flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white/85 text-bordo border border-dourado/70 hover:bg-bordo hover:text-offwhite hover:border-bordo font-medium text-sm shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
+        >
+          <svg class="w-4 h-4 shrink-0 text-dourado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>Ver no Instagram</span>
+        </a>
+
+        <a
+          id="quick-maps"
+          href="https://www.google.com/maps/search/?api=1&query=Rua+Vale+do+Siriji,+18,+Recife-PE"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-transition flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white/85 text-bordo border border-dourado/70 hover:bg-bordo hover:text-offwhite hover:border-bordo font-medium text-sm shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
+        >
+          <svg class="w-4 h-4 shrink-0 text-dourado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Como chegar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. VITRINE "COLEÇÃO DE FIM DE ANO" -->
+    <section aria-labelledby="showcase-heading" class="space-y-5">
+      <div class="text-center space-y-1.5">
+        <div class="flex items-center justify-center gap-3">
+          <span class="h-px flex-1 max-w-[48px] bg-dourado/70"></span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-dourado-dark font-semibold">Vitrine</span>
+          <span class="h-px flex-1 max-w-[48px] bg-dourado/70"></span>
+        </div>
+        <h2 id="showcase-heading" class="font-editorial text-2xl sm:text-[26px] text-bordo font-normal">
+          Coleção de fim de ano
+        </h2>
+        <p id="showcase-subtitle" class="text-xs sm:text-sm text-bordo/75 max-w-md mx-auto">
+          Conjuntos de alfaiataria, vestidos longos, macaquinhos, blusas e croppeds
+        </p>
+      </div>
+
+      <!-- Grid 2 colunas mobile-first com os 4 cards reais -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- 4. SEÇÃO DE INFORMAÇÕES -->
+    <section aria-labelledby="info-heading" class="rounded-2xl bg-white/90 border border-dourado/60 shadow-sm overflow-hidden">
+      <div class="bg-bordo px-5 py-3.5 border-b border-dourado/50 flex items-center justify-between">
+        <h2 id="info-heading" class="font-editorial text-lg text-offwhite font-normal tracking-wide">
+          Informações da Loja
+        </h2>
+        <span class="text-xs text-dourado font-medium tracking-wider uppercase">Recife • PE</span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 text-sm text-bordo">
+        <!-- Endereço com referência -->
+        <div class="flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-offwhite border border-dourado/50 flex items-center justify-center shrink-0 text-bordo mt-0.5">
+            <svg class="w-4 h-4 text-dourado-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <p class="font-semibold text-bordo">Endereço</p>
+            <p id="info-address" class="text-bordo/90 mt-0.5 leading-relaxed">
+              Rua Vale do Siriji, 18, Recife-PE
+            </p>
+            <p id="info-reference" class="text-xs text-bordo/70 mt-0.5">
+              Próximo à segunda praça da UR-7 Várzea
+            </p>
+          </div>
+        </div>
+
+        <hr class="border-dourado/25" />
+
+        <!-- Horário -->
+        <div class="flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-offwhite border border-dourado/50 flex items-center justify-center shrink-0 text-bordo mt-0.5">
+            <svg class="w-4 h-4 text-dourado-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div>
+            <p class="font-semibold text-bordo">Horário de funcionamento</p>
+            <p id="info-hours" class="text-bordo/90 mt-0.5">
+              Segunda a sábado, das 10h às 19h
+            </p>
+          </div>
+        </div>
+
+        <hr class="border-dourado/25" />
+
+        <!-- Entregas -->
+        <div class="flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-offwhite border border-dourado/50 flex items-center justify-center shrink-0 text-bordo mt-0.5">
+            <svg class="w-4 h-4 text-dourado-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+              <path d="m3.3 7 8.7 5 8.7-5"></path>
+              <path d="M12 22V12"></path>
+            </svg>
+          </div>
+          <div>
+            <p id="info-delivery" class="font-semibold text-bordo">Fazemos entregas</p>
+            <p class="text-xs text-bordo/75 mt-0.5">Consulte disponibilidade pelo WhatsApp</p>
+          </div>
+        </div>
+
+        <hr class="border-dourado/25" />
+
+        <!-- Os dois números de WhatsApp -->
+        <div class="flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-offwhite border border-dourado/50 flex items-center justify-center shrink-0 text-bordo mt-0.5">
+            <svg class="w-4 h-4 text-dourado-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <p class="font-semibold text-bordo">Atendimento via WhatsApp</p>
+            <div id="whatsapp-numbers-list" class="mt-2 flex flex-col sm:flex-row gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segunda frase da marca em destaque sutil -->
+      <div class="bg-offwhite-warm px-5 py-3.5 border-t border-dourado/40 text-center">
+        <p id="secondary-slogan" class="font-editorial italic text-sm text-bordo">
+          “A nossa meta é fazer o seu estilo!”
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. RODAPÉ -->
+  <footer class="bg-bordo text-offwhite border-t-2 border-dourado mt-6">
+    <div class="max-w-xl mx-auto px-5 py-8 text-center space-y-2 text-xs sm:text-sm">
+      <p id="footer-name" class="font-editorial text-base sm:text-lg text-offwhite">
+        Boutique Fancy — Moda Feminina Recife
+      </p>
+      <p id="footer-address" class="text-offwhite/85">
+        Rua Vale do Siriji, 18, Recife-PE (próximo à segunda praça da UR-7 Várzea)
+      </p>
+      <p id="footer-hours" class="text-dourado font-medium">
+        Segunda a sábado, das 10h às 19h
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_DATA = {
+      brand: {
+        name: "Boutique Fancy — Moda Feminina Recife",
+        logoSrc: "./img/logo.jpg",
+        logoFallbackInitials: "FB",
+        primaryTagline: "Qualidade que você merece!",
+        secondaryTagline: "A nossa meta é fazer o seu estilo!",
+        instagramHandle: "@boutique_fancy1",
+        instagramUrl: "https://www.instagram.com/boutique_fancy1/",
+        styleSummary: "Conjuntos de alfaiataria, vestidos longos, macaquinhos, blusas e croppeds"
+      },
+      contact: {
+        primaryWhatsapp: {
+          label: "(81) 98303-6919",
+          tag: "Principal",
+          waNumber: "5581983036919",
+          url: "https://wa.me/5581983036919"
+        },
+        secondaryWhatsapp: {
+          label: "(81) 99654-6258",
+          tag: "Atendimento",
+          waNumber: "5581996546258",
+          url: "https://wa.me/5581996546258"
+        },
+        address: "Rua Vale do Siriji, 18, Recife-PE",
+        reference: "próximo à segunda praça da UR-7 Várzea",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Vale+do+Siriji,+18,+Recife-PE",
+        hours: "Segunda a sábado, das 10h às 19h",
+        deliveryText: "Fazemos entregas"
+      },
+      showcaseTitle: "Coleção de fim de ano",
+      products: [
+        {
+          image: "./img/post1.jpg",
+          name: "Conjunto de alfaiataria creme",
+          description: "Colete transpassado e calça pantalona",
+          priceLabel: "Sob consulta",
+          instagramPostUrl: "https://www.instagram.com/p/Dgp0YVxkYUA/"
+        },
+        {
+          image: "./img/post2.jpg",
+          name: "Conjunto de alfaiataria marrom",
+          description: "Colete transpassado e calça pantalona",
+          priceLabel: "Sob consulta",
+          instagramPostUrl: "https://www.instagram.com/p/Dgp0RhJEdCk/"
+        },
+        {
+          image: "./img/post3.jpg",
+          name: "Macaquinho azul claro",
+          description: "Manga curta com cinto de brilho",
+          priceLabel: "Sob consulta",
+          instagramPostUrl: "https://www.instagram.com/p/Dgp0NO4EXr_/"
+        },
+        {
+          image: "./img/post4.jpg",
+          name: "Vestido longo azul claro",
+          description: "Alcinha, cintura marcada e saia ampla",
+          priceLabel: "Sob consulta",
+          instagramPostUrl: "https://www.instagram.com/p/Dgpy5lbETYX/"
+        }
+      ]
+    };
+
+    function buildWhatsAppProductUrl(waNumber, productName) {
+      const message = `Olá! Gostaria de consultar disponibilidade e valores da peça: ${productName}`;
+      return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderSite() {
+      const { brand, contact, showcaseTitle, products } = SITE_DATA;
+
+      // Cabeçalho
+      document.title = brand.name;
+      const logoImg = document.getElementById("brand-logo");
+      logoImg.src = brand.logoSrc;
+      logoImg.alt = brand.name;
+      document.getElementById("logo-fallback").textContent = brand.logoFallbackInitials;
+
+      document.getElementById("store-name").textContent = brand.name;
+      document.getElementById("store-handle").textContent = brand.instagramHandle;
+      document.getElementById("store-handle-link").href = brand.instagramUrl;
+      document.getElementById("store-tagline").textContent = `“${brand.primaryTagline}”`;
+
+      // Botões rápidos
+      document.getElementById("quick-whatsapp").href = contact.primaryWhatsapp.url;
+      document.getElementById("quick-instagram").href = brand.instagramUrl;
+      document.getElementById("quick-maps").href = contact.mapsUrl;
+
+      // Vitrine
+      document.getElementById("showcase-heading").textContent = showcaseTitle;
+      document.getElementById("showcase-subtitle").textContent = brand.styleSummary;
+
+      const grid = document.getElementById("products-grid");
+      grid.innerHTML = products
+        .map((item) => {
+          const waLink = buildWhatsAppProductUrl(contact.primaryWhatsapp.waNumber, item.name);
+          return `
+            <article class="group rounded-2xl bg-white border border-dourado/60 overflow-hidden shadow-sm flex flex-col justify-between">
+              <div>
+                <a
+                  href="${item.instagramPostUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Ver ${item.name} no Instagram"
+                  class="block relative bg-offwhite-warm overflow-hidden border-b border-dourado/30"
+                >
+                  <img
+                    src="${item.image}"
+                    alt="${item.name} — ${item.description}"
+                    class="w-full aspect-[4/5] object-cover card-image-zoom"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                  />
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-bordo/90 text-offwhite text-[11px] font-medium tracking-wide border border-dourado/60 backdrop-blur-xs">
+                    ${item.priceLabel}
+                  </span>
+                </a>
+
+                <div class="p-4 pb-3 space-y-1">
+                  <h3 class="font-editorial text-base sm:text-[17px] leading-snug text-bordo">
+                    ${item.name}
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-bordo/75 leading-relaxed">
+                    ${item.description}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-4 pb-4 pt-1">
+                <a
+                  href="${waLink}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-transition w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-bordo text-offwhite hover:bg-dourado hover:text-bordo text-xs sm:text-sm font-semibold tracking-wide border border-bordo hover:border-dourado focus:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.266h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.08 4.89 9.903 9.903 0 0 0 12.031 2zm5.822 14.129c-.246.693-1.428 1.326-1.988 1.409-.513.076-1.162.108-1.875-.118-.433-.138-.988-.322-1.7-.63-2.992-1.292-4.946-4.303-5.095-4.502-.149-.199-1.217-1.619-1.217-3.088 0-1.469.77-2.191 1.043-2.49.274-.299.597-.374.796-.374.199 0 .398.002.572.01.184.009.43-.07.673.513.249.598.846 2.067.92 2.217.075.149.125.324.025.523-.1.199-.149.324-.299.498-.149.174-.314.389-.448.523-.149.149-.305.311-.131.61.174.299.773 1.275 1.66 2.066 1.14 1.016 2.101 1.331 2.4 1.481.299.149.473.125.647-.075.174-.199.747-.871.946-1.17.199-.299.398-.249.672-.149.274.1 1.742.821 2.041.971.299.149.498.224.572.349.075.124.075.721-.171 1.414z"/>
+                  </svg>
+                  <span>Pedir no WhatsApp</span>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Informações da loja
+      document.getElementById("info-address").textContent = contact.address;
+      document.getElementById("info-reference").textContent =
+        contact.reference.charAt(0).toUpperCase() + contact.reference.slice(1);
+      document.getElementById("info-hours").textContent = contact.hours;
+      document.getElementById("info-delivery").textContent = contact.deliveryText;
+
+      const waNumbers = [contact.primaryWhatsapp, contact.secondaryWhatsapp];
+      document.getElementById("whatsapp-numbers-list").innerHTML = waNumbers
+        .map(
+          (item) => `
+            <a
+              href="${item.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-transition inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-offwhite border border-dourado/60 hover:bg-bordo hover:text-offwhite hover:border-bordo text-xs sm:text-sm font-medium"
+            >
+              <span>${item.label}</span>
+              <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-dourado/20 text-bordo-dark">
+                ${item.tag}
+              </span>
+            </a>
+          `
+        )
+        .join("");
+
+      document.getElementById("secondary-slogan").textContent = `“${brand.secondaryTagline}”`;
+
+      // Rodapé
+      document.getElementById("footer-name").textContent = brand.name;
+      document.getElementById("footer-address").textContent = `${contact.address} (${contact.reference})`;
+      document.getElementById("footer-hours").textContent = contact.hours;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderSite);
+  </script>
+</body>
+</html>
