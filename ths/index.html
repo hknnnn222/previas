@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THS — Moda Masculina em Recife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            thsBlack: '#0A0A0A',
+            thsWhite: '#FFFFFF',
+            thsYellow: '#FFD400',
+            thsSand: '#E9E2D5',
+            thsSandDark: '#D8CEBC',
+            thsMuted: '#525252'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0A0A0A;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .ths-ease {
+      transition-property: color, background-color, border-color, transform, opacity, box-shadow;
+      transition-duration: 220ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 150ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ths-hover-lift:hover {
+        transform: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ths-hover-lift:hover {
+        transform: translateY(-2px);
+      }
+    }
+  </style>
+</head>
+<body class="bg-thsWhite text-thsBlack selection:bg-thsYellow selection:text-thsBlack">
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <script>
+    const SITE_DATA = {
+      brandName: "THS",
+      fullName: "THS — Moda Masculina em Recife",
+      tagline: "O básico certo",
+      bio: "O básico certo. Conforto, estilo e peças que funcionam no dia a dia.",
+      instagram: {
+        handle: "@_useths",
+        url: "https://www.instagram.com/_useths/",
+        ctaLabel: "Ver no Instagram"
+      },
+      whatsapp: {
+        number: "5581998897921",
+        baseUrl: "https://wa.me/5581998897921",
+        ctaLabel: "Pedir no WhatsApp",
+        defaultMessage: "Olá! Vi o perfil da THS e quero atendimento."
+      },
+      logo: {
+        src: "./img/logo.jpg",
+        alt: "THS"
+      },
+      highlightsTitle: "Destaques",
+      products: [
+        {
+          id: "shorts-linho",
+          image: "./img/post1.jpg",
+          name: "Shorts de linho",
+          details: "marrom, preto e rosa claro",
+          price: "Sob consulta",
+          reelUrl: "https://www.instagram.com/reel/DgPoXAJsarH/",
+          badge: "REELS",
+          whatsappMessage: "Olá! Vi o Reel do Shorts de linho (marrom, preto e rosa claro) na THS e gostaria de consultar disponibilidade."
+        },
+        {
+          id: "look-camisa-short-linho",
+          image: "./img/post2.jpg",
+          name: "Look camisa + short de linho",
+          details: "",
+          price: "Sob consulta",
+          reelUrl: "https://www.instagram.com/reel/DgNDhKKMD_-/",
+          badge: "REELS",
+          whatsappMessage: "Olá! Vi o Reel do Look camisa + short de linho na THS e gostaria de consultar disponibilidade."
+        },
+        {
+          id: "camisa-botao-manga-curta",
+          image: "./img/post3.jpg",
+          name: "Camisa de botão manga curta",
+          details: "amarelo-clara",
+          price: "Sob consulta",
+          reelUrl: "https://www.instagram.com/reel/DfuKBqKMD2e/",
+          badge: "REELS",
+          whatsappMessage: "Olá! Vi o Reel da Camisa de botão manga curta (amarelo-clara) na THS e gostaria de consultar disponibilidade."
+        },
+        {
+          id: "short-sarja",
+          image: "./img/post4.jpg",
+          name: "Short de sarja",
+          details: "branco, bege e cáqui",
+          price: "R$ 80",
+          reelUrl: "https://www.instagram.com/reel/DfqAS7PPYWw/",
+          badge: "REELS",
+          whatsappMessage: "Olá! Vi o Reel do Short de sarja (branco, bege e cáqui — R$ 80) na THS e quero pedir."
+        }
+      ],
+      infoSection: {
+        title: "Como funciona",
+        items: [
+          {
+            label: "Operação",
+            value: "Loja física + online em Recife"
+          },
+          {
+            label: "Atendimento",
+            value: "Atendimento pelo WhatsApp"
+          },
+          {
+            label: "Estilo e linha",
+            value: "Camisetas básicas e premium (malha Pima), camisa de botão manga curta, camisa tecnológica com zíper, oversized, regatas, shorts e bermudas de linho, short de sarja e bermuda cargo."
+          },
+          {
+            label: "Combos",
+            value: "Combos promocionais frequentes — consulte os valores atuais pelo WhatsApp."
+          }
+        ]
+      },
+      footerText: "THS — Moda Masculina em Recife"
+    };
+
+    function buildWhatsAppUrl(message) {
+      const text = encodeURIComponent(message || SITE_DATA.whatsapp.defaultMessage);
+      return `${SITE_DATA.whatsapp.baseUrl}?text=${text}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderApp() {
+      const app = document.getElementById("app");
+      if (!app) return;
+
+      const generalWaUrl = buildWhatsAppUrl(SITE_DATA.whatsapp.defaultMessage);
+
+      const cardsHtml = SITE_DATA.products.map((item) => {
+        const waUrl = buildWhatsAppUrl(item.whatsappMessage);
+        const altText = item.details
+          ? `${item.name} — ${item.details}`
+          : item.name;
+
+        const metaLine = item.details
+          ? `<p class="text-xs text-thsMuted mt-1 leading-relaxed">${escapeHtml(item.details)}</p>`
+          : "";
+
+        return `
+          <article class="bg-thsWhite border border-thsBlack/12 rounded-xl overflow-hidden flex flex-col justify-between ths-ease ths-hover-lift">
+            <div>
+              <a
+                href="${escapeHtml(item.reelUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir Reel no Instagram: ${escapeHtml(item.name)}"
+                class="group relative block bg-thsSand overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-thsBlack"
+              >
+                <img
+                  src="${escapeHtml(item.image)}"
+                  alt="${escapeHtml(altText)}"
+                  class="w-full aspect-[4/5] object-cover ths-ease group-hover:scale-[1.02]"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 bg-thsYellow text-thsBlack font-display font-bold text-[11px] tracking-wider uppercase px-2 py-0.5 rounded-md border border-thsBlack/15">
+                  <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                  ${escapeHtml(item.badge)}
+                </span>
+              </a>
+
+              <div class="p-3.5 pb-2">
+                <h3 class="font-display font-bold text-sm sm:text-base text-thsBlack leading-snug">
+                  ${escapeHtml(item.name)}
+                </h3>
+                ${metaLine}
+              </div>
+            </div>
+
+            <div class="px-3.5 pb-3.5 pt-1 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between pt-2 border-t border-thsSand">
+                <span class="text-xs font-semibold text-thsBlack bg-thsSand/70 px-2 py-0.5 rounded">
+                  ${escapeHtml(item.price)}
+                </span>
+                <a
+                  href="${escapeHtml(item.reelUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] font-medium text-thsMuted hover:text-thsBlack underline underline-offset-2 ths-ease"
+                >
+                  Ver Reel
+                </a>
+              </div>
+
+              <a
+                href="${escapeHtml(waUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-1.5 bg-thsBlack text-thsWhite hover:bg-thsYellow hover:text-thsBlack font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-lg border border-thsBlack ths-ease focus:outline-none focus-visible:ring-2 focus-visible:ring-thsBlack"
+              >
+                <span>${escapeHtml(SITE_DATA.whatsapp.ctaLabel)}</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const infoRowsHtml = SITE_DATA.infoSection.items.map((row) => `
+        <div class="bg-thsWhite border border-thsBlack/10 rounded-xl p-4 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+          <span class="font-display font-bold text-xs uppercase tracking-wider text-thsBlack bg-thsYellow px-2 py-0.5 rounded self-start shrink-0">
+            ${escapeHtml(row.label)}
+          </span>
+          <p class="text-sm text-thsBlack/90 leading-relaxed">
+            ${escapeHtml(row.value)}
+          </p>
+        </div>
+      `).join("");
+
+      app.innerHTML = `
+        <main class="flex-1 w-full max-w-xl mx-auto px-4 pt-8 pb-10">
+          <!-- 1. Topo branco -->
+          <header class="bg-thsWhite text-center pb-6 border-b border-thsSand">
+            <div class="flex justify-center mb-4">
+              <div class="w-24 h-24 rounded-full bg-thsWhite border-2 border-thsBlack overflow-hidden flex items-center justify-center shadow-xs">
+                <img
+                  src="${escapeHtml(SITE_DATA.logo.src)}"
+                  alt="${escapeHtml(SITE_DATA.logo.alt)}"
+                  class="w-full h-full object-contain p-1.5"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <span class="hidden font-display font-bold text-2xl tracking-tight text-thsBlack">
+                  ${escapeHtml(SITE_DATA.brandName)}
+                </span>
+              </div>
+            </div>
+
+            <h1 class="font-display font-bold text-xl sm:text-2xl tracking-tight text-thsBlack">
+              ${escapeHtml(SITE_DATA.fullName)}
+            </h1>
+
+            <a
+              href="${escapeHtml(SITE_DATA.instagram.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block mt-1 text-sm font-medium text-thsMuted hover:text-thsBlack ths-ease"
+            >
+              ${escapeHtml(SITE_DATA.instagram.handle)}
+            </a>
+
+            <div class="mt-3 flex flex-col items-center gap-1.5">
+              <span class="inline-block bg-thsYellow text-thsBlack font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full">
+                ${escapeHtml(SITE_DATA.tagline)}
+              </span>
+              <p class="text-sm text-thsBlack/85 max-w-md leading-relaxed mt-1">
+                ${escapeHtml(SITE_DATA.bio)}
+              </p>
+            </div>
+          </header>
+
+          <!-- 2. Botões rápidos -->
+          <section aria-label="Ações rápidas" class="py-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a
+              href="${escapeHtml(generalWaUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-thsBlack text-thsWhite hover:bg-thsYellow hover:text-thsBlack font-display font-bold text-sm py-3.5 px-4 rounded-xl border border-thsBlack ths-ease ths-hover-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-thsBlack"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>${escapeHtml(SITE_DATA.whatsapp.ctaLabel)}</span>
+            </a>
+
+            <a
+              href="${escapeHtml(SITE_DATA.instagram.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-thsBlack text-thsWhite hover:bg-thsYellow hover:text-thsBlack font-display font-bold text-sm py-3.5 px-4 rounded-xl border border-thsBlack ths-ease ths-hover-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-thsBlack"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span>${escapeHtml(SITE_DATA.instagram.ctaLabel)}</span>
+            </a>
+          </section>
+
+          <!-- 3. Vitrine Destaques -->
+          <section aria-labelledby="destaques-heading" class="pt-2 pb-7">
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 id="destaques-heading" class="font-display font-bold text-lg text-thsBlack tracking-tight">
+                ${escapeHtml(SITE_DATA.highlightsTitle)}
+              </h2>
+              <span class="text-xs font-medium text-thsMuted">
+                Toque na foto para ver o Reel
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              ${cardsHtml}
+            </div>
+          </section>
+
+          <!-- 4. Seção de informações -->
+          <section aria-labelledby="info-heading" class="bg-thsSand rounded-2xl p-4 sm:p-5 border border-thsSandDark/60">
+            <h2 id="info-heading" class="font-display font-bold text-base sm:text-lg text-thsBlack mb-3">
+              ${escapeHtml(SITE_DATA.infoSection.title)}
+            </h2>
+            <div class="flex flex-col gap-2.5">
+              ${infoRowsHtml}
+            </div>
+          </section>
+        </main>
+
+        <!-- 5. Rodapé -->
+        <footer class="w-full max-w-xl mx-auto px-4 pb-8 pt-2 text-center">
+          <p class="font-display font-semibold text-xs text-thsMuted tracking-wide">
+            ${escapeHtml(SITE_DATA.footerText)}
+          </p>
+        </footer>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderApp);
+  </script>
+</body>
+</html>
