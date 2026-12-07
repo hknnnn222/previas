@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nataly Silva Store — Loja de Roupas Femininas | Recife-PE</title>
+  <meta name="description" content="Nataly Silva Store — Moda feminina casual e de festa/fim de ano em Recife-PE. Coleção de Natal e presentes de até R$ 100." />
+
+  <!-- Google Fonts: Julius Sans One & Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              DEFAULT: '#F6E3E0',
+              dark: '#E2C3BE',
+              deep: '#C99B95',
+            },
+            taupe: {
+              DEFAULT: '#A98A6D',
+              dark: '#8E7156',
+              light: '#C8B29D',
+            },
+            offwhite: '#FFF9F7',
+            ink: '#3D312E',
+          },
+          fontFamily: {
+            display: ['"Julius Sans One"', 'serif'],
+            sans: ['"Lato"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-blush: #F6E3E0;
+      --accent-taupe: #A98A6D;
+      --bg-offwhite: #FFF9F7;
+      --hover-rose: #C99B95;
+    }
+
+    body {
+      background-color: var(--bg-offwhite);
+      color: #3D312E;
+      font-family: 'Lato', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Padrão sutil e exclusivo de ondas/fios dourados no topo */
+    .hero-pattern {
+      background-color: #F6E3E0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(169, 138, 109, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(169, 138, 109, 0.1) 0%, transparent 50%);
+    }
+
+    /* Moldura dupla refinada para a logo */
+    .logo-ring {
+      box-shadow:
+        0 0 0 4px #FFF9F7,
+        0 0 0 5.5px #A98A6D,
+        0 10px 25px -5px rgba(169, 138, 109, 0.25);
+    }
+
+    /* Transições suaves (150ms - 300ms) */
+    .smooth-transition {
+      transition:
+        background-color 220ms cubic-bezier(0.25, 0.8, 0.25, 1),
+        border-color 220ms cubic-bezier(0.25, 0.8, 0.25, 1),
+        color 220ms cubic-bezier(0.25, 0.8, 0.25, 1),
+        transform 240ms cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 240ms cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .btn-primary {
+      background-color: #A98A6D;
+      color: #FFF9F7;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: #C99B95;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -4px rgba(201, 155, 149, 0.45);
+    }
+
+    .btn-secondary {
+      background-color: #FFF9F7;
+      color: #3D312E;
+      border: 1px solid rgba(169, 138, 109, 0.45);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: #F6E3E0;
+      border-color: #A98A6D;
+      transform: translateY(-1px);
+    }
+
+    .card-item:hover .card-img {
+      transform: scale(1.03);
+    }
+
+    /* Respeito estrito a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .btn-primary:hover,
+      .btn-primary:focus-visible,
+      .btn-secondary:hover,
+      .btn-secondary:focus-visible,
+      .card-item:hover .card-img {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blush selection:text-ink">
+
+  <div id="app" class="flex-1 flex flex-col"></div>
+
+  <script>
+    const SITE_DATA = {
+      storeName: "Nataly Silva Store",
+      storeSubtitle: "Loja de Roupas Femininas | Recife-PE",
+      instagramHandle: "@natalysilvastore",
+      instagramUrl: "https://www.instagram.com/natalysilvastore/",
+      whatsappNumber: "5581999953074",
+      whatsappUrl: "https://wa.me/5581999953074",
+      logoPath: "./img/logo.jpg",
+      logoFallbackInitials: "NS",
+      tagline: "Moda feminina casual e de festa/fim de ano — conjuntos, vestidos longos e midi, blusas sociais e batinhas. Coleção de Natal e presentes de até R$ 100.",
+      quickActions: [
+        {
+          id: "whatsapp",
+          label: "Pedir no WhatsApp",
+          href: "https://wa.me/5581999953074?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Nataly%20Silva%20Store%20e%20gostaria%20de%20atendimento.",
+          primary: true,
+        },
+        {
+          id: "instagram",
+          label: "Ver no Instagram",
+          href: "https://www.instagram.com/natalysilvastore/",
+          primary: false,
+        },
+        {
+          id: "maps",
+          label: "Como chegar",
+          href: "https://www.google.com/maps/search/?api=1&query=Avenida+Beberibe%2C+3376%2C+Loja+01%2C+Galeria+O+Terra%C3%A7o%2C+Recife-PE",
+          primary: false,
+        },
+      ],
+      showcaseTitle: "Coleção de Natal",
+      showcaseSubtitle: "Toque na foto para ver no Instagram ou peça direto pelo WhatsApp",
+      products: [
+        {
+          image: "./img/post1.jpg",
+          title: "Vitrine da coleção de Natal",
+          description: "Looks em manequins, presentes de até R$ 100",
+          price: "Sob consulta",
+          postUrl: "https://www.instagram.com/p/DgqBzuUIBJs/",
+          isReel: false,
+        },
+        {
+          image: "./img/post2.jpg",
+          title: "Blusa social listrada rosa",
+          description: "Peça versátil e atemporal",
+          price: "Sob consulta",
+          postUrl: "https://www.instagram.com/reel/DgnAL7cx4P6/",
+          isReel: true,
+        },
+        {
+          image: "./img/post3.jpg",
+          title: "Conjunto preto de alças",
+          description: "Blusa com babado, várias cores",
+          price: "R$ 84,99",
+          postUrl: "https://www.instagram.com/reel/DgkekLeBxvX/",
+          isReel: true,
+        },
+        {
+          image: "./img/post4.jpg",
+          title: "Conjunto Lua vermelho",
+          description: "Longo tomara que caia drapeado",
+          price: "R$ 109,99",
+          postUrl: "https://www.instagram.com/reel/Dgi8WnshKzu/",
+          isReel: true,
+        },
+      ],
+      infoSection: {
+        title: "Informações & Atendimento",
+        items: [
+          {
+            icon: "pin",
+            title: "Loja Física",
+            detail: "Avenida Beberibe, 3376, Loja 01, Galeria O Terraço, Recife-PE",
+            highlight: "Estacionamento amplo",
+          },
+          {
+            icon: "bag",
+            title: "Entregas",
+            detail: "Fazemos entregas",
+            highlight: null,
+          },
+          {
+            icon: "chat",
+            title: "Atendimento",
+            detail: "Atendimento pelo WhatsApp",
+            highlight: null,
+          },
+        ],
+      },
+      footer: {
+        title: "Nataly Silva Store — Loja de Roupas Femininas | Recife-PE",
+        address: "Avenida Beberibe, 3376, Loja 01, Galeria O Terraço, Recife-PE",
+      },
+    };
+
+    function getIconSvg(name, classes = "w-5 h-5") {
+      const icons = {
+        whatsapp: `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>`,
+        instagram: `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
+        maps: `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        pin: `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        bag: `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+        chat: `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+        reels: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="2" y1="8" x2="22" y2="8"/><line x1="8" y1="2" x2="6" y2="8"/><line x1="16" y1="2" x2="14" y2="8"/><polygon points="10 12 16 15 10 18 10 12" fill="currentColor" stroke="none"/></svg>`,
+        sparkle: `<svg class="w-3.5 h-3.5 text-taupe" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/></svg>`
+      };
+      return icons[name] || "";
+    }
+
+    function buildProductWhatsAppLink(productTitle) {
+      const message = `Olá! Tenho interesse na peça "${productTitle}" que vi na vitrine da Nataly Silva Store.`;
+      return `${SITE_DATA.whatsappUrl}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderApp() {
+      const app = document.getElementById("app");
+
+      const quickButtonsHtml = SITE_DATA.quickActions
+        .map((action) => {
+          const btnClass = action.primary
+            ? "btn-primary font-bold shadow-sm"
+            : "btn-secondary font-normal";
+          return `
+            <a
+              href="${action.href}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="smooth-transition w-full py-3.5 px-5 rounded-full flex items-center justify-center gap-2.5 text-sm tracking-wide ${btnClass}"
+            >
+              ${getIconSvg(action.id, "w-4 h-4 shrink-0")}
+              <span>${action.label}</span>
+            </a>
+          `;
+        })
+        .join("");
+
+      const productsHtml = SITE_DATA.products
+        .map((item) => {
+          const waLink = buildProductWhatsAppLink(item.title);
+          const reelsBadge = item.isReel
+            ? `<span class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-widest uppercase bg-ink/70 text-offwhite backdrop-blur-sm border border-white/20">
+                ${getIconSvg("reels")}
+                REELS
+              </span>`
+            : "";
+
+          return `
+            <article class="card-item group bg-white/80 rounded-2xl overflow-hidden border border-taupe/25 shadow-[0_6px_20px_-8px_rgba(169,138,109,0.22)] flex flex-col">
+              <a
+                href="${item.postUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ver ${item.title} no Instagram"
+                class="relative block w-full aspect-[4/5] bg-blush/60 overflow-hidden"
+              >
+                ${reelsBadge}
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  class="card-img smooth-transition w-full aspect-[4/5] object-cover"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+              </a>
+
+              <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display text-sm sm:text-[15px] leading-snug text-ink tracking-wide">
+                      ${item.title}
+                    </h3>
+                  </div>
+                  <p class="mt-1 text-xs text-ink/75 leading-relaxed">
+                    ${item.description}
+                  </p>
+                  <p class="mt-2 text-xs font-bold tracking-wider uppercase text-taupe-dark">
+                    ${item.price}
+                  </p>
+                </div>
+
+                <a
+                  href="${waLink}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary smooth-transition w-full py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold tracking-wide text-center"
+                >
+                  ${getIconSvg("whatsapp", "w-3.5 h-3.5 shrink-0")}
+                  <span>Pedir no WhatsApp</span>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      const infoItemsHtml = SITE_DATA.infoSection.items
+        .map((info) => {
+          const highlightBadge = info.highlight
+            ? `<span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-blush text-taupe-dark border border-taupe/25">
+                ${info.highlight}
+              </span>`
+            : "";
+
+          return `
+            <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-offwhite/90 border border-taupe/20">
+              <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center text-taupe-dark shrink-0 mt-0.5">
+                ${getIconSvg(info.icon, "w-4 h-4")}
+              </div>
+              <div class="min-w-0">
+                <p class="font-display text-xs uppercase tracking-widest text-taupe-dark">
+                  ${info.title}
+                </p>
+                <p class="mt-0.5 text-sm text-ink leading-snug">
+                  ${info.detail}
+                </p>
+                ${highlightBadge}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      app.innerHTML = `
+        <!-- 1. TOPO EM ROSA BLUSH -->
+        <header class="hero-pattern relative border-b border-taupe/25 pt-10 pb-9 px-5">
+          <div class="max-w-lg mx-auto flex flex-col items-center text-center">
+            <!-- Logo circular com fallback exclusivo para iniciais "NS" -->
+            <div class="logo-ring relative w-28 h-28 rounded-full bg-blush flex items-center justify-center overflow-hidden mb-5">
+              <span
+                id="logo-fallback"
+                class="font-display text-3xl tracking-widest text-taupe select-none"
+                aria-hidden="true"
+              >
+                ${SITE_DATA.logoFallbackInitials}
+              </span>
+              <img
+                src="${SITE_DATA.logoPath}"
+                alt="${SITE_DATA.storeName}"
+                class="absolute inset-0 w-full h-full object-cover"
+                onerror="this.style.display='none'"
+              />
+            </div>
+
+            <div class="inline-flex items-center gap-2 mb-1.5">
+              ${getIconSvg("sparkle")}
+              <span class="text-[11px] uppercase tracking-[0.22em] text-taupe-dark font-bold">
+                Recife • PE
+              </span>
+              ${getIconSvg("sparkle")}
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-3xl tracking-[0.14em] text-ink uppercase">
+              ${SITE_DATA.storeName}
+            </h1>
+
+            <p class="mt-1 text-xs uppercase tracking-[0.16em] text-taupe-dark">
+              ${SITE_DATA.storeSubtitle}
+            </p>
+
+            <a
+              href="${SITE_DATA.instagramUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="smooth-transition mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-offwhite/80 hover:bg-offwhite text-xs font-bold tracking-wide text-taupe-dark border border-taupe/30"
+            >
+              ${getIconSvg("instagram", "w-3.5 h-3.5")}
+              <span>${SITE_DATA.instagramHandle}</span>
+            </a>
+
+            <p class="mt-4 max-w-md text-sm text-ink/85 leading-relaxed font-light">
+              ${SITE_DATA.tagline}
+            </p>
+          </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="flex-1 w-full max-w-lg mx-auto px-4 sm:px-5 py-7 space-y-9">
+
+          <!-- 2. BOTÕES RÁPIDOS -->
+          <section aria-label="Ações rápidas" class="space-y-3">
+            ${quickButtonsHtml}
+          </section>
+
+          <!-- Divisor ornamental -->
+          <div class="flex items-center gap-3" aria-hidden="true">
+            <div class="h-px flex-1 bg-gradient-to-r from-transparent via-taupe/35 to-transparent"></div>
+            ${getIconSvg("sparkle")}
+            <div class="h-px flex-1 bg-gradient-to-r from-transparent via-taupe/35 to-transparent"></div>
+          </div>
+
+          <!-- 3. VITRINE COLEÇÃO DE NATAL -->
+          <section aria-labelledby="vitrine-heading">
+            <div class="text-center mb-5">
+              <span class="text-[11px] uppercase tracking-[0.22em] text-taupe font-bold">
+                Destaques da Loja
+              </span>
+              <h2 id="vitrine-heading" class="mt-1 font-display text-xl sm:text-2xl tracking-[0.12em] text-ink uppercase">
+                ${SITE_DATA.showcaseTitle}
+              </h2>
+              <p class="mt-1 text-xs text-ink/70">
+                ${SITE_DATA.showcaseSubtitle}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+              ${productsHtml}
+            </div>
+          </section>
+
+          <!-- 4. SEÇÃO DE INFORMAÇÕES -->
+          <section
+            aria-labelledby="info-heading"
+            class="bg-blush/45 rounded-2xl p-5 border border-taupe/25 shadow-[0_6px_24px_-10px_rgba(169,138,109,0.2)]"
+          >
+            <div class="text-center mb-4">
+              <h2 id="info-heading" class="font-display text-lg tracking-[0.12em] text-ink uppercase">
+                ${SITE_DATA.infoSection.title}
+              </h2>
+            </div>
+
+            <div class="space-y-2.5">
+              ${infoItemsHtml}
+            </div>
+          </section>
+
+        </main>
+
+        <!-- 5. RODAPÉ -->
+        <footer class="border-t border-taupe/20 bg-blush/35 py-7 px-5 text-center">
+          <div class="max-w-lg mx-auto space-y-1.5">
+            <p class="font-display text-xs sm:text-sm tracking-[0.12em] text-ink uppercase">
+              ${SITE_DATA.footer.title}
+            </p>
+            <p class="text-xs text-ink/75 leading-relaxed">
+              ${SITE_DATA.footer.address}
+            </p>
+          </div>
+        </footer>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderApp);
+  </script>
+</body>
+</html>
