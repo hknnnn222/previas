@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LB Charm Store — Maquiagem e Acessórios</title>
+  <meta name="description" content="Maquiagem, acessórios e kits presenteáveis na Imbiribeira, Recife-PE. Atendimento pelo WhatsApp e entregas." />
+  
+  <!-- Google Fonts: Tenor Sans & Karla -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tenor+Sans&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#F9E8E4',
+            rosegold: '#B76E79',
+            magenta: '#D6336C',
+            warmwhite: '#FFFBF8',
+            ink: '#3B282C',
+            muted: '#7A5B61',
+          },
+          fontFamily: {
+            display: ['"Tenor Sans"', 'serif'],
+            sans: ['"Karla"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 28px -6px rgba(183, 110, 121, 0.14)',
+            card: '0 4px 20px -4px rgba(183, 110, 121, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-blush: #F9E8E4;
+      --accent-rosegold: #B76E79;
+      --action-magenta: #D6336C;
+      --bg-warmwhite: #FFFBF8;
+    }
+
+    body {
+      background-color: var(--bg-warmwhite);
+      color: #3B282C;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Detalhe sutil de fita/laço no topo */
+    .gift-header-pattern {
+      background-color: #F9E8E4;
+      background-image: radial-gradient(rgba(183, 110, 121, 0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Transições suaves respeitando prefers-reduced-motion */
+    .smooth-transition {
+      transition-property: transform, background-color, border-color, box-shadow, opacity, color;
+      transition-duration: 220ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .smooth-transition,
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-blush selection:text-magenta">
+
+  <!-- Container Principal Mobile-First -->
+  <div id="app" class="w-full max-w-[480px] mx-auto bg-warmwhite min-h-screen shadow-soft flex flex-col border-x border-rosegold/15">
+    
+    <!-- 1. TOPO EM ROSA BLUSH -->
+    <header class="gift-header-pattern relative pt-9 pb-8 px-6 text-center border-b border-rosegold/25 rounded-b-[2rem]">
+      <!-- Ornamento sutil superior -->
+      <div class="flex items-center justify-center gap-2 mb-5 opacity-75" aria-hidden="true">
+        <span class="h-[1px] w-8 bg-rosegold"></span>
+        <svg class="w-3.5 h-3.5 text-rosegold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+        </svg>
+        <span class="h-[1px] w-8 bg-rosegold"></span>
+      </div>
+
+      <!-- Moldura Circular com Fio Rose Gold -->
+      <div class="relative mx-auto w-28 h-28 rounded-full p-1 bg-warmwhite ring-2 ring-rosegold shadow-card flex items-center justify-center overflow-hidden">
+        <img
+          id="brand-logo"
+          src="./img/logo.jpg"
+          alt="LB Charm Store"
+          class="w-full h-full object-cover rounded-full"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden'); document.getElementById('logo-fallback').classList.add('flex');"
+        />
+        <div
+          id="logo-fallback"
+          class="hidden w-full h-full rounded-full bg-blush border border-rosegold/40 items-center justify-center font-display text-3xl tracking-widest text-rosegold select-none"
+          aria-label="LB"
+        >
+          LB
+        </div>
+      </div>
+
+      <!-- Nome, Handle e Descrição Curta -->
+      <div class="mt-4">
+        <h1 id="store-name" class="font-display text-2xl sm:text-[26px] tracking-wide text-ink leading-snug"></h1>
+        <p id="store-subtitle" class="font-display text-sm uppercase tracking-[0.18em] text-rosegold mt-0.5"></p>
+        
+        <a
+          id="store-handle-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 mt-2.5 px-3 py-1 rounded-full bg-warmwhite/80 border border-rosegold/30 text-xs font-medium text-ink hover:border-rosegold hover:text-magenta smooth-transition"
+        >
+          <span id="store-handle"></span>
+        </a>
+
+        <p id="store-tagline" class="mt-3.5 text-sm leading-relaxed text-muted max-w-[340px] mx-auto"></p>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 px-5 pt-6 pb-8 space-y-8">
+      
+      <!-- 2. BOTÕES RÁPIDOS -->
+      <section aria-label="Ações rápidas" class="space-y-2.5">
+        <!-- Botão Principal: WhatsApp -->
+        <a
+          id="btn-whatsapp-main"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl bg-magenta hover:bg-rosegold active:scale-[0.99] text-white font-semibold text-[15px] shadow-card smooth-transition"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.25h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.266c-.246.693-1.428 1.326-1.986 1.409-.513.077-1.162.109-1.875-.118-.434-.138-.991-.322-1.703-.63-2.996-1.294-4.953-4.311-5.103-4.511-.15-.2-1.219-1.622-1.219-3.094 0-1.472.771-2.196 1.045-2.495.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.43-.07.673.514.249.598.847 2.069.922 2.219.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.175-.315.39-.449.524-.15.15-.306.312-.131.611.175.299.776 1.281 1.667 2.075 1.146 1.022 2.112 1.339 2.411 1.489.299.15.474.125.648-.075.175-.2.748-.873.947-1.172.2-.299.399-.249.673-.15.274.1 1.745.823 2.044.972.299.15.499.224.573.349.075.125.075.723-.171 1.416z"/>
+          </svg>
+          <span>Pedir no WhatsApp</span>
+        </a>
+
+        <!-- Botões Secundários em Grade -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <a
+            id="btn-instagram-main"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-blush/70 hover:bg-blush border border-rosegold/35 hover:border-rosegold text-ink font-medium text-sm smooth-transition"
+          >
+            <svg class="w-4 h-4 text-rosegold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Ver no Instagram</span>
+          </a>
+
+          <a
+            id="btn-maps-main"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-blush/70 hover:bg-blush border border-rosegold/35 hover:border-rosegold text-ink font-medium text-sm smooth-transition"
+          >
+            <svg class="w-4 h-4 text-rosegold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Como chegar</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. VITRINE "KITS PRESENTEÁVEIS" -->
+      <section aria-labelledby="showcase-heading">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-rosegold font-semibold block">Presente das cores</span>
+            <h2 id="showcase-heading" class="font-display text-xl text-ink">Kits presenteáveis</h2>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-blush text-rosegold border border-rosegold/25 font-medium">
+            Sob consulta
+          </span>
+        </div>
+
+        <div id="kits-grid" class="grid grid-cols-2 gap-3.5">
+          <!-- Cards renderizados via JS -->
+        </div>
+      </section>
+
+      <!-- 4. SEÇÃO DE INFORMAÇÕES -->
+      <section aria-labelledby="info-heading" class="rounded-3xl bg-blush/65 border border-rosegold/25 p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <svg class="w-4 h-4 text-rosegold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+          </svg>
+          <h2 id="info-heading" class="font-display text-lg text-ink">Informações da loja</h2>
+        </div>
+
+        <ul id="info-list" class="space-y-3.5 text-sm">
+          <!-- Itens renderizados via JS -->
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- 5. RODAPÉ -->
+    <footer class="px-6 py-6 bg-blush/40 border-t border-rosegold/20 text-center">
+      <p id="footer-store-name" class="font-display text-base text-ink"></p>
+      <p id="footer-address" class="text-xs text-muted mt-1"></p>
+    </footer>
+
+  </div>
+
+  <script>
+    const SITE_DATA = {
+      store: {
+        name: "LB Charm Store",
+        category: "Maquiagem e Acessórios",
+        handle: "@lbcharmstore",
+        instagramUrl: "https://www.instagram.com/lbcharmstore/",
+        whatsappNumber: "5581989146567",
+        whatsappBaseUrl: "https://wa.me/5581989146567",
+        whatsappDefaultMessage: "Olá! Vim pelo link da bio da LB Charm Store e gostaria de ver os kits e achadinhos.",
+        tagline: "Maquiagem, acessórios femininos e kits presenteáveis por cor na Imbiribeira.",
+        address: "Rua B, Imbiribeira, Recife-PE",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+B,+Imbiribeira,+Recife+-+PE",
+        logoSrc: "./img/logo.jpg",
+        logoAlt: "LB Charm Store"
+      },
+      kits: [
+        {
+          id: "kit-azul",
+          title: "Kit azul presenteável",
+          description: "Esponjas, touca de cetim, pó compacto e cuidados",
+          priceLabel: "Sob consulta",
+          image: "./img/post1.jpg",
+          instagramUrl: "https://www.instagram.com/p/DgnJoZxqZmz/",
+          isReel: false
+        },
+        {
+          id: "achadinhos-maquiagem",
+          title: "Achadinhos de maquiagem",
+          description: "Pó translúcido, gloss e glow",
+          priceLabel: "Sob consulta",
+          image: "./img/post2.jpg",
+          instagramUrl: "https://www.instagram.com/reel/Dghw_UuK9ZI/",
+          isReel: true
+        },
+        {
+          id: "buque-roxo",
+          title: "Buquê de maquiagem roxo",
+          description: "Pincéis, paleta, sérum e iluminador",
+          priceLabel: "Sob consulta",
+          image: "./img/post3.jpg",
+          instagramUrl: "https://www.instagram.com/reel/DgbBY9KsevX/",
+          isReel: true
+        },
+        {
+          id: "kit-roxo-rosa",
+          title: "Kit roxo e rosa",
+          description: "Bruma, esponjas, lip gloss, nécessaire de cetim e presilhas",
+          priceLabel: "Sob consulta",
+          image: "./img/post4.jpg",
+          instagramUrl: "https://www.instagram.com/p/DgLgfT_GQPS/",
+          isReel: false
+        }
+      ],
+      infoItems: [
+        {
+          icon: "pin",
+          label: "Loja física",
+          value: "Rua B, Imbiribeira, Recife-PE"
+        },
+        {
+          icon: "bag",
+          label: "Entregas",
+          value: "Fazemos entrega"
+        },
+        {
+          icon: "chat",
+          label: "Atendimento",
+          value: "Atendimento pelo WhatsApp"
+        }
+      ]
+    };
+
+    function buildWhatsAppUrl(message) {
+      const encoded = encodeURIComponent(message);
+      return `${SITE_DATA.store.whatsappBaseUrl}?text=${encoded}`;
+    }
+
+    function getInfoIconSvg(type) {
+      switch (type) {
+        case "pin":
+          return `<svg class="w-4 h-4 text-rosegold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
+        case "bag":
+          return `<svg class="w-4 h-4 text-rosegold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`;
+        case "chat":
+        default:
+          return `<svg class="w-4 h-4 text-rosegold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`;
+      }
+    }
+
+    function renderPage() {
+      const { store, kits, infoItems } = SITE_DATA;
+      // Cabeçalho
+      const logoImg = document.getElementById("brand-logo");
+      logoImg.src = store.logoSrc;
+      logoImg.alt = store.logoAlt;
+
+      document.getElementById("store-name").textContent = store.name;
+      document.getElementById("store-subtitle").textContent = store.category;
+      document.getElementById("store-handle").textContent = store.handle;
+      document.getElementById("store-handle-link").href = store.instagramUrl;
+      document.getElementById("store-tagline").textContent = store.tagline;
+
+      // Botões Rápidos
+      document.getElementById("btn-whatsapp-main").href = buildWhatsAppUrl(store.whatsappDefaultMessage);
+      document.getElementById("btn-instagram-main").href = store.instagramUrl;
+      document.getElementById("btn-maps-main").href = store.mapsUrl;
+
+      // Vitrine de Kits
+      const kitsGrid = document.getElementById("kits-grid");
+      kitsGrid.innerHTML = kits.map((kit) => {
+        const kitWhatsAppMsg = `Olá! Gostaria de consultar o valor e disponibilidade do "${kit.title}" da LB Charm Store.`;
+        const kitWhatsAppUrl = buildWhatsAppUrl(kitWhatsAppMsg);
+
+        const reelsBadge = kit.isReel
+          ? `<span class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ink/75 backdrop-blur-xs text-white text-[10px] font-semibold tracking-wider uppercase shadow-xs">
+               <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+               REELS
+             </span>`
+          : "";
+
+        return `
+          <article class="group flex flex-col rounded-2xl bg-warmwhite border border-rosegold/25 overflow-hidden shadow-card hover:border-rosegold/55 smooth-transition">
+            <a
+              href="${kit.instagramUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ver ${kit.title} no Instagram"
+              class="relative block w-full aspect-[4/5] bg-blush overflow-hidden"
+            >
+              ${reelsBadge}
+              <img
+                src="${kit.image}"
+                alt="${kit.title} — ${kit.description}"
+                class="w-full aspect-[4/5] object-cover group-hover:scale-[1.03] smooth-transition"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </a>
+
+            <div class="flex-1 flex flex-col justify-between p-3">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="text-[11px] font-semibold text-rosegold">${kit.priceLabel}</span>
+                </div>
+                <h3 class="font-display text-[15px] leading-snug text-ink">${kit.title}</h3>
+                <p class="text-xs text-muted leading-relaxed mt-1">${kit.description}</p>
+              </div>
+
+              <a
+                href="${kitWhatsAppUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-3 w-full inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-magenta hover:bg-rosegold active:scale-[0.98] text-white text-xs font-semibold smooth-transition"
+              >
+                <span>Pedir no WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Informações da Loja
+      const infoList = document.getElementById("info-list");
+      infoList.innerHTML = infoItems.map((item) => `
+        <li class="flex items-start gap-3">
+          ${getInfoIconSvg(item.icon)}
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-rosegold font-semibold">${item.label}</span>
+            <span class="text-ink font-medium">${item.value}</span>
+          </div>
+        </li>
+      `).join("");
+
+      // Rodapé
+      document.getElementById("footer-store-name").textContent = `${store.name} — ${store.category}`;
+      document.getElementById("footer-address").textContent = store.address;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderPage);
+  </script>
+</body>
+</html>
